@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MATogetHer – Giai đoạn 4</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="MATogetHer"><meta name="theme-color" content="#2f6fed">
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--tx:#1f2430;--mut:#667085;--bd:#dedbd2;--pri:#2f6fed;--ptx:#fff;--ok:#1a8f4d;--bad:#d03b3b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15171c;--card:#1e2128;--tx:#eceef2;--mut:#9aa1ad;--bd:#343842;--pri:#6c9bff;--ptx:#0f1115;--ok:#4cc27f;--bad:#ff7b7b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15171c;--card:#1e2128;--tx:#eceef2;--mut:#9aa1ad;--bd:#343842;--pri:#6c9bff;--ptx:#0f1115;--ok:#4cc27f;--bad:#ff7b7b;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:18px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#app{max-width:640px;margin:0 auto;padding:16px}
+h1{margin:8px 0}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:16px;margin:12px 0}
+button{font:inherit;min-height:56px;min-width:56px;border-radius:16px;border:1px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer;touch-action:manipulation}
+button.p{background:var(--pri);color:var(--ptx);border-color:var(--pri);font-weight:700}
+.w{width:100%}
+.grid{display:grid;gap:10px}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr 1fr}
+.g3 button{font-size:26px;min-height:64px}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.mut{color:var(--mut);font-size:15px}
+.big{font-size:26px;font-weight:700}
+.q{font-size:30px;font-weight:700;line-height:1.3}
+.g1 .q{font-size:46px}
+.bar{height:10px;border-radius:99px;background:var(--bd);overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:var(--pri)}
+.disp{min-height:64px;margin:10px 0;border:2px solid var(--bd);border-radius:16px;font-size:34px;font-weight:700;display:flex;align-items:center;justify-content:center;letter-spacing:2px}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+.opt{font-size:34px!important;min-height:84px!important}
+canvas{width:100%;height:200px;border:2px dashed var(--bd);border-radius:16px;touch-action:none;background:var(--card);display:block;margin:8px 0}
+.tag{font-size:13px;border:1px solid var(--bd);border-radius:99px;padding:2px 10px;color:var(--mut);margin-left:6px}
+input,select,textarea{font:inherit;width:100%;padding:12px;margin:6px 0;border:1px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--tx)}label input{width:auto}
+</style></head>
+<body><div id="app"></div>
+<script>
+/* DÁN CẤU HÌNH FIREBASE VÀO ĐÂY (Project settings > Your apps > Web app > firebaseConfig). Để trống apiKey thì app chạy cục bộ như Giai đoạn 1. */
+window.FIREBASE_CONFIG={apiKey:"AIzaSyDoTm5Me4PcOOg5xWMXvhuYFYS5xyYVXQs",authDomain:"matogether-33da8.firebaseapp.com",projectId:"matogether-33da8",storageBucket:"matogether-33da8.firebasestorage.app",messagingSenderId:"159648279736",appId:"1:159648279736:web:a7f9dbd856a89dc437d84d"};
+</script>
+<script>
+let Q=[],QA=[];let n=0;
+const A=(g,t,m,rows)=>rows.forEach(r=>Q.push({id:"q"+(++n),grade:g,topic:t,mode:m,type:r[2]?"tracnghiem":"dienso",prompt:r[0],answer:r[1],options:r[2],explanation:r[3]||"",exact:r[4]}));
+const CMP=[">","<","="];
+A(1,"Cộng trừ trong phạm vi 10","sgk",[["3 + 4 = ?","7"],["9 − 5 = ?","4"],["6 + 2 = ?","8"],["10 − 7 = ?","3"],["5 + 5 = ?","10"],["8 − 3 = ?","5"]]);
+A(1,"So sánh số","sgk",[["Điền dấu: 7 … 4",">",CMP],["Điền dấu: 2 … 2","=",CMP],["Điền dấu: 3 … 8","<",CMP]]);
+A(1,"Tìm quy luật","tuduy",[["Số còn thiếu: 2, 4, 6, ?, 10","8"],["Số còn thiếu: 1, 3, 5, ?, 9","7"],["Số còn thiếu: 5, 4, 3, ?, 1","2"],["Số còn thiếu: 10, 20, 30, ?, 50","40"]]);
+A(4,"Phép tính nhiều chữ số","sgk",[["Tính: 3456 + 2789 = ?","6245",null,"3456 + 2789 = 6245. Cộng từ hàng đơn vị, nhớ sang hàng chục."],["Tính: 8000 − 3275 = ?","4725",null,"8000 − 3275 = 4725. Nhớ mượn lần lượt từ hàng nghìn."],["Tính: 125 × 8 = ?","1000",null,"125 × 8 = 1000."],["Tính: 4800 : 6 = ?","800",null,"48 : 6 = 8, thêm hai chữ số 0 thành 800."],["Tính: 234 × 3 = ?","702",null,"234 × 3 = 702."]]);
+A(4,"Phân số","sgk",[["Rút gọn phân số 6/8","3/4",null,"Chia cả tử và mẫu cho 2: 6/8 = 3/4.",1],["Rút gọn phân số 10/15","2/3",null,"Chia cả tử và mẫu cho 5: 10/15 = 2/3.",1],["Phân số nào lớn hơn?","3/5",["3/5","2/5"],"Cùng mẫu số, tử số lớn hơn thì phân số lớn hơn."],["1/2 + 1/4 = ?","3/4",null,"Quy đồng: 1/2 = 2/4, nên 2/4 + 1/4 = 3/4."],["2/3 + 1/3 = ?","1",null,"2/3 + 1/3 = 3/3 = 1."]]);
+A(4,"Toán lời văn","tuduy",[["Trung bình cộng của 12, 18 và 24 là bao nhiêu?","18",null,"(12 + 18 + 24) : 3 = 54 : 3 = 18."],["Tổng hai số là 50, hiệu là 10. Tìm số lớn.","30",null,"Số lớn = (50 + 10) : 2 = 30."],["Hình chữ nhật dài 8 cm, rộng 5 cm. Diện tích là bao nhiêu cm²?","40",null,"8 × 5 = 40 (cm²)."],["An có 24 viên bi, Bình nhiều hơn An 6 viên. Cả hai bạn có bao nhiêu viên?","54",null,"Bình: 24 + 6 = 30. Cả hai: 24 + 30 = 54."],["Tổng hai số là 40, hiệu là 8. Tìm số bé.","16",null,"Số bé = (40 − 8) : 2 = 16."]]);
+
+const Q0=Q.slice(),ADMIN="1410",act=q=>q.active!==false,qd=q=>({grade:q.grade,topic:q.topic,mode:q.mode,type:q.type,prompt:q.prompt,answer:q.answer,options:q.options||null,explanation:q.explanation||"",exact:!!q.exact,active:true});
+const KEY="mtg_v1";
+const P0={lop4:{id:"lop4",name:"Tâm Đoan",nick:"Bơ",grade:4,pin:"1111"},lop1:{id:"lop1",name:"Kim Ngân",nick:"Bột",grade:1,pin:"2222"}};
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const today=()=>new Date(Date.now()+252e5).toISOString().slice(0,10);
+const days=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5);
+const yest=t=>new Date(Date.parse(t)-864e5).toISOString().slice(0,10);
+function load(){let d=null;try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+ if(!d||!d.p)d={p:{},h:[]};
+ for(const id in P0)d.p[id]=Object.assign({stars:0,streak:0,bestStreak:0,streakShields:0,todayLessons:0,todayStarLessons:0,lastStudyDate:null,recent:[],examPassed:false,examEnabled:false},d.p[id]);
+ for(const id in P0)normPet(d.p[id]);
+ return d}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
+function settle(p){const t=today();if(!p.lastStudyDate||p.lastStudyDate===t)return;
+ const gap=days(p.lastStudyDate,t);p.todayLessons=0;p.todayStarLessons=0;
+ if(gap>1){const m=gap-1;if(p.streakShields>=m){p.streakShields-=m;p.lastStudyDate=yest(t)}else p.streak=0}}
+let D=load(),S={view:"gate",pid:null,pin:"",pm:"",ans:"",ses:null,pad:false,rs:0,res:null},TL=[];
+for(const id in D.p)settle(D.p[id]);save();
+const prof=()=>D.p[S.pid];
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+function norm(s){s=String(s).replace(/\s/g,"").replace(",",".");
+ if(/^\d+\/\d+$/.test(s)){const[a,b]=s.split("/").map(Number);if(!b)return s;const g=gcd(a,b);return b/g===1?""+a/g:a/g+"/"+b/g}return s}
+function check(q,a){const f=q.exact?(x=>String(x).replace(/\s/g,"")):norm;return f(q.answer)===f(a)}
+function np(x){return `<div class="grid g3">`+[1,2,3,4,5,6,7,8,9].map(k=>`<button onclick="K('${k}')">${k}</button>`).join("")+(x?`<button onclick="K('${x}')">${x}</button>`:"<span></span>")+`<button onclick="K('0')">0</button><button onclick="K('del')">⌫</button></div>`}
+const dots=()=>"●".repeat(S.pin.length)+"○".repeat(4-S.pin.length);
+
+const V={};
+V.gate=()=>`<h1>MATogetHer</h1><p class="mut">Đồng bộ: ${syncTxt}</p>`+Object.values(P0).map(x=>{const p=D.p[x.id];return `<button class="card w" style="text-align:left" onclick="go('${x.id}')"><div class="big">${x.name} (${x.nick})</div><div class="mut">Lớp ${x.grade}, chuỗi ${p.streak} ngày, hôm nay ${p.todayLessons} lượt, ${p.stars} sao</div></button>`}).join("")+`<button class="w" style="margin-bottom:10px" onclick="S.pid=null;S.pin='';S.pm='';S.view='apin';render()">Góc Phụ Huynh</button>`+(cloudOn?"":`<button onclick="rs()">${S.rs?"Bấm lần nữa để xóa hết dữ liệu thử":"Đặt lại dữ liệu thử"}</button>`);
+V.pin=()=>`<div class="row"><button onclick="S.view='gate';render()">←</button><div class="big">Chào ${P0[S.pid].nick}</div><span></span></div><p class="mut" style="text-align:center">Nhập mã PIN 4 số</p><div class="disp" id="disp">${dots()}</div><p id="pm" class="bad" style="text-align:center;min-height:1.4em;margin:0 0 8px">${S.pm}</p>`+np("");
+V.home=()=>{const x=P0[S.pid],p=prof(),o=Object.values(P0).find(y=>y.id!==S.pid),op=D.p[o.id];
+ TL=[...new Map(Q.filter(q=>q.grade===x.grade).map(q=>[q.topic,q.mode]))];
+ return `<div class="row"><div class="big">Chào ${x.nick}!</div><span><button onclick="S.view='farm';S.fm='';render()">${petEmoji(p)} Trại Pet</button> <button onclick="S.view='gate';render()">Đổi bé</button></span></div><div class="grid g3" style="margin-top:12px"><div class="card" style="margin:0"><div class="big">${p.stars}</div><div class="mut">Sao</div></div><div class="card" style="margin:0"><div class="big">${p.streak}</div><div class="mut">Chuỗi ngày${p.streakShields?` + ${p.streakShields} khiên`:""}</div></div><div class="card" style="margin:0"><div class="big">${p.todayStarLessons}/3</div><div class="mut">Lượt có sao</div></div></div><div class="card"><b>Bảng tin anh em</b><div class="mut">${petEmoji(op)} ${o.nick}: chuỗi ${op.streak} ngày, hôm nay ${op.todayLessons} lượt</div></div>${p.examEnabled?'<button class="p w" style="margin:10px 0" onclick="bx()">Làm bài thi cuối kì (10 câu)</button>':""}<h3>Chọn bài (5 câu mỗi lượt)</h3>`+TL.map(([t,m],i)=>`<button class="w" style="margin-bottom:10px;text-align:left;padding:0 16px" onclick="bg(${i})">${t}<span class="tag">${m==="sgk"?"SGK":"Tư duy"}</span></button>`).join("")};
+V.quiz=()=>{const s=S.ses,q=s.qs[s.i],g=P0[S.pid].grade,N=s.qs.length;
+ let h=`<div class="row"><span class="mut">Câu ${s.i+1}/${N}</span><button onclick="S.view='home';render()">Thoát (không lưu)</button></div><div class="bar"><i style="width:${(s.i+(s.fb?1:0))/N*100}%"></i></div><div class="card"><div class="q">${esc(q.prompt)}</div></div>`;
+ if(s.fb){const f=s.fb;
+  h+=s.exam?`<div class="card"><div class="big">Đã ghi nhận</div></div><button class="p w" onclick="nx()">${s.i+1<N?"Câu tiếp":"Nộp bài"}</button>`:`<div class="card"><div class="big ${f.ok?"ok":"bad"}">${f.ok?(s.att?"Đúng rồi! (thử lại nên không có sao)":"Đúng rồi!"):"Chưa đúng"}</div>`+(f.ok?"":`<p>Đáp án đúng: <b>${esc(q.answer)}</b></p>`)+((!f.ok&&q.explanation&&g===4)?`<p>${q.explanation}</p>`:"")+`</div><button class="p w" onclick="nx()">${s.i+1<N?"Câu tiếp":"Xem kết quả"}</button>`;
+ }else{
+  if(s.msg)h+=`<p class="bad">${s.msg}</p>`;
+  if(q.options)h+=`<div class="grid ${q.options.length>2?"g3":"g2"}">`+q.options.map((o,i)=>`<button class="opt" onclick="ch(${i})">${esc(o)}</button>`).join("")+`</div>`;
+  else h+=(g===4?`<button class="w" onclick="tp()">Bảng nháp</button><div id="padbox" style="display:${S.pad?"block":"none"}"><canvas id="pad"></canvas><button onclick="cp()">Xóa nháp</button></div>`:"")+`<div class="disp" id="disp">${esc(S.ans)||"…"}</div>`+np(g===4?"/":"")+`<button class="p w" style="margin-top:10px" onclick="K('ok')">Trả lời</button>`;
+ }
+ return h};
+V.result=()=>{const r=S.res,p=prof();if(r.exam)return `<h1>Xong bài thi!</h1><div class="card"><div class="big">${r.first}/${r.total} câu đúng</div><p class="${r.pass?"ok":"bad"}">${r.pass?"Đạt! Pet có thể lên cấp 4.":"Chưa đạt (cần đúng từ 80%). Nhờ bố mẹ bật lại để thi lại."}</p>${r.perf?"<p>Điểm tuyệt đối! +1 khiên streak.</p>":""}</div><button class="p w" onclick="S.view='home';render()">Về trang chính</button>`;return `<h1>Xong lượt rồi!</h1><div class="card"><div class="big">${r.right}/${r.total} câu đúng</div><p>Đúng ngay lần đầu: ${r.first}. Đúng sau thử lại: ${r.retry}.</p><p class="big ok">+${r.stars} sao</p>${r.earn?"":'<p class="mut">Hôm nay đã đủ 3 lượt có sao. Vẫn có thể luyện thêm.</p>'}<p>Chuỗi: ${p.streak} ngày. Tổng: ${p.stars} sao.</p></div><button class="p w" onclick="S.view='farm';S.fm='';render()">Cho pet ăn</button><button class="w" style="margin-top:10px" onclick="S.view='home';render()">Về trang chính</button>`};
+
+function render(){const a=document.getElementById("app");a.className=(S.pid&&P0[S.pid].grade===1)?"g1":"";a.innerHTML=V[S.view]();if(S.view==="quiz")initPad();window.scrollTo(0,0)}
+function go(id){S.pid=id;S.pin="";S.pm="";S.view="pin";render()}
+function rs(){if(S.rs){try{localStorage.removeItem(KEY)}catch(e){}D=load();S.rs=0}else S.rs=1;render()}
+function K(k){
+ if(S.view==="pin"||S.view==="apin"){if(k==="del")S.pin=S.pin.slice(0,-1);else if(S.pin.length<4)S.pin+=k;S.pm="";
+  if(S.pin.length===4){if(S.view==="apin"){if(S.pin===ADMIN){openAdmin();return}}else if(S.pin===(prof().pin||P0[S.pid].pin)){settle(prof());save();push(S.pid,["streak","streakShields","todayLessons","todayStarLessons","lastStudyDate"]);S.view=prof().pet.type?"home":"petpick";render();return}S.pm="Sai PIN, thử lại nhé";S.pin=""}
+  document.getElementById("disp").textContent=dots();document.getElementById("pm").textContent=S.pm;return}
+ if(S.view==="quiz"){if(S.ses.fb)return;
+  if(k==="ok"){submit(S.ans);return}
+  if(k==="del")S.ans=S.ans.slice(0,-1);else if(S.ans.length<10)S.ans+=k;
+  document.getElementById("disp").textContent=S.ans||"…"}}
+function bg(i){const[topic,mode]=TL[i],g=P0[S.pid].grade,rec=prof().recent;
+ const pool=Q.filter(q=>q.grade===g&&q.topic===topic);
+ const qs=shuf(pool.filter(q=>!rec.includes(q.id))).concat(shuf(pool.filter(q=>rec.includes(q.id)))).slice(0,5);
+ S.ses={topic,mode,qs,i:0,att:0,first:0,retry:0,wrong:[],fb:null,msg:"",t0:Date.now()};S.ans="";S.view="quiz";render()}
+function ch(i){const s=S.ses;submit(s.qs[s.i].options[i])}
+function submit(a){const s=S.ses,q=s.qs[s.i];if(s.fb||!String(a).trim())return;
+ if(check(q,a)){if(s.att===0)s.first++;else s.retry++;s.fb={ok:true}}
+ else if(s.att===0&&!s.exam){s.att=1;s.msg="Chưa đúng. Thử lại 1 lần nhé!";S.ans=""}
+ else{s.wrong.push(q.id);s.fb={ok:false}}
+ render()}
+function nx(){const s=S.ses;s.i++;if(s.i>=s.qs.length){finish();return}s.att=0;s.fb=null;s.msg="";S.ans="";render()}
+function finish(){const s=S.ses,p=prof();settle(p);const t=today();
+ const ex=!!s.exam,earn=!ex&&p.todayStarLessons<3,stars=earn?s.first*2:0;
+ p.stars+=stars;if(earn)p.todayStarLessons++;p.todayLessons++;
+ if(p.lastStudyDate!==t){p.streak=(p.lastStudyDate&&days(p.lastStudyDate,t)===1)?p.streak+1:1;p.lastStudyDate=t}
+ p.bestStreak=Math.max(p.bestStreak,p.streak);
+ let pass=false,perf=false;if(ex){const r=s.first/s.qs.length;pass=r>=.8;perf=r===1;p.examEnabled=false;if(pass){p.examPassed=true;if(p.pet.level===3&&p.pet.exp>=100){p.pet.level=4;p.pet.exp=0}}if(perf)p.streakShields=Math.min(3,(p.streakShields||0)+1)}
+ p.recent=s.qs.map(q=>q.id).concat(p.recent).slice(0,30);
+ const H={profileId:S.pid,sessionType:s.exam?"exam":"practice",topic:s.topic,mode:s.mode,correctCount:s.first+s.retry,firstTryCount:s.first,retryCorrectCount:s.retry,totalCount:s.qs.length,starsEarned:stars,durationSec:Math.round((Date.now()-s.t0)/1000),wrongQuestionIds:s.wrong,timestamp:Date.now()};
+ if(cloudOn){CLOUD.log(H).catch(console.error);push(S.pid,["streak","bestStreak","lastStudyDate","recent","streakShields","examEnabled","examPassed","pet"],{stars:stars,todayLessons:1,todayStarLessons:earn?1:0})}else D.h.push(H);
+ save();S.res={stars,earn,first:s.first,retry:s.retry,right:s.first+s.retry,total:s.qs.length,exam:ex,pass,perf};S.view="result";render()}
+function tp(){S.pad=!S.pad;document.getElementById("padbox").style.display=S.pad?"block":"none";if(S.pad)initPad()}
+function cp(){const c=document.getElementById("pad");c.dataset.i="";initPad()}
+function initPad(){const c=document.getElementById("pad");if(!c||c.dataset.i)return;const r=c.getBoundingClientRect();if(!r.width)return;
+ c.dataset.i="1";const d=window.devicePixelRatio||1;c.width=r.width*d;c.height=r.height*d;
+ const x=c.getContext("2d");x.scale(d,d);x.lineWidth=3;x.lineCap="round";let dr=false;
+ const pt=e=>{const b=c.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+ c.onpointerdown=e=>{dr=true;c.setPointerCapture(e.pointerId);x.strokeStyle=getComputedStyle(document.body).color;x.beginPath();const[a,b]=pt(e);x.moveTo(a,b);x.lineTo(a+.1,b+.1);x.stroke()};
+ c.onpointermove=e=>{if(!dr)return;const[a,b]=pt(e);x.lineTo(a,b);x.stroke()};
+ c.onpointerup=c.onpointercancel=()=>{dr=false}}
+const PET={bo:{n:"Quả Bơ",e:["🌰","🪴","🥑","🥑"],t:["Hạt bơ ngủ gật","Mầm bơ đeo nơ","Quả bơ đeo kính cận","Siêu Bơ đội vương miện"]},
+tom:{n:"Con Tôm",e:["🦐","🦐","🦞","🦞"],t:["Tôm tép tập bơi","Tôm càng xanh","Tôm hùm chiến binh","Tôm Hoàng Kim phát sáng"]},
+lua:{n:"Lúa Mì",e:["🌱","🌿","🌾","🌾"],t:["Hạt lúa non","Chồi mạ xanh","Bông lúa trĩu hạt","Lúa Mì Vàng tỏa nắng"]}};
+const HATS=[["no","🎀","Nơ",40],["kinh","👓","Kính",60],["khan","🧣","Khăn",50],["non","🎩","Mũ",80]];
+function normPet(p){p.pet=Object.assign({type:null,level:1,exp:0,equippedHat:"",ownedHats:[]},p.pet||{})}
+const petEmoji=p=>p.pet.type?PET[p.pet.type].e[p.pet.level-1]:"🥚";
+const hungry=p=>!p.lastStudyDate||days(p.lastStudyDate,today())>=2;
+V.petpick=()=>`<h1>Chọn thú cưng của em</h1><p class="mut">Chọn 1 bạn, sẽ không đổi được nhé.</p><div class="grid g3">`+Object.keys(PET).map(k=>`<button class="card" style="min-height:140px" onclick="setPet('${k}')"><div style="font-size:48px">${PET[k].e[2]}</div>${PET[k].n}</button>`).join("")+`</div>`;
+V.farm=()=>{const p=prof(),pt=p.pet,P=PET[pt.type],h=HATS.find(x=>x[0]===pt.equippedHat),sz=[56,72,88,104][pt.level-1];
+ return `<div class="row"><button onclick="S.view='home';render()">←</button><div class="big">${p.stars} sao</div></div><div class="card" style="text-align:center"><div style="font-size:36px;min-height:44px">${h?h[1]:""}</div><div style="font-size:${sz}px;line-height:1.1">${petEmoji(p)}${pt.level===4?"✨":""}</div><div class="big">${P.t[pt.level-1]}</div><p class="mut">Cấp ${pt.level}/4. ${hungry(p)?"Pet đói bụng, buồn ngủ 😴. Làm 1 lượt để pet vui lại.":"Pet đang vui 😊"}</p><div class="bar"><i style="width:${pt.level>=4?100:pt.exp}%"></i></div><div class="mut">${pt.level>=4?"Cấp cao nhất":"EXP "+pt.exp+"/100"}</div>${pt.level===3&&pt.exp>=100&&!p.examPassed?'<p class="mut">Pet đã đầy EXP. Chờ bài thi để lên cấp 4.</p>':""}</div>${S.fm?`<p class="bad">${S.fm}</p>`:""}<h3>Cho ăn</h3><div class="grid g2"><button onclick="feed(10,3)">Bánh nhỏ<br><span class="mut">10 sao, +3 EXP</span></button><button onclick="feed(30,10)">Bữa lớn<br><span class="mut">30 sao, +10 EXP</span></button></div><h3>Phụ kiện</h3><div class="grid g2">`+HATS.map(x=>{const own=pt.ownedHats.includes(x[0]);return `<button onclick="hat('${x[0]}')">${x[1]} ${x[2]}<br><span class="mut">${own?(pt.equippedHat===x[0]?"Đang đội":"Đội"):x[3]+" sao"}</span></button>`}).join("")+`</div>`};
+function setPet(t){const p=prof();p.pet.type=t;push(S.pid,["pet"]);save();S.view="home";render()}
+function feed(c,e){const p=prof(),pt=p.pet;S.fm="";
+ if(pt.level>=4||p.stars<c){S.fm=pt.level>=4?"Pet đã ở cấp cao nhất.":"Chưa đủ sao. Làm thêm bài toán nhé!";render();return}
+ if(pt.level===3&&pt.exp>=100&&!p.examPassed){S.fm="Pet đã đầy EXP. Chờ bài thi để lên cấp 4.";render();return}
+ p.stars-=c;pt.exp+=e;
+ if(pt.level<3&&pt.exp>=100){pt.level++;pt.exp-=100}
+ else if(pt.level===3&&pt.exp>=100){pt.exp=100;if(p.examPassed){pt.level=4;pt.exp=0}}
+ push(S.pid,["pet"],{stars:-c});save();render()}
+function hat(id){const p=prof(),pt=p.pet,x=HATS.find(y=>y[0]===id);S.fm="";
+ if(!pt.ownedHats.includes(id)){if(p.stars<x[3]){S.fm="Chưa đủ sao.";render();return}p.stars-=x[3];pt.ownedHats=pt.ownedHats.concat(id);pt.equippedHat=id;push(S.pid,["pet"],{stars:-x[3]})}
+ else{pt.equippedHat=pt.equippedHat===id?"":id;push(S.pid,["pet"])}
+ save();render()}
+const AT={};
+function openAdmin(){S.view="admin";S.tab="report";S.am="";S.rep=null;render();loadRep()}
+function loadRep(){const src=cloudOn?CLOUD.hist(false):Promise.resolve(D.h.filter(h=>h.timestamp>Date.now()-7*864e5));
+ src.then(r=>{S.rep=r;if(S.view==="admin"&&S.tab==="report")render()}).catch(e=>{S.rep=[];S.am="Không tải được báo cáo: "+e.message;render()})}
+V.apin=()=>`<div class="row"><button onclick="S.view='gate';render()">←</button><div class="big">Góc Phụ Huynh</div><span></span></div><p class="mut" style="text-align:center">Nhập PIN phụ huynh</p><div class="disp" id="disp">${dots()}</div><p id="pm" class="bad" style="text-align:center;min-height:1.4em;margin:0 0 8px">${S.pm}</p>`+np("");
+V.admin=()=>{const T=[["report","Báo cáo"],["add","Thêm câu"],["manage","Câu hỏi"],["kid","Bé & bài thi"]];
+ return `<div class="row"><button onclick="S.view='gate';render()">←</button><div class="big">Góc Phụ Huynh</div><span></span></div><div class="grid g2" style="margin:10px 0">`+T.map(t=>`<button class="${S.tab===t[0]?"p":""}" onclick="S.tab='${t[0]}';S.am='';render();${t[0]==="report"?"loadRep()":""}">${t[1]}</button>`).join("")+`</div>${S.am?`<p class="mut">${S.am}</p>`:""}`+AT[S.tab]()};
+AT.report=()=>{if(!S.rep)return'<p class="mut">Đang tải…</p>';
+ return Object.values(P0).map(x=>{const h=S.rep.filter(r=>r.profileId===x.id&&r.sessionType!=="exam");
+  const sum=k=>h.reduce((a,r)=>a+(r[k]||0),0),tot=sum("totalCount"),by={};
+  h.forEach(r=>{const b=by[r.topic]||(by[r.topic]={t:0,c:0});b.t+=r.totalCount;b.c+=r.correctCount});
+  const tp=Object.entries(by).sort((a,b)=>a[1].c/a[1].t-b[1].c/b[1].t).map(([t,b])=>`<div class="row"><span>${esc(t)}</span><span class="${b.c/b.t<.6?"bad":""}">${Math.round(b.c/b.t*100)}%</span></div>`).join("")||'<span class="mut">Chưa có dữ liệu</span>';
+  return `<div class="card"><div class="big">${x.name} (Lớp ${x.grade})</div><p>7 ngày qua: ${h.length} lượt, ${Math.round(sum("durationSec")/60)} phút, đúng ${tot?Math.round(sum("correctCount")/tot*100):0}% (đúng ngay lần đầu ${tot?Math.round(sum("firstTryCount")/tot*100):0}%)</p><div class="mut">Theo chủ đề, thấp đến cao:</div>${tp}</div>`}).join("")};
+AT.add=()=>{if(!cloudOn)return'<p class="bad">Cần bật Firebase để nhập câu hỏi.</p>';
+ const tl=[...new Set(QA.map(q=>q.topic))];
+ return `<div class="card"><b>Thêm từng câu</b><select id="fg"><option value="1">Lớp 1</option><option value="4">Lớp 4</option></select><input id="ft" list="tl" placeholder="Chủ đề"><datalist id="tl">${tl.map(t=>`<option value="${esc(t)}">`).join("")}</datalist><select id="fm"><option value="sgk">SGK</option><option value="tuduy">Tư duy</option><option value="kiemtra">Bài thi</option></select><textarea id="fp" placeholder="Đề bài"></textarea><input id="fa" placeholder="Đáp án đúng"><input id="fo" placeholder="Các lựa chọn, cách nhau bằng dấu | (bỏ trống nếu là điền số)"><textarea id="fe" placeholder="Giải thích từng bước (Lớp 4)"></textarea><label><input type="checkbox" id="fx"> Phải đúng dạng đã rút gọn</label><button class="p w" style="margin-top:8px" onclick="addQ()">Lưu câu hỏi</button></div><div class="card"><b>Dán JSON nhiều câu</b><textarea id="fj" rows="6" placeholder='[{"grade":4,"topic":"Phân số","mode":"sgk","prompt":"...","answer":"3/4","options":null,"explanation":"..."}]'></textarea><button class="p w" onclick="addJ()">Kiểm tra và nhập</button></div><p id="am2" class="bad"></p>`};
+AT.manage=()=>{const L=QA.slice().sort((a,b)=>a.grade-b.grade||String(a.topic).localeCompare(b.topic));
+ return `<p class="mut">Đang dùng ${L.filter(act).length}/${L.length} câu</p>`+L.map(q=>`<div class="row card" style="padding:10px;margin:6px 0;opacity:${act(q)?1:.5}"><span style="font-size:15px">L${q.grade} · ${esc(q.topic)} · ${esc(String(q.prompt).slice(0,40))}<span class="tag">${q.mode}</span></span><button onclick="tq('${q.id}')">${act(q)?"Ẩn":"Hiện"}</button></div>`).join("")};
+AT.kid=()=>Object.values(P0).map(x=>{const p=D.p[x.id];return `<div class="card"><div class="big">${x.name}</div><p>Pet: ${p.pet.type?PET[p.pet.type].t[p.pet.level-1]:"chưa chọn"}. Khiên: ${p.streakShields}. Bài thi: ${p.examPassed?"đã đạt":"chưa đạt"}.</p><button class="${p.examEnabled?"p":""} w" onclick="tx('${x.id}')">${p.examEnabled?"Đang bật bài thi (bấm để tắt)":"Bật bài thi cho bé"}</button><input id="pn_${x.id}" inputmode="numeric" maxlength="4" placeholder="PIN mới (4 số)"><button class="w" onclick="sp('${x.id}')">Đổi PIN</button></div>`}).join("")+`<div class="card"><b>Sao lưu</b><button class="w" onclick="bk()">Tạo bản sao lưu</button><textarea id="bkt" rows="5"></textarea><button class="w" onclick="navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('bkt').value)">Sao chép</button></div>`;
+function vq(o){if(![1,4].includes(+o.grade))return"grade phải là 1 hoặc 4";if(!o.topic||!String(o.topic).trim())return"thiếu topic";if(!["sgk","tuduy","kiemtra"].includes(o.mode))return"mode phải là sgk, tuduy hoặc kiemtra";if(!o.prompt||!String(o.prompt).trim())return"thiếu prompt";if(o.answer==null||!String(o.answer).trim())return"thiếu answer";
+ if(o.options){if(!Array.isArray(o.options)||o.options.length<2)return"options cần ít nhất 2 lựa chọn";if(!o.options.map(String).includes(String(o.answer)))return"answer phải nằm trong options"}return""}
+const mk=o=>({grade:+o.grade,topic:String(o.topic).trim(),mode:o.mode,type:o.options?"tracnghiem":"dienso",prompt:String(o.prompt).trim(),answer:String(o.answer).trim(),options:o.options?o.options.map(String):null,explanation:o.explanation?String(o.explanation):"",exact:!!o.exact,active:true});
+const dup=d=>QA.some(q=>q.grade===d.grade&&q.prompt===d.prompt);
+const am2=t=>{document.getElementById("am2").textContent=t};
+function addQ(){const v=i=>document.getElementById(i).value,ops=v("fo").split("|").map(x=>x.trim()).filter(Boolean);
+ const o={grade:v("fg"),topic:v("ft"),mode:v("fm"),prompt:v("fp"),answer:v("fa"),options:ops.length?ops:null,explanation:v("fe"),exact:document.getElementById("fx").checked},e=vq(o);
+ if(e){am2("Lỗi: "+e);return}const d=mk(o);if(dup(d)){am2("Câu này đã có (trùng đề bài).");return}
+ CLOUD.saveQ("p"+Date.now(),d).catch(console.error);S.am="Đã lưu 1 câu.";render()}
+function addJ(){let a;try{a=JSON.parse(document.getElementById("fj").value)}catch(e){am2("JSON sai cú pháp: "+e.message);return}
+ if(!Array.isArray(a)||!a.length){am2("Cần một mảng [ ... ] có ít nhất 1 câu.");return}
+ const er=[];a.forEach((o,i)=>{const e=vq(o||{});if(e)er.push("Câu "+(i+1)+": "+e)});
+ if(er.length){am2(er.slice(0,5).join(" | ")+(er.length>5?" ...":""));return}
+ let n=0,sk=0;a.forEach((o,i)=>{const d=mk(o);if(dup(d)){sk++;return}n++;CLOUD.saveQ("p"+Date.now()+"_"+i,d).catch(console.error)});
+ S.am=`Đã nhập ${n} câu${sk?`, bỏ qua ${sk} câu trùng`:""}.`;render()}
+function tq(id){const q=QA.find(x=>x.id===id);CLOUD.saveQ(id,{active:!act(q)}).catch(console.error)}
+function tx(id){const p=D.p[id];p.examEnabled=!p.examEnabled;save();push(id,["examEnabled"]);render()}
+function sp(id){const v=document.getElementById("pn_"+id).value;if(!/^\d{4}$/.test(v)){S.am="PIN phải đủ 4 số.";render();return}
+ D.p[id].pin=v;save();push(id,["pin"]);S.am="Đã đổi PIN của "+P0[id].nick+".";render()}
+async function bk(){const h=cloudOn?await CLOUD.hist(true):D.h;document.getElementById("bkt").value=JSON.stringify({profiles:D.p,questions:QA.length?QA:Q,history:h})}
+function bx(){const g=P0[S.pid].grade;let pool=Q.filter(q=>q.grade===g&&q.mode==="kiemtra");if(pool.length<10)pool=Q.filter(q=>q.grade===g);
+ S.ses={topic:"Bài thi cuối kì",mode:"kiemtra",exam:true,qs:shuf(pool.slice()).slice(0,10),i:0,att:0,first:0,retry:0,wrong:[],fb:null,msg:"",t0:Date.now()};S.ans="";S.view="quiz";render()}
+let cloudOn=false,syncTxt="chạy cục bộ (chưa cấu hình Firebase)";
+function push(id,keys,inc){if(!cloudOn)return;const p=D.p[id],o={};keys.forEach(k=>o[k]=p[k]);CLOUD.save(id,o,inc).catch(console.error)}
+function cloudReady(){if(!window.CLOUD)return;cloudOn=true;syncTxt="đang kết nối…";
+ CLOUD.watch((list,cache)=>{
+  list.forEach(([id,d])=>{if(D.p[id]){Object.assign(D.p[id],d);normPet(D.p[id]);settle(D.p[id])}});
+  Object.values(P0).forEach(x=>{if(!list.some(([i])=>i===x.id))CLOUD.save(x.id,{name:x.name,nick:x.nick,grade:x.grade},{stars:0}).catch(console.error)});
+  syncTxt=cache?"ngoại tuyến (dùng dữ liệu trên máy)":"đã đồng bộ";save();
+  if(S.view==="gate"||S.view==="home")render()});
+ CLOUD.watchQ((L,c)=>{QA=L;Q=L.length?L.filter(act):Q0;if(!c&&!L.length)Q0.forEach(q=>CLOUD.saveQ(q.id,qd(q)).catch(console.error));if(S.view==="admin"&&S.tab==="manage")render()})}
+if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+render();
+</script>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {initializeFirestore,persistentLocalCache,collection,doc,setDoc,onSnapshot,addDoc,serverTimestamp,increment,query,where,getDocs} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+const cfg=window.FIREBASE_CONFIG;
+if(cfg&&cfg.apiKey){try{
+ const db=initializeFirestore(initializeApp(cfg),{localCache:persistentLocalCache()});
+ window.CLOUD={
+  watch:cb=>onSnapshot(collection(db,"profiles"),s=>cb(s.docs.map(d=>[d.id,d.data()]),s.metadata.fromCache)),
+  save:(id,data,inc)=>{const o=Object.assign({},data);if(inc)for(const k in inc)o[k]=increment(inc[k]);return setDoc(doc(db,"profiles",id),o,{merge:true})},
+  log:h=>addDoc(collection(db,"history"),Object.assign({},h,{timestamp:serverTimestamp()})),
+  watchQ:cb=>onSnapshot(collection(db,"questions"),s=>cb(s.docs.map(d=>Object.assign({id:d.id},d.data())),s.metadata.fromCache)),
+  saveQ:(id,data)=>setDoc(doc(db,"questions",id),data,{merge:true}),
+  hist:async all=>{const c=collection(db,"history");const s=await getDocs(all?c:query(c,where("timestamp",">=",new Date(Date.now()-7*864e5))));return s.docs.map(d=>{const x=d.data();x.ts=x.timestamp&&x.timestamp.toMillis?x.timestamp.toMillis():0;delete x.timestamp;return x})}};
+}catch(e){console.error(e)}}
+if(window.cloudReady)window.cloudReady();
+</script></body></html>

@@ -106,7 +106,22 @@ body {
   position: relative;
 }
 
-h1, h2, h3, .big, .title-logo {
+h1, h2, h3, .big, .login-pets {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+.login-pets .lp {
+  width: 52px;
+  height: 52px;
+  animation: petFloat 3s ease-in-out infinite;
+}
+.login-pets .lp:nth-child(2) { animation-delay: -1s; }
+.login-pets .lp:nth-child(3) { animation-delay: -2s; }
+
+.title-logo {
   font-family: var(--font-display);
   letter-spacing: 0.2px;
 }
@@ -1656,58 +1671,23 @@ V.gate=()=>{
     ${utilBtns()}
   </div>
 
-  <div class="hero-banner pop-in">
-    <div style="font-size:26px;margin-bottom:2px">✨🥑 🦐 🌾✨</div>
+  <div class="hero-banner pop-in" style="padding:16px 16px 14px;margin-bottom:12px">
+    <div class="login-pets">
+      <div class="lp">${PET_SVGS.bo[2]}</div>
+      <div class="lp">${PET_SVGS.tom[2]}</div>
+      <div class="lp">${PET_SVGS.lua[2]}</div>
+    </div>
     <h1 class="title-logo">MATogetHer</h1>
-    <div class="mut" style="margin-top:4px">Cùng học toán siêu vui, nuôi pet siêu lớn!</div>
-    <div class="sync-pill"><span class="sync-dot ${dotCls}"></span>${esc(syncTxt)}</div>
+    <div class="sync-pill" id="syncPill"><span class="sync-dot ${dotCls}"></span>${esc(syncTxt)}</div>
   </div>
 
-  <h3 style="margin-top:6px">👋 Hôm nay bé nào học nè?</h3>
-  ${Object.values(P0).map(x=>{
-    const p=D.p[x.id];
-    const petName = p.pet.type ? `${PET[p.pet.type].n} Lv.${p.pet.level}` : "Chưa chọn Pet";
-    return `<button class="profile-card kid-${x.grade}" onclick="go('${x.id}')">
-      <div class="profile-info">
-        <div class="kid-name">
-          <span>${esc(x.nick)}</span>
-          <span class="grade-badge">Lớp ${x.grade}</span>
-        </div>
-        <div class="mut" style="font-size:13.5px;margin-top:2px">${esc(x.name)} · ${esc(petName)}</div>
-        <div class="mini-stats">
-          <span class="pill">⭐ ${p.stars}</span>
-          <span class="pill">🔥 ${p.streak} ngày</span>
-          <span class="pill">📝 ${p.todayLessons} lượt</span>
-        </div>
-      </div>
-      <div class="pet-avatar-bubble">
-        ${renderPetGraphic(p, "mini")}
-      </div>
-    </button>`;
-  }).join("")}
-
-  <div style="margin-top:18px;display:flex;flex-direction:column;gap:10px">
-    <button class="w" onclick="playSfx('tap');S.pid=null;S.pin='';S.pm='';S.view='apin';render()">
-      🔐 Góc Phụ Huynh
-    </button>
-
-  </div>`;
-};
-
-V.pin=()=>{
-  const x=P0[S.pid], p=prof();
-  return `
-  <div class="topbar">
-    <button class="icon-btn" onclick="playSfx('tap');S.view='gate';render()">← Quay lại</button>
-    ${utilBtns()}
-  </div>
-  <div class="card pop-in" style="text-align:center">
-    <div style="width:92px;height:92px;margin:0 auto 6px;position:relative">${renderPetGraphic(p,"mini")}</div>
-    <div class="big">Chào ${esc(x.nick)} nha! ✨</div>
-    <p class="mut" style="margin:4px 0 8px">Nhập mã PIN bí mật 4 số của bé</p>
+  <div class="card pop-in" style="text-align:center;padding:16px 16px 12px;margin:0 0 12px">
+    <div class="big" style="font-size:22px">🔑 Nhập mã PIN 4 số</div>
+    <p class="mut" style="margin:3px 0 6px;font-size:14px">Nhập đúng mã của ai sẽ mở ngay góc của người đó!</p>
     ${renderPinBubbles()}
-    <p id="pm" class="bad" style="min-height:1.4em;margin:6px 0 0;font-size:15px">${esc(S.pm)}</p>
+    <p id="pm" class="bad" style="min-height:1.35em;margin:4px 0 0;font-size:15px">${esc(S.pm)}</p>
   </div>
+
   ${np("")}`;
 };
 
@@ -1723,7 +1703,7 @@ V.home=()=>{
 
   return `
   <div class="topbar">
-    <button class="icon-btn" onclick="playSfx('tap');S.view='gate';render()">🏠 Đổi bé</button>
+    <button class="icon-btn" onclick="logout()">🔒 Đổi người</button>
     <div style="display:flex;gap:8px;align-items:center">
       <button class="btn-mint btn-sm" style="position:relative" onclick="playSfx('tap');S.view='farm';S.fm='';render()">
         🐾 Trại Pet ${canFeed?'<span class="pulse-dot"></span>':""}
@@ -1930,7 +1910,7 @@ V.result=()=>{
 V.petpick=()=>{
   const x=P0[S.pid];
   return `
-  <div class="topbar"><span></span>${utilBtns()}</div>
+  <div class="topbar"><button class="icon-btn" onclick="logout()">← Thoát</button>${utilBtns()}</div>
   <div class="hero-banner pop-in">
     <h1 style="margin:0">🥚 Chọn bạn Pet đồng hành!</h1>
     <p class="mut" style="margin:4px 0 0">${esc(x.nick)} thích nuôi bạn nào nhất nè? Chọn rồi sẽ gắn bó luôn đó nha!</p>
@@ -2031,25 +2011,11 @@ function loadRep(){
   src.then(r=>{S.rep=r;if(S.view==="admin"&&S.tab==="report")render()}).catch(e=>{S.rep=[];S.am="Không tải được báo cáo: "+e.message;render()});
 }
 
-V.apin=()=>`
-  <div class="topbar">
-    <button class="icon-btn" onclick="playSfx('tap');S.view='gate';render()">← Quay lại</button>
-    ${utilBtns()}
-  </div>
-  <div class="card pop-in" style="text-align:center">
-    <div style="font-size:44px">🔐</div>
-    <div class="big">Góc Phụ Huynh</div>
-    <p class="mut" style="margin:4px 0 8px">Nhập mã PIN phụ huynh (4 số)</p>
-    ${renderPinBubbles()}
-    <p id="pm" class="bad" style="min-height:1.4em;margin:6px 0 0;font-size:15px">${esc(S.pm)}</p>
-  </div>
-  ${np("")}`;
-
 V.admin=()=>{
   const T=[["report","📊 Báo cáo"],["add","➕ Thêm câu"],["manage","📋 Câu hỏi"],["kid","👧 Bé & Thi"]];
   return `
   <div class="topbar">
-    <button class="icon-btn" onclick="playSfx('tap');S.view='gate';render()">← Thoát</button>
+    <button class="icon-btn" onclick="logout()">🔒 Thoát</button>
     <div class="big" style="font-size:22px">Góc Phụ Huynh</div>
     ${utilBtns()}
   </div>
@@ -2157,7 +2123,7 @@ AT.kid=()=>Object.values(P0).map(x=>{
       <span class="pill">Lớp ${x.grade}</span>
     </div>
     <p class="mut" style="margin:0 0 10px">
-      ⭐ Sao: <b>${p.stars}</b> · 🐾 Pet: <b>${p.pet.type?PET[p.pet.type].t[p.pet.level-1]:"Chưa chọn"}</b> · 🛡️ Khiên: <b>${p.streakShields}</b> · 🏆 Bài thi: <b>${p.examPassed?"Đã đạt":"Chưa đạt"}</b>
+      🔑 PIN: <b>${esc(p.pin||x.pin)}</b> · ⭐ Sao: <b>${p.stars}</b> · 🐾 Pet: <b>${p.pet.type?PET[p.pet.type].t[p.pet.level-1]:"Chưa chọn"}</b> · 🛡️ Khiên: <b>${p.streakShields}</b> · 🏆 Bài thi: <b>${p.examPassed?"Đã đạt":"Chưa đạt"}</b>
     </p>
     <button class="w" style="margin-bottom:10px;background:var(--sun-soft);border-color:#F5D67B" onclick="openStarModal('${x.id}')">
       ⭐ Chỉnh số sao của ${esc(x.nick)} (hiện có ${p.stars} ⭐)
@@ -2193,8 +2159,7 @@ function render(){
   window.scrollTo(0,0);
 }
 
-function go(id){playSfx("tap");S.pid=id;S.pin="";S.pm="";S.view="pin";render()}
-function rs(){if(S.rs){try{localStorage.removeItem(KEY)}catch(e){}D=load();S.rs=0;showToast("Đã đặt lại dữ liệu thử!")}else S.rs=1;render()}
+function logout(){playSfx("tap");S.pid=null;S.pin="";S.pm="";S.view="gate";render()}
 
 function askExitQuiz(){
   playSfx("tap");
@@ -2204,20 +2169,25 @@ function askExitQuiz(){
 }
 
 function K(k){
-  if(S.view==="pin"||S.view==="apin"){
+  if(S.view==="gate"){
     playSfx("tap");
     if(k==="del")S.pin=S.pin.slice(0,-1);else if(S.pin.length<4)S.pin+=k;
     S.pm="";
     if(S.pin.length===4){
-      if(S.view==="apin"){
-        if(S.pin===ADMIN){playSfx("ok");openAdmin();return}
-      } else if(S.pin===(prof().pin||P0[S.pid].pin)){
-        playSfx("ok");
+      const code = S.pin;
+      if(code===ADMIN){
+        S.pin="";S.pid=null;playSfx("ok");openAdmin();return;
+      }
+      const match = Object.values(P0).find(x=>(D.p[x.id].pin||x.pin)===code);
+      if(match){
+        S.pid=match.id;S.pin="";playSfx("ok");
         settle(prof());save();
         push(S.pid,["streak","streakShields","todayLessons","todayStarLessons","lastStudyDate"]);
         S.pickPet="";
         S.view=prof().pet.type?"home":"petpick";
-        render();return;
+        render();
+        showToast(`✨ Chào mừng ${match.nick} quay lại!`);
+        return;
       }
       playSfx("bad");
       S.pm="Sai mã PIN rồi, thử lại nhé!";S.pin="";
@@ -2493,8 +2463,14 @@ function tq(id){
   else { q.active = !act(q); render(); }
 }
 function tx(id){const p=D.p[id];p.examEnabled=!p.examEnabled;save();push(id,["examEnabled"]);showToast(p.examEnabled?"Đã bật bài thi!":"Đã tắt bài thi!");render()}
-function sp(id){const v=document.getElementById("pn_"+id).value;if(!/^\d{4}$/.test(v)){S.am="⚠️ PIN phải đủ 4 chữ số.";render();return}
- D.p[id].pin=v;save();push(id,["pin"]);S.am="✅ Đã đổi PIN của "+P0[id].nick+".";showToast("Đã đổi PIN!");render()}
+function sp(id){
+  const v=document.getElementById("pn_"+id).value.trim();
+  if(!/^\d{4}$/.test(v)){S.am="⚠️ PIN phải đủ 4 chữ số.";render();return}
+  if(v===ADMIN){S.am="⚠️ Không được dùng trùng mã PIN Góc Phụ Huynh (1410).";playSfx("bad");render();return}
+  const dupKid=Object.values(P0).find(x=>x.id!==id&&(D.p[x.id].pin||x.pin)===v);
+  if(dupKid){S.am="⚠️ Mã PIN này đã trùng với bé "+dupKid.nick+". Hãy chọn mã khác!";playSfx("bad");render();return}
+  D.p[id].pin=v;save();push(id,["pin"]);S.am="✅ Đã đổi PIN của "+P0[id].nick+" thành "+v+".";showToast("Đã đổi PIN!");render();
+}
 async function bk(){const h=cloudOn?await CLOUD.hist(true):D.h;document.getElementById("bkt").value=JSON.stringify({profiles:D.p,questions:QA.length?QA:Q,history:h});showToast("Đã tạo bản sao lưu!")}
 function copyBk(){const t=document.getElementById("bkt").value;if(!t){showToast("Hãy bấm Tạo bản sao lưu trước!");return}if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>showToast("Đã sao chép vào bộ nhớ tạm!"));}
 function bx(){playSfx("tap");const g=P0[S.pid].grade;let pool=Q.filter(q=>q.grade===g&&q.mode==="kiemtra");if(pool.length<10)pool=Q.filter(q=>q.grade===g);
@@ -2691,7 +2667,7 @@ window.addEventListener("keydown", e => {
   if(S.view === "admin") return;
   const mr = document.getElementById("modal-root");
   if(mr && mr.innerHTML) return;
-  if(S.view === "pin" || S.view === "apin" || (S.view === "quiz" && S.ses && !S.ses.fb && !S.ses.qs[S.ses.i].options)){
+  if(S.view === "gate" || (S.view === "quiz" && S.ses && !S.ses.fb && !S.ses.qs[S.ses.i].options)){
     if(/^[0-9]$/.test(e.key)) { e.preventDefault(); K(e.key); }
     else if(e.key === "Backspace") { e.preventDefault(); K("del"); }
     else if(e.key === "/" && S.view === "quiz" && S.pid && P0[S.pid].grade === 4) { e.preventDefault(); K("/"); }
@@ -2708,7 +2684,10 @@ function cloudReady(){if(!window.CLOUD)return;cloudOn=true;syncTxt="đang kết 
   list.forEach(([id,d])=>{if(D.p[id]){Object.assign(D.p[id],d);normPet(D.p[id]);settle(D.p[id])}});
   Object.values(P0).forEach(x=>{if(!list.some(([i])=>i===x.id))CLOUD.save(x.id,{name:x.name,nick:x.nick,grade:x.grade},{stars:0}).catch(console.error)});
   syncTxt=cache?"ngoại tuyến (dùng dữ liệu trên máy)":"đã đồng bộ";save();
-  if(S.view==="gate"||S.view==="home")render()});
+  if(S.view==="gate"){
+    const sp=document.getElementById("syncPill");
+    if(sp){const dc=!cloudOn?"":(syncTxt.includes("đã đồng bộ")?"on":"off");sp.innerHTML=`<span class="sync-dot ${dc}"></span>${esc(syncTxt)}`;}
+  } else if(S.view==="home")render()});
  CLOUD.watchQ((L,c)=>{
   if(wiping)return;
   QA=L;Q=L.length?L.filter(act):Q0;if(!c&&!L.length)Q0.forEach(q=>CLOUD.saveQ(q.id,qd(q)).catch(console.error));if(S.view==="admin"&&S.tab==="manage")render()})}

@@ -1030,6 +1030,153 @@ button.btn-sm {
   color: var(--lav-sh);
 }
 
+.numpad button.key-dec {
+  background: var(--sun-soft);
+  border-color: #F5D67B;
+  border-bottom-color: #E2B43C;
+  color: #8A5E00;
+}
+
+:root[data-theme="dark"] .numpad button.key-dec {
+  border-color: #6E5823;
+  border-bottom-color: #3A2E11;
+  color: #FFD45C;
+}
+
+.numpad-row4 {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.eraser-btn.active {
+  background: var(--pink);
+  color: #FFFFFF;
+  border-color: var(--pink);
+  border-bottom-color: var(--pink-sh);
+}
+
+/* Cheer Sticker & Custom Message Composer */
+.sticker-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 8px 0 10px;
+}
+
+.sticker-btn {
+  min-height: 52px;
+  min-width: 0;
+  padding: 6px;
+  font-size: 28px;
+  border-radius: 16px;
+  background: var(--card);
+}
+
+.sticker-btn.selected {
+  background: var(--sun-soft);
+  border-color: var(--pink);
+  border-bottom-color: var(--pink-sh);
+  transform: scale(1.06);
+}
+
+.preset-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  margin: 6px 0 8px;
+}
+
+.preset-chip {
+  min-height: 34px;
+  min-width: 0;
+  padding: 4px 11px;
+  font-size: 13px;
+  border-radius: 999px;
+  border-width: 2px;
+  border-bottom-width: 3px;
+  background: var(--card);
+}
+
+/* Topic Folder Management Cards */
+.topic-grp {
+  background: var(--card);
+  border: 2.5px solid var(--bd);
+  border-radius: 22px;
+  margin: 10px 0;
+  box-shadow: 0 5px 0 var(--bd);
+  overflow: hidden;
+}
+
+.topic-hdr {
+  width: 100%;
+  border: none;
+  border-radius: 0;
+  background: var(--card-soft);
+  padding: 12px 14px;
+  min-height: 60px;
+  justify-content: space-between;
+  text-align: left;
+}
+
+.topic-hdr:active {
+  transform: none;
+  filter: brightness(0.97);
+}
+
+.topic-body {
+  padding: 8px 10px 10px;
+  border-top: 2px solid var(--bd);
+}
+
+.q-item-row {
+  background: var(--bg);
+  border: 2px solid var(--bd);
+  border-radius: 16px;
+  padding: 10px 12px;
+  margin: 8px 0;
+}
+
+.q-item-acts {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.q-item-acts button {
+  min-height: 36px;
+  min-width: 0;
+  padding: 4px 11px;
+  font-size: 13.5px;
+  border-radius: 12px;
+  border-bottom-width: 3px;
+}
+
+.filter-pills {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 6px 0;
+}
+
+.filter-pills button {
+  min-height: 36px;
+  min-width: 0;
+  padding: 4px 11px;
+  font-size: 13.5px;
+  border-radius: 12px;
+}
+
+.modal-box.modal-scroll {
+  max-width: 460px;
+  max-height: 88vh;
+  overflow-y: auto;
+  text-align: left;
+}
+
 :root[data-theme="dark"] .numpad button.key-del { border-color: #6B364B; border-bottom-color: #421E2D; }
 :root[data-theme="dark"] .numpad button.key-frac { border-color: #54428A; border-bottom-color: #34265E; }
 
@@ -1916,16 +2063,17 @@ const EXP_REQ=[40,80,120];
 const expNeed=lv=>EXP_REQ[lv-1]||120;
 const CHEER_MSGS=[
   "Cố lên nha, làm toán siêu giỏi luôn!",
-  "Tặng 1 trái tim cổ vũ học thật vui nè!",
+  "Siêu đỉnh quá đi, cố gắng nhé!",
   "Cùng chăm học cho Pet mau lớn nha!",
-  "Siêu nhân toán học cố lên nào!"
+  "Tặng trà sữa cổ vũ học thật vui nè!"
 ];
+const CHEER_STICKERS=["💖","🌟","🧋","🏆","🍓","🎉","🚀","🌈"];
 function normPet(p){
   p.pet=Object.assign({type:null,level:1,exp:0,equippedHat:"",ownedHats:[]},p.pet||{});
   if(!Array.isArray(p.wrongIds))p.wrongIds=[];
 }
 const petEmoji=p=>p.pet.type?PET[p.pet.type].e[p.pet.level-1]:"🥚";
-const hungry=p=>!p.lastStudyDate||days(p.lastStudyDate,today())>=2;
+const hungry=p=>!!(p.lastStudyDate&&days(p.lastStudyDate,today())>=2);
 
 function load(){
   let d=null;try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){}
@@ -1933,7 +2081,7 @@ function load(){
   if(!/^\d{6}$/.test(d.adminPin||""))d.adminPin=ADMIN_DEF;
   for(const id in P0){
     const base = P0[id];
-    d.p[id]=Object.assign({stars:0,streak:0,bestStreak:0,streakShields:0,todayLessons:0,todayStarLessons:0,lastStudyDate:null,recent:[],wrongIds:[],cheeredDate:null,cheer:null,examPassed:false,examEnabled:false,pin:base.pin,parentPin:base.parentPin},d.p[id]);
+    d.p[id]=Object.assign({stars:0,streak:0,bestStreak:0,streakShields:0,todayLessons:0,todayStarLessons:0,lastStudyDate:null,recent:[],wrongIds:[],cheeredDate:null,cheer:null,sentCheer:null,examPassed:false,examEnabled:false,pin:base.pin,parentPin:base.parentPin},d.p[id]);
     if(!/^\d{4}$/.test(d.p[id].pin||""))d.p[id].pin=base.pin;
     if(!/^\d{6}$/.test(d.p[id].parentPin||""))d.p[id].parentPin=base.parentPin;
   }
@@ -1947,7 +2095,7 @@ function settle(p){
   if(gap>1){const m=gap-1;if(p.streakShields>=m){p.streakShields-=m;p.lastStudyDate=yest(t)}else p.streak=0}
 }
 
-let D=load(),S={view:"gate",pid:null,pin:"",pm:"",pmInfo:false,adminRole:null,adminKidId:null,ans:"",ses:null,pad:false,padCol:"#3A2E28",rs:0,res:null,pickPet:"",mgFilter:"all",justFed:false,draftImg:"",studyMode:"",teaseIdx:0,cheerSeenDate:""},TL=[];
+let D=load(),S={view:"gate",pid:null,pin:"",pm:"",pmInfo:false,adminRole:null,adminKidId:null,ans:"",ses:null,pad:false,padCol:"#3A2E28",padErase:false,rs:0,res:null,pickPet:"",mgFilter:"all",mgMode:"all",mgSearch:"",openTopics:{},justFed:false,draftImg:"",editImg:"",addPreset:null,studyMode:"",teaseIdx:0,cheerSeenDate:"",cheerSticker:"💖",cheerText:""},TL=[],lastRoute="";
 const getAdminPin = () => (/^\d{6}$/.test(D.adminPin||"") ? D.adminPin : ADMIN_DEF);
 const getKidPin = id => (/^\d{4}$/.test((D.p[id]&&D.p[id].pin)||"") ? D.p[id].pin : P0[id].pin);
 const getParentPin = id => (/^\d{6}$/.test((D.p[id]&&D.p[id].parentPin)||"") ? D.p[id].parentPin : P0[id].parentPin);
@@ -1971,7 +2119,9 @@ const prof=()=>D.p[S.pid];
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const gcd=(a,b)=>b?gcd(b,a%b):a;
 function norm(s){s=String(s).replace(/\s/g,"").replace(",",".");
- if(/^\d+\/\d+$/.test(s)){const[a,b]=s.split("/").map(Number);if(!b)return s;const g=gcd(a,b);return b/g===1?""+a/g:a/g+"/"+b/g}return s}
+ if(/^\d+\/\d+$/.test(s)){const[a,b]=s.split("/").map(Number);if(!b)return s;const g=gcd(a,b);return b/g===1?""+a/g:a/g+"/"+b/g}
+ if(/^\d+\.\d+$/.test(s))return String(parseFloat(s));
+ return s}
 function check(q,a){const f=q.exact?(x=>String(x).replace(/\s/g,"")):norm;return f(q.answer)===f(a)}
 
 function utilBtns(){
@@ -1991,14 +2141,21 @@ function hudBar(p){
 }
 
 function np(x){
+  const digits = [1,2,3,4,5,6,7,8,9].map(k=>`<button onclick="K('${k}')">${k}</button>`).join("");
+  if(x === "g4"){
+    return `<div class="numpad">${digits}
+      <div class="numpad-row4">
+        <button class="key-dec" onclick="K(',')" title="Dấu phẩy số thập phân">,</button>
+        <button onclick="K('0')">0</button>
+        <button class="key-frac" onclick="K('/')" title="Dấu gạch ngang phân số">/</button>
+        <button class="key-del" onclick="K('del')" aria-label="Xóa">⌫</button>
+      </div>
+    </div>`;
+  }
   const leftBtn = x === "clr"
     ? `<button class="key-frac" style="font-size:20px" onclick="K('clr')" aria-label="Xóa hết">C</button>`
     : (x ? `<button class="key-frac" onclick="K('${x}')">${x}</button>` : "<span></span>");
-  return `<div class="numpad">`
-    +[1,2,3,4,5,6,7,8,9].map(k=>`<button onclick="K('${k}')">${k}</button>`).join("")
-    +leftBtn
-    +`<button onclick="K('0')">0</button>`
-    +`<button class="key-del" onclick="K('del')" aria-label="Xóa">⌫</button></div>`;
+  return `<div class="numpad">${digits}${leftBtn}<button onclick="K('0')">0</button><button class="key-del" onclick="K('del')" aria-label="Xóa">⌫</button></div>`;
 }
 
 function renderPinBubbles(){
@@ -2127,7 +2284,7 @@ V.home=()=>{
           ${unreadCheer ? '<span class="hub-badge pink">💌 Thư mới!</span>' : ""}
         </div>
         <div class="hub-sub">
-          ${hasCheerToday ? `💌 ${esc(p.cheer.from)} vừa cổ vũ bé hôm nay!` : `${esc(sibTitle)}: 🔥 ${op.streak} ngày · hôm nay ${op.todayLessons} lượt`}
+          ${hasCheerToday ? `${esc(p.cheer.sticker||"💌")} ${esc(p.cheer.from)}: "${esc(p.cheer.msg)}"` : `${esc(sibTitle)}: 🔥 ${op.streak} ngày · hôm nay ${op.todayLessons} lượt`}
         </div>
       </div>
     </div>
@@ -2222,6 +2379,7 @@ V.sibling=()=>{
   const sibTitle = o.grade > x.grade ? `Chị ${o.nick}` : `Em ${o.nick}`;
   const hasCheerToday = p.cheer && p.cheer.date === today();
   const cheeredToday = p.cheeredDate === today();
+  const sentToday = p.sentCheer && p.sentCheer.date === today() ? p.sentCheer : null;
 
   return `
   <div class="topbar" style="margin-bottom:10px">
@@ -2232,33 +2390,53 @@ V.sibling=()=>{
 
   ${hasCheerToday ? `
   <div class="card card-sun pop-in" style="padding:14px 16px;display:flex;align-items:center;gap:12px">
-    <span style="font-size:34px">💌</span>
+    <span style="font-size:40px;line-height:1">${esc(p.cheer.sticker||"💌")}</span>
     <div style="flex:1;min-width:0;font-size:15px;line-height:1.4">
       <b>${esc(p.cheer.from)} vừa gửi lời cổ vũ hôm nay:</b><br>
-      "${esc(p.cheer.msg)}" 💖
+      "${esc(p.cheer.msg)}"
     </div>
   </div>` : ""}
 
-  <div class="card card-pink pop-in" style="text-align:center;padding:22px 18px">
-    <div style="width:128px;height:128px;margin:0 auto 6px;position:relative">
-      <div class="pet-svg-wrap" style="width:128px;height:128px">${renderPetGraphic(op,"full")}</div>
+  <div class="card card-pink pop-in" style="text-align:center;padding:20px 16px">
+    <div style="width:118px;height:118px;margin:0 auto 4px;position:relative">
+      <div class="pet-svg-wrap" style="width:118px;height:118px">${renderPetGraphic(op,"full")}</div>
     </div>
-    <div class="big" style="font-size:25px">${esc(sibTitle)} <span class="grade-badge" style="vertical-align:middle">Lớp ${o.grade}</span></div>
-    <div class="mut" style="margin-top:4px">
+    <div class="big" style="font-size:24px">${esc(sibTitle)} <span class="grade-badge" style="vertical-align:middle">Lớp ${o.grade}</span></div>
+    <div class="mut" style="margin-top:3px">
       ${op.pet.type ? `${PET[op.pet.type].t[op.pet.level-1]} (Cấp ${op.pet.level}/4)` : "Chưa chọn thú cưng"}
     </div>
 
-    <div class="hud-bar" style="margin:14px 0 16px">
+    <div class="hud-bar" style="margin:12px 0 14px">
       <div class="hud-chip h-star">⭐ <span>${op.stars}</span></div>
       <div class="hud-chip h-fire">🔥 <span>${op.streak}</span></div>
       <div class="hud-chip h-goal">📝 <span>${op.todayLessons} lượt</span></div>
     </div>
 
-    ${cheeredToday
-      ? `<div class="pill" style="background:var(--mint-soft);color:var(--ok);padding:8px 16px;font-size:15px">✅ Đã gửi tim cổ vũ ${esc(sibTitle)} hôm nay rồi nè!</div>`
-      : `<button class="btn-pink w" onclick="sendCheer('${o.id}')">💖 Gửi lời cổ vũ tới ${esc(sibTitle)}</button>`}
+    ${cheeredToday ? `
+      <div class="card card-mint" style="margin:0;padding:12px 14px;text-align:left;display:flex;align-items:center;gap:10px">
+        <span style="font-size:32px;line-height:1">${esc((sentToday&&sentToday.sticker)||"💖")}</span>
+        <div style="flex:1;min-width:0;font-size:14.5px">
+          <div style="color:var(--ok);font-weight:900">✅ Đã gửi cổ vũ cho ${esc(sibTitle)} hôm nay!</div>
+          ${sentToday?`<div class="mut" style="margin-top:2px">"${esc(sentToday.msg)}"</div>`:""}
+        </div>
+      </div>` : `
+      <div class="card" style="margin:0;padding:14px;text-align:center">
+        <div style="font-size:15.5px;font-weight:900;margin-bottom:2px">✨ Chọn sticker & ghi lời chúc cho ${esc(sibTitle)}</div>
+        <div class="sticker-grid">
+          ${CHEER_STICKERS.map(st=>`<button type="button" class="sticker-btn ${S.cheerSticker===st?"selected":""}" onclick="pickSticker('${st}')">${st}</button>`).join("")}
+        </div>
+        <div class="preset-chips">
+          ${CHEER_PRESETS_INLINE()}
+        </div>
+        <input id="cheerInput" maxlength="80" value="${esc(S.cheerText)}" oninput="S.cheerText=this.value" placeholder="Ghi lời chúc riêng (hoặc bấm câu mẫu ở trên)...">
+        <button class="btn-pink w" style="margin-top:6px" onclick="sendCheer('${o.id}')">${esc(S.cheerSticker)} Gửi lời cổ vũ tới ${esc(sibTitle)}</button>
+      </div>`}
   </div>`;
 };
+
+function CHEER_PRESETS_INLINE(){
+  return CHEER_MSGS.map((m,i)=>`<button type="button" class="preset-chip" onclick="pickCheerPreset(${i})">${esc(m)}</button>`).join("");
+}
 
 V.quiz=()=>{
   const s=S.ses,q=s.qs[s.i],g=P0[S.pid].grade,N=s.qs.length;
@@ -2313,17 +2491,18 @@ V.quiz=()=>{
         <div id="padbox" class="pad-wrap" style="display:${S.pad?"block":"none"}">
           <canvas id="pad"></canvas>
           <div class="pad-tools">
-            <div style="display:flex;gap:8px;align-items:center">
-              ${[["#3A2E28","Đen"],["#2980D9","Xanh"],["#E54D5A","Đỏ"]].map(([c,lbl])=>
-                `<button class="color-dot ${S.padCol===c?"active":""}" style="background:${c}" title="${lbl}" onclick="setPadCol('${c}')"></button>`
+            <div style="display:flex;gap:7px;align-items:center">
+              ${[["#3A2E28","Bút đen"],["#2980D9","Bút xanh"],["#E54D5A","Bút đỏ"]].map(([c,lbl])=>
+                `<button type="button" class="color-dot ${(!S.padErase&&S.padCol===c)?"active":""}" style="background:${c}" title="${lbl}" onclick="setPadCol('${c}')"></button>`
               ).join("")}
+              <button type="button" id="padEraserBtn" class="btn-sm eraser-btn ${S.padErase?"active":""}" style="min-height:36px;padding:4px 10px;font-size:13.5px" onclick="togglePadErase()">🧽 Tẩy</button>
             </div>
-            <button class="btn-sm" onclick="cp()">🧹 Xóa nháp</button>
+            <button type="button" class="btn-sm" style="min-height:36px;padding:4px 10px;font-size:13.5px" onclick="cp()">🧹 Xóa hết</button>
           </div>
         </div>`;
       }
       h+=`<div class="disp ${S.ans?"":"empty"}" id="disp">${esc(S.ans)||"?"}</div>`
-        +np(g===4?"/":"")
+        +np(g===4?"g4":"")
         +`<button class="btn-mint w" style="margin-top:12px;font-size:20px" onclick="K('ok')">Trả lời ✓</button>`;
     }
   }
@@ -2552,13 +2731,14 @@ AT.report=()=>{
 AT.add=()=>{
   if(!cloudOn)return'<div class="card card-pink"><p class="bad" style="margin:0">⚠️ Cần bật kết nối Firebase để lưu câu hỏi mới lên đám mây.</p></div>';
   const tl=[...new Set(QA.map(q=>q.topic))];
+  const pr = S.addPreset || {grade:1, mode:"sgk", topic:""};
   return `<div class="card">
     <div class="big" style="font-size:20px;margin-bottom:8px">➕ Thêm từng câu hỏi</div>
     <div class="grid g2">
-      <select id="fg"><option value="1">Lớp 1</option><option value="4">Lớp 4</option></select>
-      <select id="fm"><option value="sgk">SGK</option><option value="tuduy">Tư duy</option><option value="kiemtra">Bài thi</option></select>
+      <select id="fg"><option value="1" ${pr.grade==1?"selected":""}>Lớp 1</option><option value="4" ${pr.grade==4?"selected":""}>Lớp 4</option></select>
+      <select id="fm"><option value="sgk" ${pr.mode==="sgk"?"selected":""}>SGK</option><option value="tuduy" ${pr.mode==="tuduy"?"selected":""}>Tư duy</option><option value="kiemtra" ${pr.mode==="kiemtra"?"selected":""}>Bài thi</option></select>
     </div>
-    <input id="ft" list="tl" placeholder="Chủ đề (VD: Phân số, Hình học, Xem đồng hồ...)">
+    <input id="ft" list="tl" value="${esc(pr.topic)}" placeholder="Chủ đề (VD: Phân số, Hình học, Xem đồng hồ...)">
     <datalist id="tl">${tl.map(t=>`<option value="${esc(t)}">`).join("")}</datalist>
     <textarea id="fp" rows="2" placeholder="Nhập đề bài..."></textarea>
     <input id="fv" placeholder="Hình minh họa bằng emoji/icon (tùy chọn, VD: 🍎🍎🍎 + 🍎🍎)">
@@ -2585,23 +2765,99 @@ AT.add=()=>{
   <p id="am2" class="bad" style="font-weight:800"></p>`;
 };
 
-AT.manage=()=>{
+function buildManageList(){
   const src = QA.length ? QA : Q;
-  const L=src.filter(q=>S.mgFilter==="all"||String(q.grade)===S.mgFilter).sort((a,b)=>a.grade-b.grade||String(a.topic).localeCompare(b.topic));
+  const kw = (S.mgSearch || "").trim().toLowerCase();
+  const modeOrd = {sgk:0, tuduy:1, kiemtra:2};
+  const modeLbl = {sgk:"📘 SGK", tuduy:"🧠 Tư duy", kiemtra:"🏆 Bài thi"};
+  const L = src.filter(q =>
+    (S.mgFilter==="all" || String(q.grade)===S.mgFilter) &&
+    (S.mgMode==="all" || q.mode===S.mgMode) &&
+    (!kw || String(q.prompt).toLowerCase().includes(kw) || String(q.topic).toLowerCase().includes(kw) || String(q.answer).toLowerCase().includes(kw))
+  );
+
+  const groups = new Map();
+  L.forEach(q => {
+    const key = `${q.grade}|${q.mode}|${q.topic}`;
+    if(!groups.has(key)) groups.set(key, {key, grade: q.grade, mode: q.mode, topic: q.topic, items: []});
+    groups.get(key).items.push(q);
+  });
+
+  const sortedGroups = [...groups.values()].sort((a,b) =>
+    a.grade - b.grade ||
+    (modeOrd[a.mode]??9) - (modeOrd[b.mode]??9) ||
+    String(a.topic).localeCompare(b.topic, "vi")
+  );
+
+  const allOpen = sortedGroups.length > 0 && sortedGroups.every(g => !!S.openTopics[g.key]);
+  const summaryRow = `<div class="row" style="margin:6px 0 8px;flex-wrap:wrap;gap:6px">
+    <span class="mut">Tổng: <b>${L.filter(act).length}/${L.length}</b> câu đang hiện · <b>${sortedGroups.length}</b> mục</span>
+    ${sortedGroups.length ? `<button class="btn-sm" style="min-height:34px;padding:4px 10px;font-size:13px" onclick="toggleAllTopics(${allOpen?"false":"true"})">${allOpen?"⬆️ Thu gọn hết":"⬇️ Mở tất cả"}</button>` : ""}
+  </div>`;
+
+  if(!sortedGroups.length){
+    return summaryRow + `<div class="card" style="text-align:center"><p class="mut" style="margin:0">Không tìm thấy câu hỏi nào khớp bộ lọc.</p></div>`;
+  }
+
+  return summaryRow + sortedGroups.map(g => {
+    const open = kw ? true : !!S.openTopics[g.key];
+    const activeCnt = g.items.filter(act).length;
+    const tagCls = g.mode==="sgk"?"tag-sgk":(g.mode==="tuduy"?"tag-tuduy":"tag-thi");
+    const encKey = encodeURIComponent(g.key);
+    const encTopic = encodeURIComponent(g.topic);
+    return `<div class="topic-grp">
+      <button type="button" class="topic-hdr" onclick="toggleTopicGrp(decodeURIComponent('${encKey}'))">
+        <div style="display:flex;align-items:center;gap:10px;flex:1;min-width:0">
+          <span style="font-size:22px;line-height:1">${topicIcon(g.topic, g.mode)}</span>
+          <div style="min-width:0">
+            <div style="font-size:16.5px;font-weight:800;line-height:1.25">${esc(g.topic)}</div>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:3px">
+              <span class="pill" style="font-size:11.5px;padding:1px 8px">Lớp ${g.grade}</span>
+              <span class="tag ${tagCls}" style="margin:0">${modeLbl[g.mode]||g.mode}</span>
+              <span class="mut" style="font-size:12.5px">${activeCnt}/${g.items.length} câu hiện</span>
+            </div>
+          </div>
+        </div>
+        <span style="font-size:18px;color:var(--mut);margin-left:6px">${open?"▾":"▸"}</span>
+      </button>
+      ${open ? `<div class="topic-body">
+        ${g.items.map(q => `<div class="q-item-row" style="opacity:${act(q)?1:0.52}">
+          <div style="font-size:14.5px;line-height:1.4;font-weight:700">
+            ${esc(String(q.prompt))}
+            ${q.image||q.visual?' <span title="Có hình minh họa">🖼️</span>':""}
+            ${q.hint?' <span title="Có gợi ý">💡</span>':""}
+          </div>
+          <div class="mut" style="font-size:13px;margin-top:3px">
+            Đáp án: <b style="color:var(--ok)">${esc(String(q.answer))}</b>
+            ${q.options ? ` · Trắc nghiệm (${q.options.map(esc).join(" | ")})` : " · Điền số"}
+            ${act(q) ? "" : ' · <b style="color:var(--bad)">Đang ẩn</b>'}
+          </div>
+          <div class="q-item-acts">
+            <button type="button" onclick="openEditQModal('${q.id}')">✏️ Sửa</button>
+            <button type="button" onclick="tq('${q.id}')">${act(q)?"🙈 Ẩn":"👁️ Hiện"}</button>
+            <button type="button" style="color:var(--bad)" onclick="confirmDelQ('${q.id}')">🗑️ Xóa</button>
+          </div>
+        </div>`).join("")}
+        <button type="button" class="btn-ghost w" style="margin-top:6px" onclick="quickAddToTopic(${g.grade},'${g.mode}',decodeURIComponent('${encTopic}'))">➕ Thêm câu mới vào mục "${esc(g.topic)}"</button>
+      </div>` : ""}
+    </div>`;
+  }).join("");
+}
+
+AT.manage=()=>{
   return `
-  <div class="row" style="margin:8px 0">
-    <span class="mut">Đang hiện ${L.filter(act).length}/${L.length} câu</span>
-    <span style="display:flex;gap:6px">
-      ${[["all","Tất cả"],["1","Lớp 1"],["4","Lớp 4"]].map(([k,l])=>`<button class="btn-sm ${S.mgFilter===k?"p":""}" onclick="S.mgFilter='${k}';render()">${l}</button>`).join("")}
-    </span>
-  </div>`
-  +L.map(q=>`<div class="row card" style="padding:12px 14px;margin:8px 0;opacity:${act(q)?1:0.5}">
-    <div style="font-size:14.5px;flex:1;min-width:0">
-      <div><b>L${q.grade}</b> · ${esc(q.topic)} <span class="tag ${q.mode==="sgk"?"tag-sgk":(q.mode==="tuduy"?"tag-tuduy":"tag-thi")}">${q.mode}</span>${q.image||q.visual?' <span title="Có hình minh họa">🖼️</span>':""}${q.hint?' <span title="Có gợi ý">💡</span>':""}</div>
-      <div class="mut" style="margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(String(q.prompt))}</div>
+  <div class="card" style="padding:12px 14px;margin:8px 0">
+    <div style="font-size:13.5px;font-weight:800;color:var(--mut)">Lọc theo lớp:</div>
+    <div class="filter-pills">
+      ${[["all","Tất cả"],["1","Lớp 1"],["4","Lớp 4"]].map(([k,l])=>`<button type="button" class="${S.mgFilter===k?"p":""}" onclick="setMgFilter('g','${k}')">${l}</button>`).join("")}
     </div>
-    <button class="btn-sm" onclick="tq('${q.id}')">${act(q)?"Ẩn":"Hiện"}</button>
-  </div>`).join("");
+    <div style="font-size:13.5px;font-weight:800;color:var(--mut);margin-top:6px">Lọc theo mục học:</div>
+    <div class="filter-pills">
+      ${[["all","Tất cả"],["sgk","📘 SGK"],["tuduy","🧠 Tư duy"],["kiemtra","🏆 Bài thi"]].map(([k,l])=>`<button type="button" class="${S.mgMode===k?"p":""}" onclick="setMgFilter('m','${k}')">${l}</button>`).join("")}
+    </div>
+    <input id="mgSearchInput" value="${esc(S.mgSearch)}" oninput="onMgSearch(this.value)" placeholder="🔍 Tìm nhanh theo chủ đề, đề bài hoặc đáp án..." style="margin:6px 0 0;padding:10px 12px;font-size:15px">
+  </div>
+  <div id="mgList">${buildManageList()}</div>`;
 };
 
 AT.kid=()=>{
@@ -2647,6 +2903,10 @@ AT.kid=()=>{
       <button class="w" style="margin-bottom:10px;background:var(--sun-soft);border-color:#F5D67B" onclick="openStarModal('${x.id}')">
         ⭐ Chỉnh số sao của ${esc(x.nick)} (hiện có ${p.stars} ⭐)
       </button>` : ""}
+      ${(()=>{
+        const exCnt = Q.filter(q=>q.grade===x.grade && q.mode==="kiemtra").length;
+        return `<p class="mut" style="margin:0 0 6px;font-size:13px">📝 Đề thi riêng Lớp ${x.grade}: <b>${exCnt} câu</b>${exCnt<10?" (khi thi sẽ tự lấy thêm câu luyện tập cho đủ 10 câu)":""}</p>`;
+      })()}
       <button class="${p.examEnabled?"btn-sun":""} w" onclick="tx('${x.id}')">
         ${p.examEnabled?"🏆 Đang BẬT bài thi cuối kì (bấm để tắt)":"🔓 Bật bài thi cuối kì cho bé"}
       </button>
@@ -2656,10 +2916,17 @@ AT.kid=()=>{
 
   const superTools = isSuper ? `
   <div class="card">
-    <div class="big" style="font-size:20px;margin-bottom:8px">💾 Sao lưu dữ liệu</div>
-    <button class="w" onclick="bk()">Tạo bản sao lưu JSON</button>
-    <textarea id="bkt" rows="4" placeholder="Bản sao lưu sẽ hiện ở đây..."></textarea>
-    <button class="p w" onclick="copyBk()">📋 Sao chép bản sao lưu</button>
+    <div class="big" style="font-size:20px;margin-bottom:6px">💾 Sao lưu & Khôi phục dữ liệu</div>
+    <p class="mut" style="margin:0 0 10px;font-size:13.5px">Xuất toàn bộ hồ sơ, mã PIN, ngân hàng câu hỏi và lịch sử thành file JSON để cất giữ, hoặc nạp lại khi cần.</p>
+    <div class="grid g2" style="margin-bottom:8px">
+      <button class="btn-mint btn-sm" onclick="bk()">📦 Tạo sao lưu</button>
+      <button class="p btn-sm" onclick="dlBk()">⬇️ Tải file .json</button>
+    </div>
+    <textarea id="bkt" rows="4" placeholder="Bấm 'Tạo sao lưu' để xem mã JSON tại đây..."></textarea>
+    <div class="grid g2" style="margin-top:6px">
+      <button class="btn-sm" onclick="copyBk()">📋 Sao chép</button>
+      <button class="btn-sun btn-sm" onclick="openRestoreModal()">♻️ Khôi phục</button>
+    </div>
   </div>
   <div class="card card-pink">
     <div class="big bad" style="font-size:20px;margin-bottom:6px">⚠️ Xóa tất cả dữ liệu</div>
@@ -2671,13 +2938,22 @@ AT.kid=()=>{
 };
 
 /* ===== INTERACTION CONTROLLERS ===== */
-function render(){
+function render(keepScroll){
+  const curRoute = S.view + "|" + (S.view==="admin"?S.tab:"") + "|" + (S.view==="study"?S.studyMode:"") + "|" + (S.view==="quiz"&&S.ses?S.ses.i:"");
+  const stay = keepScroll === true || curRoute === lastRoute;
+  const sy = window.scrollY;
   const a=document.getElementById("app");
   a.className=(S.pid&&P0[S.pid].grade===1)?"g1":"";
   a.innerHTML=V[S.view]();
   if(S.view==="quiz")initPad();
   S.justFed = false;
-  window.scrollTo(0,0);
+  lastRoute = curRoute;
+  if(stay){
+    window.scrollTo(0, sy);
+    requestAnimationFrame(() => window.scrollTo(0, sy));
+  } else {
+    window.scrollTo(0, 0);
+  }
 }
 
 function logout(){playSfx("tap");S.pid=null;S.pin="";S.pm="";S.pmInfo=false;S.adminRole=null;S.adminKidId=null;S.view="gate";render()}
@@ -2763,7 +3039,15 @@ function K(k){
     if(S.ses.fb)return;
     if(k==="ok"){submit(S.ans);return}
     playSfx("tap");
-    if(k==="del")S.ans=S.ans.slice(0,-1);else if(S.ans.length<10)S.ans+=k;
+    if(k==="del") S.ans=S.ans.slice(0,-1);
+    else if(k===","){
+      if(S.ans.includes(",") || S.ans.includes("/")) return;
+      if(S.ans.length===0) S.ans="0,";
+      else if(S.ans.length<10) S.ans+=",";
+    } else if(k==="/"){
+      if(S.ans.includes("/") || S.ans.includes(",") || S.ans.length===0) return;
+      if(S.ans.length<10) S.ans+="/";
+    } else if(S.ans.length<10) S.ans+=k;
     const d=document.getElementById("disp");
     if(d){ d.textContent=S.ans||"?"; d.classList.toggle("empty", !S.ans); }
   }
@@ -2775,7 +3059,7 @@ function bg(i){
   const pool=Q.filter(q=>q.grade===g&&q.topic===topic);
   const qs=shuf(pool.filter(q=>!rec.includes(q.id))).concat(shuf(pool.filter(q=>rec.includes(q.id)))).slice(0,5);
   S.ses={topic,mode,qs,i:0,att:0,first:0,retry:0,wrong:[],mastered:[],fb:null,msg:"",t0:Date.now()};
-  S.ans="";S.pad=false;S.view="quiz";render();
+  S.ans="";S.pad=false;S.padErase=false;S.view="quiz";render();
 }
 
 function br(){
@@ -2785,25 +3069,45 @@ function br(){
   if(!pool.length){playSfx("win");burstConfetti(30);showToast("🎉 Xuất sắc! Bé không còn câu sai nào để sửa!");return}
   const qs=shuf(pool.slice()).slice(0,5);
   S.ses={topic:"Sửa lỗi cũ",mode:"review",review:true,qs,i:0,att:0,first:0,retry:0,wrong:[],mastered:[],fb:null,msg:"",t0:Date.now()};
-  S.ans="";S.pad=false;S.view="quiz";render();
+  S.ans="";S.pad=false;S.padErase=false;S.view="quiz";render();
+}
+
+function pickSticker(st){
+  playSfx("tap");
+  S.cheerSticker = st;
+  render(true);
+}
+
+function pickCheerPreset(idx){
+  playSfx("tap");
+  const txt = CHEER_MSGS[idx] || "";
+  S.cheerText = txt;
+  const inp = document.getElementById("cheerInput");
+  if(inp){ inp.value = txt; inp.focus(); }
 }
 
 function sendCheer(targetId){
   const p=prof(), me=P0[S.pid], target=P0[targetId];
   if(!target || p.cheeredDate===today()) return;
+  const inp = document.getElementById("cheerInput");
+  const rawTxt = (inp ? inp.value : S.cheerText).trim();
+  const msg = rawTxt || CHEER_MSGS[0];
+  const sticker = S.cheerSticker || "💖";
   const fromLabel = (me.grade > target.grade ? "Chị " : "Em ") + me.nick;
   const toLabel = (target.grade > me.grade ? "Chị " : "Em ") + target.nick;
-  const msg = CHEER_MSGS[Math.floor(Math.random()*CHEER_MSGS.length)];
-  const cheerObj = {from: fromLabel, date: today(), msg};
+  const cheerObj = {from: fromLabel, date: today(), sticker, msg};
+  const sentObj = {to: toLabel, date: today(), sticker, msg};
   p.cheeredDate = today();
+  p.sentCheer = sentObj;
   D.p[targetId].cheer = cheerObj;
+  S.cheerText = "";
   save();
-  push(S.pid, ["cheeredDate"]);
+  push(S.pid, ["cheeredDate","sentCheer"]);
   push(targetId, ["cheer"]);
   playSfx("win");
-  burstConfetti(35);
-  showToast(`💖 Đã gửi lời cổ vũ tới ${toLabel}!`);
-  render();
+  burstConfetti(40);
+  showToast(`${sticker} Đã gửi lời cổ vũ tới ${toLabel}!`);
+  render(true);
 }
 
 function zoomImg(src){
@@ -2842,7 +3146,7 @@ function nx(){
   playSfx("tap");
   const s=S.ses;s.i++;
   if(s.i>=s.qs.length){finish();return}
-  s.att=0;s.fb=null;s.msg="";S.ans="";S.pad=false;render();
+  s.att=0;s.fb=null;s.msg="";S.ans="";S.pad=false;S.padErase=false;render();
 }
 
 function finish(){
@@ -2871,17 +3175,31 @@ function finish(){
   if(!ex || pass){ playSfx("win"); burstConfetti(70); }
 }
 
-/* Scratchpad */
+/* Scratchpad (with Pen Colors + Eraser) */
 function tp(){playSfx("tap");S.pad=!S.pad;document.getElementById("padbox").style.display=S.pad?"block":"none";if(S.pad)initPad()}
-function setPadCol(c){S.padCol=c;document.querySelectorAll(".color-dot").forEach(b=>b.classList.toggle("active", b.style.background===c||b.getAttribute("onclick").includes(c)))}
-function cp(){playSfx("tap");const c=document.getElementById("pad");if(c){c.dataset.i="";initPad()}}
+function syncPadTools(){
+  document.querySelectorAll(".color-dot").forEach(b=>{
+    const oc = b.getAttribute("onclick")||"";
+    b.classList.toggle("active", !S.padErase && oc.includes(S.padCol));
+  });
+  const eb = document.getElementById("padEraserBtn");
+  if(eb) eb.classList.toggle("active", !!S.padErase);
+}
+function setPadCol(c){playSfx("tap");S.padErase=false;S.padCol=c;syncPadTools()}
+function togglePadErase(){playSfx("tap");S.padErase=!S.padErase;syncPadTools()}
+function cp(){playSfx("tap");S.padErase=false;const c=document.getElementById("pad");if(c){c.dataset.i="";initPad()}syncPadTools()}
 function initPad(){
   const c=document.getElementById("pad");if(!c||c.dataset.i)return;
   const r=c.getBoundingClientRect();if(!r.width)return;
   c.dataset.i="1";const d=window.devicePixelRatio||1;c.width=r.width*d;c.height=r.height*d;
-  const x=c.getContext("2d");x.scale(d,d);x.lineWidth=3.5;x.lineCap="round";x.lineJoin="round";let dr=false;
+  const x=c.getContext("2d");x.scale(d,d);x.lineCap="round";x.lineJoin="round";let dr=false;
   const pt=e=>{const b=c.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
-  c.onpointerdown=e=>{dr=true;c.setPointerCapture(e.pointerId);x.strokeStyle=S.padCol;x.beginPath();const[a,b]=pt(e);x.moveTo(a,b);x.lineTo(a+.1,b+.1);x.stroke()};
+  c.onpointerdown=e=>{
+    dr=true;c.setPointerCapture(e.pointerId);
+    if(S.padErase){ x.globalCompositeOperation="destination-out"; x.lineWidth=22; x.strokeStyle="rgba(0,0,0,1)"; }
+    else { x.globalCompositeOperation="source-over"; x.lineWidth=3.5; x.strokeStyle=S.padCol; }
+    x.beginPath();const[a,b]=pt(e);x.moveTo(a,b);x.lineTo(a+.1,b+.1);x.stroke();
+  };
   c.onpointermove=e=>{if(!dr)return;const[a,b]=pt(e);x.lineTo(a,b);x.stroke()};
   c.onpointerup=c.onpointercancel=()=>{dr=false};
 }
@@ -3029,23 +3347,183 @@ function addQ(){if(S.adminRole!=="super")return;const v=i=>document.getElementBy
  const imgVal = S.draftImg || v("fi").trim();
  const o={grade:v("fg"),topic:v("ft"),mode:v("fm"),prompt:v("fp"),answer:v("fa"),options:ops.length?ops:null,hint:v("fh"),image:imgVal,visual:v("fv"),explanation:v("fe"),exact:document.getElementById("fx").checked},e=vq(o);
  if(e){am2("Lỗi: "+e);return}const d=mk(o);if(dup(d)){am2("Câu này đã có (trùng đề bài).");return}
- CLOUD.saveQ("p"+Date.now(),d).catch(console.error);S.draftImg="";S.am="✅ Đã lưu 1 câu hỏi mới.";showToast("Đã lưu câu hỏi!");render()}
+ CLOUD.saveQ("p"+Date.now(),d).catch(console.error);S.draftImg="";S.addPreset=null;S.am="✅ Đã lưu 1 câu hỏi mới.";showToast("Đã lưu câu hỏi!");render()}
 function addJ(){if(S.adminRole!=="super")return;let a;try{a=JSON.parse(document.getElementById("fj").value)}catch(e){am2("JSON sai cú pháp: "+e.message);return}
  if(!Array.isArray(a)||!a.length){am2("Cần một mảng [ ... ] có ít nhất 1 câu.");return}
  const er=[];a.forEach((o,i)=>{const e=vq(o||{});if(e)er.push("Câu "+(i+1)+": "+e)});
  if(er.length){am2(er.slice(0,5).join(" | ")+(er.length>5?" ...":""));return}
  let cnt=0,sk=0;a.forEach((o,i)=>{const d=mk(o);if(dup(d)){sk++;return}cnt++;CLOUD.saveQ("p"+Date.now()+"_"+i,d).catch(console.error)});
  S.am=`✅ Đã nhập ${cnt} câu${sk?`, bỏ qua ${sk} câu trùng`:""}.`;showToast(`Đã nhập ${cnt} câu!`);render()}
+function setMgFilter(kind, val){
+  playSfx("tap");
+  if(kind==="g") S.mgFilter=val; else S.mgMode=val;
+  render(true);
+}
+function onMgSearch(v){
+  S.mgSearch = v;
+  const box = document.getElementById("mgList");
+  if(box) box.innerHTML = buildManageList();
+}
+function toggleTopicGrp(key){
+  playSfx("tap");
+  S.openTopics[key] = !S.openTopics[key];
+  const box = document.getElementById("mgList");
+  if(box) box.innerHTML = buildManageList();
+}
+function toggleAllTopics(open){
+  playSfx("tap");
+  const src = QA.length ? QA : Q;
+  src.forEach(q => { S.openTopics[`${q.grade}|${q.mode}|${q.topic}`] = !!open; });
+  const box = document.getElementById("mgList");
+  if(box) box.innerHTML = buildManageList();
+}
+function quickAddToTopic(grade, mode, topic){
+  playSfx("tap");
+  S.addPreset = {grade, mode, topic};
+  S.tab = "add";
+  S.am = "";
+  render();
+}
+
 function tq(id){
   if(S.adminRole!=="super")return;
+  playSfx("tap");
   const list = QA.length ? QA : Q;
   const q=list.find(x=>x.id===id); if(!q) return;
-  if(cloudOn) CLOUD.saveQ(id,{active:!act(q)}).catch(console.error);
-  else { q.active = !act(q); render(); }
+  const nextActive = !act(q);
+  q.active = nextActive;
+  if(QA.length) Q = QA.filter(act);
+  const box = document.getElementById("mgList");
+  if(box) box.innerHTML = buildManageList();
+  if(cloudOn) CLOUD.saveQ(id,{active:nextActive}).catch(console.error);
+  showToast(nextActive ? "👁️ Đã hiện lại câu hỏi" : "🙈 Đã ẩn câu hỏi");
+}
+
+function openEditQModal(id){
+  if(S.adminRole!=="super")return;
+  const list = QA.length ? QA : Q;
+  const q = list.find(x=>x.id===id); if(!q) return;
+  playSfx("tap");
+  S.editImg = q.image || "";
+  const tl = [...new Set(list.map(x=>x.topic))];
+  const root = document.getElementById("modal-root");
+  root.innerHTML = `<div class="modal-bg" onclick="if(event.target===this)closeModal()">
+    <div class="modal-box modal-scroll">
+      <div class="row" style="margin-bottom:8px">
+        <div class="big" style="font-size:21px">✏️ Chỉnh sửa câu hỏi</div>
+        <button class="icon-btn" style="min-width:38px;min-height:38px;padding:0" onclick="closeModal()">✕</button>
+      </div>
+      <div class="grid g2">
+        <select id="eg"><option value="1" ${q.grade==1?"selected":""}>Lớp 1</option><option value="4" ${q.grade==4?"selected":""}>Lớp 4</option></select>
+        <select id="em"><option value="sgk" ${q.mode==="sgk"?"selected":""}>SGK</option><option value="tuduy" ${q.mode==="tuduy"?"selected":""}>Tư duy</option><option value="kiemtra" ${q.mode==="kiemtra"?"selected":""}>Bài thi</option></select>
+      </div>
+      <input id="et" list="etl" value="${esc(q.topic)}" placeholder="Chủ đề">
+      <datalist id="etl">${tl.map(t=>`<option value="${esc(t)}">`).join("")}</datalist>
+      <textarea id="ep" rows="3" placeholder="Đề bài">${esc(q.prompt)}</textarea>
+      <input id="ev" value="${esc(q.visual||"")}" placeholder="Hình minh họa emoji/icon (tùy chọn)">
+      <input id="ei" value="${esc((q.image&&!q.image.startsWith("data:"))?q.image:"")}" placeholder="Link ảnh https://... (hoặc chọn ảnh bên dưới)">
+      <div style="margin:6px 0">
+        <label class="icon-btn w" style="justify-content:center;cursor:pointer;min-height:42px">
+          🖼️ Chọn ảnh mới từ máy / iPad
+          <input type="file" id="eimg" accept="image/*" style="display:none" onchange="pickEditImg(this)">
+        </label>
+        <div id="editImgWrap">${S.editImg ? `<div class="img-prev-box"><img src="${esc(S.editImg)}"><div style="flex:1;font-size:13px" class="mut">Ảnh đang gắn</div><button class="btn-sm" type="button" onclick="clearEditImg()">✕ Gỡ ảnh</button></div>` : ""}</div>
+      </div>
+      <input id="ea" value="${esc(q.answer)}" placeholder="Đáp án đúng">
+      <input id="eo" value="${esc(q.options?q.options.join(" | "):"")}" placeholder="Các lựa chọn trắc nghiệm, cách bằng | (bỏ trống nếu điền số)">
+      <input id="eh" value="${esc(q.hint||"")}" placeholder="💡 Gợi ý ngắn khi làm sai lần 1">
+      <textarea id="ee" rows="3" placeholder="Giải thích từng bước (Lớp 4)">${esc(q.explanation||"")}</textarea>
+      <label class="chk"><input type="checkbox" id="ex" ${q.exact?"checked":""}> Phải đúng dạng phân số đã rút gọn</label>
+      <p id="editErr" class="bad" style="min-height:1.2em;margin:4px 0 8px;font-size:14px"></p>
+      <div class="grid g2">
+        <button type="button" onclick="closeModal()">Hủy</button>
+        <button type="button" class="btn-mint" onclick="saveEditQ('${q.id}')">💾 Lưu sửa</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function pickEditImg(input){
+  const file = input && input.files && input.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const img = new Image();
+    img.onload = () => {
+      const maxDim = 640;
+      let w = img.width, h = img.height;
+      if(w > maxDim || h > maxDim){ const r = Math.min(maxDim/w, maxDim/h); w = Math.round(w*r); h = Math.round(h*r); }
+      const c = document.createElement("canvas"); c.width = w; c.height = h;
+      const ctx = c.getContext("2d"); ctx.fillStyle = "#FFFFFF"; ctx.fillRect(0, 0, w, h); ctx.drawImage(img, 0, 0, w, h);
+      S.editImg = c.toDataURL("image/jpeg", 0.78);
+      const wrap = document.getElementById("editImgWrap");
+      if(wrap) wrap.innerHTML = `<div class="img-prev-box"><img src="${esc(S.editImg)}"><div style="flex:1;font-size:13px" class="mut">Đã nén ảnh (${Math.round(S.editImg.length/1024)} KB)</div><button class="btn-sm" type="button" onclick="clearEditImg()">✕ Gỡ ảnh</button></div>`;
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function clearEditImg(){
+  S.editImg = "";
+  const w = document.getElementById("editImgWrap"); if(w) w.innerHTML = "";
+  const i = document.getElementById("ei"); if(i) i.value = "";
+  const f = document.getElementById("eimg"); if(f) f.value = "";
+}
+
+function saveEditQ(id){
+  if(S.adminRole!=="super")return;
+  const v = k => document.getElementById(k).value;
+  const ops = v("eo").split("|").map(x=>x.trim()).filter(Boolean);
+  const linkImg = v("ei").trim();
+  const imgVal = linkImg || S.editImg || "";
+  const list = QA.length ? QA : Q;
+  const orig = list.find(x=>x.id===id);
+  const o = {grade:v("eg"), topic:v("et"), mode:v("em"), prompt:v("ep"), answer:v("ea"), options:ops.length?ops:null, hint:v("eh"), image:imgVal, visual:v("ev"), explanation:v("ee"), exact:document.getElementById("ex").checked};
+  const err = vq(o);
+  if(err){ const el=document.getElementById("editErr"); if(el) el.textContent="Lỗi: "+err; playSfx("bad"); return; }
+  const d = mk(o);
+  d.active = orig ? act(orig) : true;
+  if(orig) Object.assign(orig, d);
+  if(QA.length) Q = QA.filter(act);
+  S.openTopics[`${d.grade}|${d.mode}|${d.topic}`] = true;
+  if(cloudOn) CLOUD.saveQ(id, d).catch(console.error);
+  closeModal();
+  playSfx("ok");
+  showToast("✅ Đã cập nhật câu hỏi!");
+  const box = document.getElementById("mgList");
+  if(box) box.innerHTML = buildManageList();
+}
+
+function confirmDelQ(id){
+  if(S.adminRole!=="super")return;
+  const list = QA.length ? QA : Q;
+  const q = list.find(x=>x.id===id); if(!q) return;
+  playSfx("tap");
+  showConfirm("Xóa hẳn câu hỏi này?", `"${String(q.prompt).slice(0,90)}" sẽ bị xóa vĩnh viễn khỏi kho câu hỏi.`, "Xóa hẳn", () => delQ(id));
+}
+
+async function delQ(id){
+  if(S.adminRole!=="super")return;
+  try {
+    if(cloudOn && window.CLOUD && window.CLOUD.delQ){
+      await window.CLOUD.delQ(id);
+    }
+    QA = QA.filter(x=>x.id!==id);
+    Q = Q.filter(x=>x.id!==id);
+    playSfx("ok");
+    showToast("🗑️ Đã xóa câu hỏi!");
+    const box = document.getElementById("mgList");
+    if(box) box.innerHTML = buildManageList();
+  } catch(e){
+    console.error(e);
+    playSfx("bad");
+    showToast("Lỗi khi xóa câu hỏi: " + (e.message||e));
+  }
 }
 function tx(id){
   if(S.adminRole!=="super" && S.adminKidId!==id) return;
-  const p=D.p[id];p.examEnabled=!p.examEnabled;save();push(id,["examEnabled"]);showToast(p.examEnabled?"Đã bật bài thi!":"Đã tắt bài thi!");render();
+  const p=D.p[id];p.examEnabled=!p.examEnabled;save();push(id,["examEnabled"]);showToast(p.examEnabled?"Đã bật bài thi!":"Đã tắt bài thi!");render(true);
 }
 
 function checkPinCollision(newPin, role, targetId){
@@ -3098,8 +3576,177 @@ function spAdmin(){
   S.am="✅ Đã đổi PIN Quản lí tổng thành "+v+".";playSfx("ok");showToast("Đã đổi PIN Quản lí!");render();
 }
 
-async function bk(){if(S.adminRole!=="super")return;const h=cloudOn?await CLOUD.hist(true):D.h;document.getElementById("bkt").value=JSON.stringify({adminPin:getAdminPin(),profiles:D.p,questions:QA.length?QA:Q,history:h});showToast("Đã tạo bản sao lưu!")}
-function copyBk(){const t=document.getElementById("bkt").value;if(!t){showToast("Hãy bấm Tạo bản sao lưu trước!");return}if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>showToast("Đã sao chép vào bộ nhớ tạm!"));}
+async function makeBackupJson(){
+  const h = cloudOn ? await CLOUD.hist(true) : D.h;
+  const payload = {
+    app: "MATogetHer",
+    version: 7,
+    exportedAt: new Date().toISOString(),
+    adminPin: getAdminPin(),
+    profiles: D.p,
+    questions: QA.length ? QA : Q,
+    history: h
+  };
+  return JSON.stringify(payload, null, 2);
+}
+
+async function bk(){
+  if(S.adminRole!=="super")return;
+  try {
+    const str = await makeBackupJson();
+    const el = document.getElementById("bkt");
+    if(el) el.value = str;
+    playSfx("ok");
+    showToast("✅ Đã tạo bản sao lưu JSON!");
+  } catch(e){ playSfx("bad"); showToast("Lỗi tạo sao lưu: "+(e.message||e)); }
+}
+
+async function dlBk(){
+  if(S.adminRole!=="super")return;
+  try {
+    const el = document.getElementById("bkt");
+    const str = (el && el.value.trim()) ? el.value : await makeBackupJson();
+    if(el && !el.value.trim()) el.value = str;
+    const blob = new Blob([str], {type:"application/json;charset=utf-8"});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `MATogetHer-backup-${today()}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    playSfx("ok");
+    showToast("⬇️ Đã tải file sao lưu .json!");
+  } catch(e){ playSfx("bad"); showToast("Lỗi tải file: "+(e.message||e)); }
+}
+
+function copyBk(){
+  const t = document.getElementById("bkt").value;
+  if(!t){ showToast("Hãy bấm Tạo sao lưu trước!"); return; }
+  if(navigator.clipboard) navigator.clipboard.writeText(t).then(() => showToast("📋 Đã sao chép bản sao lưu!"));
+}
+
+function openRestoreModal(){
+  if(S.adminRole!=="super")return;
+  playSfx("tap");
+  const root = document.getElementById("modal-root");
+  root.innerHTML = `<div class="modal-bg" onclick="if(event.target===this&&!wiping)closeModal()">
+    <div class="modal-box modal-scroll">
+      <div style="text-align:center">
+        <div style="font-size:40px;margin-bottom:4px">♻️</div>
+        <div class="big" style="margin-bottom:4px">Khôi phục từ bản sao lưu</div>
+        <p class="mut" style="margin:0 0 10px">Chọn file .json sao lưu hoặc dán nội dung JSON vào ô bên dưới. Dữ liệu hiện tại sẽ được thay thế bằng bản sao lưu.</p>
+      </div>
+      <label class="icon-btn w" style="justify-content:center;cursor:pointer;margin-bottom:8px">
+        📂 Chọn file sao lưu (.json)
+        <input type="file" accept=".json,application/json" style="display:none" onchange="pickRestoreFile(this)">
+      </label>
+      <textarea id="resJson" rows="5" placeholder='Dán nội dung file sao lưu JSON vào đây...'></textarea>
+      <div class="row" style="margin-top:8px;gap:6px">
+        <input id="resCode" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Nhập mã xác nhận để khôi phục" style="margin:0" onkeydown="if(event.key==='Enter')doRestoreAll()">
+        <button class="icon-btn" type="button" title="Hiện/ẩn mã" onclick="toggleInputVis('resCode')">👁️</button>
+      </div>
+      <p id="resErr" class="bad" style="min-height:1.4em;margin:8px 0 10px;font-size:14px"></p>
+      <div class="grid g2">
+        <button id="resCancelBtn" onclick="closeModal()">Hủy</button>
+        <button class="btn-mint" id="resConfirmBtn" onclick="doRestoreAll()">♻️ Khôi phục ngay</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function pickRestoreFile(input){
+  const f = input && input.files && input.files[0];
+  if(!f) return;
+  const r = new FileReader();
+  r.onload = ev => {
+    const el = document.getElementById("resJson");
+    if(el) el.value = String(ev.target.result || "");
+    showToast("📂 Đã đọc file sao lưu!");
+  };
+  r.readAsText(f, "utf-8");
+}
+
+async function doRestoreAll(){
+  if(wiping || S.adminRole!=="super") return;
+  const txtEl = document.getElementById("resJson");
+  const codeEl = document.getElementById("resCode");
+  const errEl = document.getElementById("resErr");
+  const btn = document.getElementById("resConfirmBtn");
+  const cBtn = document.getElementById("resCancelBtn");
+  const code = codeEl ? codeEl.value.trim() : "";
+
+  if(code !== WIPE_CODE){
+    playSfx("bad");
+    if(errEl) errEl.textContent = "❌ Sai mã xác nhận! Chưa khôi phục dữ liệu.";
+    if(codeEl){ codeEl.classList.remove("shake"); void codeEl.offsetWidth; codeEl.classList.add("shake"); codeEl.focus(); }
+    return;
+  }
+
+  let data;
+  try { data = JSON.parse(txtEl ? txtEl.value : ""); }
+  catch(e){ playSfx("bad"); if(errEl) errEl.textContent = "JSON sai cú pháp: " + e.message; return; }
+
+  if(!data || !data.profiles || typeof data.profiles !== "object"){
+    playSfx("bad"); if(errEl) errEl.textContent = "File sao lưu không hợp lệ (thiếu trường profiles)."; return;
+  }
+
+  wiping = true;
+  if(errEl) errEl.textContent = "";
+  if(btn){ btn.disabled = true; btn.textContent = "⏳ Đang khôi phục..."; }
+  if(cBtn) cBtn.disabled = true;
+
+  try {
+    const newAdminPin = /^\d{6}$/.test(data.adminPin||"") ? data.adminPin : getAdminPin();
+    const restoredProfiles = { _admin: { isAdmin: true, pin: newAdminPin } };
+    Object.values(P0).forEach(x => {
+      const base = freshProfile(x);
+      const src = data.profiles[x.id] || {};
+      const merged = Object.assign(base, src);
+      normPet(merged);
+      if(!/^\d{4}$/.test(merged.pin||"")) merged.pin = x.pin;
+      if(!/^\d{6}$/.test(merged.parentPin||"")) merged.parentPin = x.parentPin;
+      restoredProfiles[x.id] = merged;
+    });
+
+    let restoredQs = null;
+    if(Array.isArray(data.questions) && data.questions.length){
+      restoredQs = data.questions.filter(q => q && q.prompt && q.answer != null).map((q, idx) => {
+        const id = q.id ? String(q.id) : ("r" + Date.now() + "_" + idx);
+        const obj = qd(q);
+        obj.active = q.active !== false;
+        return [id, obj];
+      });
+    }
+
+    if(cloudOn && window.CLOUD && window.CLOUD.wipeAll){
+      await window.CLOUD.wipeAll(restoredProfiles, restoredQs);
+    }
+
+    D.adminPin = newAdminPin;
+    Object.values(P0).forEach(x => { D.p[x.id] = restoredProfiles[x.id]; });
+    if(Array.isArray(data.history)) D.h = data.history;
+    if(restoredQs){
+      QA = restoredQs.map(([id, obj]) => Object.assign({id}, obj));
+      Q = QA.filter(act);
+    }
+    save();
+    wiping = false;
+    closeModal();
+    playSfx("win");
+    S.am = "✅ Đã khôi phục toàn bộ dữ liệu từ bản sao lưu!";
+    showToast("♻️ Khôi phục dữ liệu thành công!");
+    render(true);
+  } catch(e){
+    console.error(e);
+    wiping = false;
+    if(btn){ btn.disabled = false; btn.textContent = "♻️ Khôi phục ngay"; }
+    if(cBtn) cBtn.disabled = false;
+    playSfx("bad");
+    if(errEl) errEl.textContent = "Lỗi khi khôi phục: " + (e.message||e);
+  }
+}
 function bx(){playSfx("tap");const g=P0[S.pid].grade;let pool=Q.filter(q=>q.grade===g&&q.mode==="kiemtra");if(pool.length<10)pool=Q.filter(q=>q.grade===g);
  S.ses={topic:"Bài thi cuối kì",mode:"kiemtra",exam:true,qs:shuf(pool.slice()).slice(0,10),i:0,att:0,first:0,retry:0,wrong:[],mastered:[],fb:null,msg:"",t0:Date.now()};S.ans="";S.pad=false;S.view="quiz";render()}
 
@@ -3301,6 +3948,7 @@ window.addEventListener("keydown", e => {
     else if(e.key === "Backspace") { e.preventDefault(); K("del"); }
     else if(e.key === "Escape" && S.view === "gate") { e.preventDefault(); K("clr"); }
     else if(e.key === "/" && S.view === "quiz" && S.pid && P0[S.pid].grade === 4) { e.preventDefault(); K("/"); }
+    else if((e.key === "," || e.key === ".") && S.view === "quiz" && S.pid && P0[S.pid].grade === 4) { e.preventDefault(); K(","); }
     else if(e.key === "Enter" && S.view === "quiz") { e.preventDefault(); K("ok"); }
   }
 });
@@ -3335,10 +3983,19 @@ function cloudReady(){if(!window.CLOUD)return;cloudOn=true;syncTxt="đang kết 
   if(S.view==="gate"){
     const sp=document.getElementById("syncPill");
     if(sp){const dc=!cloudOn?"":(syncTxt.includes("đã đồng bộ")?"on":"off");sp.innerHTML=`<span class="sync-dot ${dc}"></span>${esc(syncTxt)}`;}
-  } else if(S.view==="home"||S.view==="sibling"||S.view==="study")render()});
+  } else if(S.view==="home"||S.view==="study")render(true);
+  else if(S.view==="sibling"){
+    const ci = document.getElementById("cheerInput");
+    if(!ci || document.activeElement !== ci) render(true);
+  }});
  CLOUD.watchQ((L,c)=>{
   if(wiping)return;
-  QA=L;Q=L.length?L.filter(act):Q0;if(!c&&!L.length)Q0.forEach(q=>CLOUD.saveQ(q.id,qd(q)).catch(console.error));if(S.view==="admin"&&S.tab==="manage")render()})}
+  QA=L;Q=L.length?L.filter(act):Q0;
+  if(!c&&!L.length)Q0.forEach(q=>CLOUD.saveQ(q.id,qd(q)).catch(console.error));
+  if(S.view==="admin"&&S.tab==="manage"){
+    const box = document.getElementById("mgList");
+    if(box) box.innerHTML = buildManageList();
+  }})}
 if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
 render();
 </script>
@@ -3355,6 +4012,7 @@ if(cfg&&cfg.apiKey){try{
   log:h=>addDoc(collection(db,"history"),Object.assign({},h,{timestamp:serverTimestamp()})),
   watchQ:cb=>onSnapshot(collection(db,"questions"),s=>cb(s.docs.map(d=>Object.assign({id:d.id},d.data())),s.metadata.fromCache)),
   saveQ:(id,data)=>setDoc(doc(db,"questions",id),data,{merge:true}),
+  delQ:id=>deleteDoc(doc(db,"questions",id)),
   hist:async all=>{const c=collection(db,"history");const s=await getDocs(all?c:query(c,where("timestamp",">=",new Date(Date.now()-7*864e5))));return s.docs.map(d=>{const x=d.data();x.ts=x.timestamp&&x.timestamp.toMillis?x.timestamp.toMillis():0;delete x.timestamp;return x})},
   wipeAll:async (freshProfiles,seedQs)=>{
    const hs=await getDocs(collection(db,"history"));

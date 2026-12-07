@@ -126,6 +126,493 @@ h1, h2, h3, .big, .title-logo {
 .login-pets .lp:nth-child(2) { animation-delay: -1s; }
 .login-pets .lp:nth-child(3) { animation-delay: -2s; }
 
+/* Personalized Kid Theme Variables */
+:root {
+  --brand: #4DA6FF;
+  --brand-dark: #2980D9;
+  --brand-sh: #1E64AE;
+  --brand-soft: #EBF5FF;
+}
+body[data-kid="lop4"] {
+  --brand: #46B84C;
+  --brand-dark: #359A3B;
+  --brand-sh: #26782B;
+  --brand-soft: #EAF9EB;
+}
+body[data-kid="lop1"] {
+  --brand: #FF6392;
+  --brand-dark: #E04474;
+  --brand-sh: #BA2C58;
+  --brand-soft: #FFF0F5;
+}
+:root[data-theme="dark"] body[data-kid="lop4"] {
+  --brand: #3CA343;
+  --brand-dark: #2B7D31;
+  --brand-sh: #1D5C22;
+  --brand-soft: #1F3827;
+}
+:root[data-theme="dark"] body[data-kid="lop1"] {
+  --brand: #E85583;
+  --brand-dark: #C23B66;
+  --brand-sh: #94264A;
+  --brand-soft: #3D2231;
+}
+
+/* App layout adjustments when Kid Shell (Top Header + Bottom Bar) is active */
+body.has-nav {
+  padding-top: 0;
+  padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+}
+body.has-nav #app {
+  padding: 0 0 24px;
+}
+.kid-body {
+  padding: 12px 16px 10px;
+}
+
+/* Duolingo-style Top Colored Header */
+.duo-header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: var(--brand);
+  color: #FFFFFF;
+  padding-top: env(safe-area-inset-top, 0px);
+  box-shadow: 0 4px 0 var(--brand-dark);
+  border-bottom-left-radius: 22px;
+  border-bottom-right-radius: 22px;
+}
+.duo-hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 10px 14px 8px;
+}
+.duo-me {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255,255,255,0.22);
+  border: 2px solid rgba(255,255,255,0.35);
+  border-radius: 999px;
+  padding: 4px 10px 4px 7px;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 800;
+  color: #FFFFFF;
+  white-space: nowrap;
+}
+.duo-stats {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.duo-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(0,0,0,0.14);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 800;
+  color: #FFFFFF;
+  white-space: nowrap;
+}
+.duo-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 16px 12px;
+  border-top: 1.5px solid rgba(255,255,255,0.22);
+}
+.duo-banner-title {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.15;
+}
+.duo-banner-sub {
+  font-size: 13px;
+  font-weight: 700;
+  opacity: 0.92;
+  margin-top: 2px;
+}
+.duo-hdr-btn {
+  min-width: 42px;
+  min-height: 42px;
+  padding: 6px 11px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.2);
+  border: 2px solid rgba(255,255,255,0.35);
+  border-bottom: 3px solid rgba(0,0,0,0.18);
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+
+/* Path Filter Switcher */
+.path-tabs {
+  display: flex;
+  gap: 8px;
+  margin: 2px 0 12px;
+}
+.path-tab {
+  flex: 1;
+  min-height: 40px;
+  min-width: 0;
+  padding: 6px 8px;
+  font-size: 14px;
+  border-radius: 16px;
+  border-bottom-width: 4px;
+}
+.path-tab.active {
+  background: var(--brand);
+  color: #FFFFFF;
+  border-color: var(--brand);
+  border-bottom-color: var(--brand-dark);
+}
+.path-tab.active.is-td {
+  background: var(--lav);
+  border-color: var(--lav);
+  border-bottom-color: var(--lav-sh);
+}
+
+/* Unit Divider Pill */
+.unit-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 22px;
+  color: #FFFFFF;
+  margin: 10px 0 14px;
+  background: var(--brand);
+  box-shadow: 0 5px 0 var(--brand-dark);
+}
+.unit-banner.u-tuduy {
+  background: linear-gradient(135deg, #9A7BFF 0%, #835EF5 100%);
+  box-shadow: 0 5px 0 #6641D4;
+}
+.unit-banner-t {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.unit-banner-s {
+  font-size: 12.5px;
+  font-weight: 700;
+  opacity: 0.92;
+}
+
+/* Zigzag Path Arena */
+.path-arena {
+  position: relative;
+  padding: 14px 0 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+.path-arena.has-pet {
+  min-height: 224px;
+}
+.path-node-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 2;
+  transition: transform 0.2s ease;
+}
+.path-start-tag {
+  position: absolute;
+  top: -34px;
+  background: var(--card);
+  color: var(--brand-dark);
+  border: 2.5px solid var(--bd);
+  border-radius: 12px;
+  padding: 3px 11px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+  box-shadow: 0 3px 0 var(--bd);
+  animation: startBounce 1.5s ease-in-out infinite;
+  z-index: 4;
+}
+.path-start-tag::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  width: 9px;
+  height: 9px;
+  background: var(--card);
+  border-right: 2.5px solid var(--bd);
+  border-bottom: 2.5px solid var(--bd);
+}
+@keyframes startBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.node-ring {
+  padding: 6px;
+  border-radius: 50%;
+  border: 4px solid transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.node-ring.done {
+  border-color: var(--sun);
+  background: rgba(255, 201, 60, 0.16);
+}
+
+.path-node {
+  width: 76px;
+  height: 76px;
+  min-width: 76px;
+  min-height: 76px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--brand);
+  border: 3px solid var(--brand);
+  border-bottom: 8px solid var(--brand-dark);
+  color: #FFFFFF;
+  font-size: 32px;
+  position: relative;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+}
+.path-node:active {
+  transform: translateY(5px);
+  border-bottom-width: 3px;
+}
+.path-node.n-tuduy {
+  background: #9B78FF;
+  border-color: #9B78FF;
+  border-bottom-color: #7049DB;
+}
+.path-node.n-exam {
+  background: linear-gradient(180deg, #FFD644 0%, #FFB800 100%);
+  border-color: #FFB800;
+  border-bottom-color: #C78900;
+}
+.node-check {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--sun);
+  color: #523800;
+  border: 2.5px solid #FFFFFF;
+  font-size: 13px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+}
+.node-lbl {
+  margin-top: 6px;
+  background: var(--card);
+  border: 2px solid var(--bd);
+  border-radius: 12px;
+  padding: 3px 10px;
+  font-size: 13px;
+  font-weight: 800;
+  text-align: center;
+  max-width: 162px;
+  line-height: 1.25;
+  color: var(--tx);
+  box-shadow: 0 2px 0 var(--bd);
+}
+
+/* Interactive Pet Standing Beside the Path (Like Duo Owl!) */
+.path-pet-side {
+  position: absolute;
+  right: 8px;
+  top: 76px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 3;
+  width: 124px;
+}
+.path-pet-bubble {
+  background: var(--card);
+  color: var(--tx);
+  border: 2px solid var(--bd);
+  border-radius: 14px;
+  padding: 5px 9px;
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1.25;
+  text-align: center;
+  box-shadow: 0 3px 0 var(--bd);
+  margin-bottom: 4px;
+  max-width: 124px;
+  transition: transform 0.15s ease;
+}
+.path-pet-tap {
+  position: relative;
+  width: 98px;
+  height: 98px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.path-pet-tap .pet-svg-wrap {
+  width: 94px;
+  height: 94px;
+}
+.path-pet-tap .pet-acc.acc-no   { top: -3px; width: 36px; }
+.path-pet-tap .pet-acc.acc-non  { top: -11px; width: 42px; }
+.path-pet-tap .pet-acc.acc-kinh { top: 25px; width: 46px; }
+.path-pet-tap .pet-acc.acc-khan { bottom: 7px; width: 54px; }
+
+/* Fixed 5-Icon Bottom Navigation Bar */
+.bnav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 640px;
+  background: var(--card);
+  border-top: 3px solid var(--bd);
+  padding: 7px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 5px;
+  z-index: 90;
+  box-shadow: 0 -4px 16px rgba(0,0,0,0.06);
+}
+.bnav-btn {
+  min-height: 54px;
+  min-width: 0;
+  padding: 5px 2px 4px;
+  border-radius: 16px;
+  border: 2.5px solid transparent;
+  border-bottom-width: 2.5px;
+  background: transparent;
+  color: var(--mut);
+  flex-direction: column;
+  gap: 2px;
+  position: relative;
+}
+.bnav-btn:active {
+  transform: scale(0.94);
+}
+.bnav-btn.active {
+  background: var(--brand-soft);
+  border-color: var(--brand);
+  color: var(--brand-dark);
+}
+.bnav-ico {
+  font-size: 24px;
+  line-height: 1;
+}
+.bnav-lbl {
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.bnav-badge {
+  position: absolute;
+  top: 2px;
+  right: 8px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #FF4D6D;
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--card);
+}
+.bnav-dot {
+  position: absolute;
+  top: 5px;
+  right: 12px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #FF4D6D;
+  border: 2px solid var(--card);
+}
+body.has-nav #toast {
+  bottom: calc(86px + env(safe-area-inset-bottom, 0px));
+}
+
+/* 3-Role Login Selector */
+.role-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 0 0 12px;
+}
+.role-btn {
+  flex-direction: column;
+  gap: 3px;
+  min-height: 76px;
+  min-width: 0;
+  padding: 9px 6px;
+  border-radius: 20px;
+  font-size: 13.5px;
+  line-height: 1.15;
+}
+.role-btn .role-ico {
+  font-size: 26px;
+  line-height: 1;
+}
+.role-btn .role-sub {
+  font-size: 11px;
+  font-weight: 800;
+  opacity: 0.78;
+}
+.role-btn.active.r-kid {
+  background: var(--mint-soft);
+  border-color: var(--mint);
+  border-bottom-color: var(--mint-sh);
+  color: var(--ok);
+}
+.role-btn.active.r-parent {
+  background: #EBF5FF;
+  border-color: var(--pri);
+  border-bottom-color: var(--pri-sh);
+  color: var(--pri-sh);
+}
+.role-btn.active.r-super {
+  background: var(--lav-soft);
+  border-color: var(--lav);
+  border-bottom-color: var(--lav-sh);
+  color: var(--lav-sh);
+}
+:root[data-theme="dark"] .role-btn.active.r-parent {
+  background: #1F324D;
+  color: #8FC5FF;
+}
+
 /* Compact Top HUD Bar (Stars, Streak, Star-Lessons) */
 .hud-bar {
   display: grid;
@@ -1607,6 +2094,11 @@ label.chk input { width: 20px; height: 20px; margin: 0; }
   .hud-chip { font-size: 15.5px; padding: 7px 4px; }
   .pin-dots { gap: 6px; }
   .pin-bubble { width: 40px; height: 46px; font-size: 18px; border-radius: 14px; }
+  .path-pet-side { width: 106px; right: 2px; top: 82px; }
+  .path-pet-tap { width: 86px; height: 86px; }
+  .path-pet-tap .pet-svg-wrap { width: 82px; height: 82px; }
+  .duo-stat { padding: 4px 8px; font-size: 14.5px; }
+  .duo-me { font-size: 14px; padding: 4px 8px 4px 6px; }
 }
 </style>
 </head>
@@ -2071,6 +2563,7 @@ const CHEER_STICKERS=["💖","🌟","🧋","🏆","🍓","🎉","🚀","🌈"];
 function normPet(p){
   p.pet=Object.assign({type:null,level:1,exp:0,equippedHat:"",ownedHats:[]},p.pet||{});
   if(!Array.isArray(p.wrongIds))p.wrongIds=[];
+  if(!Array.isArray(p.todayTopics))p.todayTopics=[];
 }
 const petEmoji=p=>p.pet.type?PET[p.pet.type].e[p.pet.level-1]:"🥚";
 const hungry=p=>!!(p.lastStudyDate&&days(p.lastStudyDate,today())>=2);
@@ -2081,7 +2574,7 @@ function load(){
   if(!/^\d{6}$/.test(d.adminPin||""))d.adminPin=ADMIN_DEF;
   for(const id in P0){
     const base = P0[id];
-    d.p[id]=Object.assign({stars:0,streak:0,bestStreak:0,streakShields:0,todayLessons:0,todayStarLessons:0,lastStudyDate:null,recent:[],wrongIds:[],cheeredDate:null,cheer:null,sentCheer:null,examPassed:false,examEnabled:false,pin:base.pin,parentPin:base.parentPin},d.p[id]);
+    d.p[id]=Object.assign({stars:0,streak:0,bestStreak:0,streakShields:0,todayLessons:0,todayStarLessons:0,todayTopics:[],lastStudyDate:null,recent:[],wrongIds:[],cheeredDate:null,cheer:null,sentCheer:null,examPassed:false,examEnabled:false,pin:base.pin,parentPin:base.parentPin},d.p[id]);
     if(!/^\d{4}$/.test(d.p[id].pin||""))d.p[id].pin=base.pin;
     if(!/^\d{6}$/.test(d.p[id].parentPin||""))d.p[id].parentPin=base.parentPin;
   }
@@ -2091,11 +2584,11 @@ function load(){
 function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
 function settle(p){
   const t=today();if(!p.lastStudyDate||p.lastStudyDate===t)return;
-  const gap=days(p.lastStudyDate,t);p.todayLessons=0;p.todayStarLessons=0;
+  const gap=days(p.lastStudyDate,t);p.todayLessons=0;p.todayStarLessons=0;p.todayTopics=[];
   if(gap>1){const m=gap-1;if(p.streakShields>=m){p.streakShields-=m;p.lastStudyDate=yest(t)}else p.streak=0}
 }
 
-let D=load(),S={view:"gate",pid:null,pin:"",pm:"",pmInfo:false,adminRole:null,adminKidId:null,ans:"",ses:null,pad:false,padCol:"#3A2E28",padErase:false,rs:0,res:null,pickPet:"",mgFilter:"all",mgMode:"all",mgSearch:"",openTopics:{},justFed:false,draftImg:"",editImg:"",addPreset:null,studyMode:"",teaseIdx:0,cheerSeenDate:"",cheerSticker:"💖",cheerText:""},TL=[],lastRoute="";
+let D=load(),S={view:"gate",loginRole:"kid",pathFilter:"all",pid:null,pin:"",pm:"",pmInfo:false,adminRole:null,adminKidId:null,ans:"",ses:null,pad:false,padCol:"#3A2E28",padErase:false,rs:0,res:null,pickPet:"",mgFilter:"all",mgMode:"all",mgSearch:"",openTopics:{},justFed:false,draftImg:"",editImg:"",addPreset:null,studyMode:"",teaseIdx:0,cheerSeenDate:"",cheerSticker:"💖",cheerText:""},TL=[],lastRoute="";
 const getAdminPin = () => (/^\d{6}$/.test(D.adminPin||"") ? D.adminPin : ADMIN_DEF);
 const getKidPin = id => (/^\d{4}$/.test((D.p[id]&&D.p[id].pin)||"") ? D.p[id].pin : P0[id].pin);
 const getParentPin = id => (/^\d{6}$/.test((D.p[id]&&D.p[id].parentPin)||"") ? D.p[id].parentPin : P0[id].parentPin);
@@ -2159,12 +2652,14 @@ function np(x){
 }
 
 function renderPinBubbles(){
-  const b = i => {
-    const ext = i >= 4;
+  const needLen = S.loginRole === "kid" ? 4 : 6;
+  const ico = S.loginRole === "kid" ? "⭐" : (S.loginRole === "parent" ? "🔑" : "👑");
+  const cls = S.loginRole === "kid" ? "" : "ext";
+  const slots = Array.from({length: needLen}, (_, i) => {
     const fill = i < S.pin.length;
-    return `<div class="pin-bubble ${ext?"ext":""} ${fill?"filled":""}">${fill?(ext?"🔑":"⭐"):""}</div>`;
-  };
-  return `<div class="pin-dots" id="disp">${[0,1,2,3].map(b).join("")}<span class="pin-sep">·</span>${[4,5].map(b).join("")}</div>`;
+    return `<div class="pin-bubble ${cls} ${fill?"filled":""}">${fill?ico:""}</div>`;
+  }).join("");
+  return `<div class="pin-dots" id="disp">${slots}</div>`;
 }
 
 function topicIcon(t, m){
@@ -2179,199 +2674,238 @@ function topicIcon(t, m){
 /* ===== VIEWS ===== */
 const V={};
 
+const KID_NAV_VIEWS = ["home","farm","review","sibling","more"];
+
+function kidHeader(title, sub, rightHtml=""){
+  const x = P0[S.pid], p = prof();
+  const kidIco = x.grade === 4 ? "🥑" : "🍓";
+  return `<div class="duo-header">
+    <div class="duo-hud">
+      <span class="duo-me">${kidIco} ${esc(x.nick)} · L${x.grade}</span>
+      <div class="duo-stats">
+        <span class="duo-stat" title="Chuỗi ngày">🔥 ${p.streak}${p.streakShields?` 🛡️${p.streakShields}`:""}</span>
+        <span class="duo-stat" title="Số sao">⭐ ${p.stars}</span>
+        <span class="duo-stat" title="Lượt có sao hôm nay">🎯 ${p.todayStarLessons}/3</span>
+      </div>
+    </div>
+    <div class="duo-banner">
+      <div style="min-width:0">
+        <div class="duo-banner-title">${esc(title)}</div>
+        ${sub?`<div class="duo-banner-sub">${esc(sub)}</div>`:""}
+      </div>
+      ${rightHtml}
+    </div>
+  </div>`;
+}
+
+function bottomNav(){
+  const x = P0[S.pid], p = prof();
+  const pt = p.pet;
+  const canFeed = p.stars >= 10 && pt.level < 4 && !(pt.level===3 && pt.exp>=expNeed(3) && !p.examPassed);
+  const wrongCount = Q.filter(q=>q.grade===x.grade && (p.wrongIds||[]).includes(q.id)).length;
+  const unreadCheer = p.cheer && p.cheer.date === today() && S.cheerSeenDate !== today();
+  const tabs = [
+    ["home", "📚", "Học", ""],
+    ["farm", "🐾", "Pet", canFeed ? '<span class="bnav-dot"></span>' : ""],
+    ["review", "🩹", "Ôn sai", wrongCount ? `<span class="bnav-badge">${wrongCount>9?"9+":wrongCount}</span>` : ""],
+    ["sibling", "💌", "Chị em", unreadCheer ? '<span class="bnav-dot"></span>' : ""],
+    ["more", "⚙️", "Khác", ""]
+  ];
+  return `<nav class="bnav" aria-label="Điều hướng chính">
+    ${tabs.map(([id, ico, lbl, badge]) => `
+      <button type="button" class="bnav-btn ${S.view===id?"active":""}" onclick="goTab('${id}')">
+        ${badge}
+        <span class="bnav-ico">${ico}</span>
+        <span class="bnav-lbl">${lbl}</span>
+      </button>
+    `).join("")}
+  </nav>`;
+}
+
 V.gate=()=>{
   const dotCls = !cloudOn ? "" : (syncTxt.includes("đã đồng bộ") ? "on" : "off");
+  const roles = [
+    ["kid", "🌟", "Bé học", "4 số", "r-kid"],
+    ["parent", "👨‍👩‍👧", "Phụ huynh", "6 số", "r-parent"],
+    ["super", "👑", "Quản lí", "6 số", "r-super"]
+  ];
+  const rolePrompt = S.loginRole === "kid"
+    ? "Nhập mã PIN 4 số của bé để vào học toán!"
+    : (S.loginRole === "parent" ? "Nhập mã PIN 6 số của phụ huynh để xem tiến độ con" : "Nhập mã PIN 6 số của Quản lí hệ thống");
+  const roleHeading = S.loginRole === "kid"
+    ? "🌟 Góc Bé Học"
+    : (S.loginRole === "parent" ? "👨‍👩‍👧 Góc Phụ Huynh" : "👑 Góc Quản Lí");
+
   return `
-  <div class="topbar">
+  <div class="topbar" style="margin-bottom:8px">
     <span class="pill" style="font-size:13px">🏡 Học Toán Gia Đình</span>
     ${utilBtns()}
   </div>
 
-  <div class="hero-banner pop-in" style="padding:16px 16px 14px;margin-bottom:12px">
+  <div class="hero-banner pop-in" style="padding:12px 14px 10px;margin-bottom:10px">
     <div class="login-pets">
-      <div class="lp">${PET_SVGS.bo[2]}</div>
-      <div class="lp">${PET_SVGS.tom[2]}</div>
-      <div class="lp">${PET_SVGS.lua[2]}</div>
+      <div class="lp" style="width:44px;height:44px">${PET_SVGS.bo[2]}</div>
+      <div class="lp" style="width:44px;height:44px">${PET_SVGS.tom[2]}</div>
+      <div class="lp" style="width:44px;height:44px">${PET_SVGS.lua[2]}</div>
     </div>
-    <h1 class="title-logo">MATogetHer</h1>
-    <div class="sync-pill" id="syncPill"><span class="sync-dot ${dotCls}"></span>${esc(syncTxt)}</div>
+    <h1 class="title-logo" style="font-size:31px">MATogetHer</h1>
+    <div class="sync-pill" id="syncPill" style="margin-top:4px"><span class="sync-dot ${dotCls}"></span>${esc(syncTxt)}</div>
   </div>
 
-  <div class="card pop-in" style="text-align:center;padding:16px 14px 12px;margin:0 0 12px">
-    <div class="big" style="font-size:22px">🔑 Nhập mã PIN</div>
-    <p class="mut" style="margin:3px 0 4px;font-size:13.5px">Bé nhập <b>4 số</b> · Phụ huynh & Quản lí nhập <b>6 số</b></p>
+  <div class="role-grid">
+    ${roles.map(([k, ico, name, sub, cls]) => `
+      <button type="button" class="role-btn ${cls} ${S.loginRole===k?"active":""}" onclick="setLoginRole('${k}')">
+        <span class="role-ico">${ico}</span>
+        <span>${name}</span>
+        <span class="role-sub">${sub}</span>
+      </button>
+    `).join("")}
+  </div>
+
+  <div class="card pop-in" style="text-align:center;padding:14px 12px 10px;margin:0 0 10px">
+    <div class="big" style="font-size:20px">${roleHeading}</div>
+    <p class="mut" style="margin:2px 0 4px;font-size:13px">${rolePrompt}</p>
     ${renderPinBubbles()}
-    <p id="pm" class="${S.pmInfo?"pin-hint":"bad"}" style="min-height:1.45em;margin:4px 0 0;font-size:14px">${esc(S.pm)}</p>
+    <p id="pm" class="bad" style="min-height:1.35em;margin:4px 0 0;font-size:14px">${esc(S.pm)}</p>
   </div>
 
   ${np("clr")}`;
 };
 
 V.home=()=>{
-  const x=P0[S.pid],p=prof(),o=Object.values(P0).find(y=>y.id!==S.pid),op=D.p[o.id];
-  const pt=p.pet, P=pt.type?PET[pt.type]:null;
-  const need=expNeed(pt.level);
-  const expPct=pt.level>=4?100:Math.min(100,Math.round(pt.exp/need*100));
-  const isSleepy=hungry(p);
-  const canFeed = p.stars >= 10 && pt.level < 4 && !(pt.level===3 && pt.exp>=expNeed(3) && !p.examPassed);
-  const sibTitle = o.grade > x.grade ? `Chị ${o.nick}` : `Em ${o.nick}`;
-  const wrongCount = Q.filter(q=>q.grade===x.grade && (p.wrongIds||[]).includes(q.id)).length;
-  const hasCheerToday = p.cheer && p.cheer.date === today();
-  const unreadCheer = hasCheerToday && S.cheerSeenDate !== today();
-  const initBubble = isSleepy ? "Đói bụng quá 😴 Học 1 bài đi!" : `Chào ${x.nick}! Chạm mình đi 💕`;
+  const x=P0[S.pid], p=prof(), pt=p.pet;
+  const sgkTopics = [...new Map(Q.filter(q=>q.grade===x.grade&&q.mode==="sgk").map(q=>[q.topic,q.mode]))];
+  const tuduyTopics = [...new Map(Q.filter(q=>q.grade===x.grade&&q.mode==="tuduy").map(q=>[q.topic,q.mode]))];
+  TL = sgkTopics.concat(tuduyTopics);
+  const doneSet = new Set(p.todayTopics || []);
+  const isSleepy = hungry(p);
+  const petBubble = isSleepy ? "Đói bụng quá 😴 Học 1 bài đi!" : `Chào ${x.nick}! Chạm mình đi 💕`;
+  const offsets = [0, -48, -68, -42, 0, 48, 68, 42];
+  const showSgk = S.pathFilter === "all" || S.pathFilter === "sgk";
+  const showTd = S.pathFilter === "all" || S.pathFilter === "tuduy";
 
-  return `
-  <div class="topbar" style="margin-bottom:10px">
-    <button class="icon-btn" onclick="logout()">🔒 Đổi người</button>
-    <div class="big" style="font-size:21px">Chào ${esc(x.nick)}! 🌟</div>
-    ${utilBtns()}
-  </div>
+  // Find first node that hasn't been done today to show bouncing "BẮT ĐẦU" badge
+  let firstUnstarted = TL.findIndex(([t,m]) =>
+    ((m==="sgk"&&showSgk)||(m==="tuduy"&&showTd)) && !doneSet.has(t)
+  );
+  if(firstUnstarted < 0) firstUnstarted = TL.findIndex(([t,m]) => (m==="sgk"&&showSgk)||(m==="tuduy"&&showTd));
 
-  ${hudBar(p)}
+  const renderZigzag = (items, offsetStartIdx, isTuduy, withPet) => {
+    if(!items.length) return `<div class="card" style="text-align:center"><p class="mut" style="margin:0">Chưa có chủ đề nào trong mục này.</p></div>`;
+    const nodesHtml = items.map(([topic, mode], localIdx) => {
+      const globalIdx = offsetStartIdx + localIdx;
+      const dx = offsets[localIdx % offsets.length];
+      const done = doneSet.has(topic);
+      const isStart = globalIdx === firstUnstarted;
+      const nodeCls = isTuduy ? "n-tuduy" : "";
+      return `<div class="path-node-wrap" style="transform:translateX(${dx}px)">
+        ${isStart ? `<div class="path-start-tag">BẮT ĐẦU</div>` : ""}
+        <div class="node-ring ${done?"done":""}">
+          <button type="button" class="path-node ${nodeCls}" onclick="bg(${globalIdx})" aria-label="${esc(topic)}">
+            ${topicIcon(topic, mode)}
+            ${done ? '<span class="node-check">✓</span>' : ""}
+          </button>
+        </div>
+        <div class="node-lbl">${esc(topic)}</div>
+      </div>`;
+    }).join("");
 
-  <div class="home-pet-card pop-in">
-    <svg class="cloud" style="top:12px;left:12px;width:62px" viewBox="0 0 80 40"><path d="M18 32 H62 C70 32 74 26 72 20 C70 14 63 12 58 14 C54 6 42 4 34 10 C28 8 20 12 18 18 C12 18 8 24 10 29 C12 31 15 32 18 32 Z" fill="#FFFFFF"/></svg>
-    <svg class="cloud" style="top:26px;left:250px;width:48px;animation-delay:-8s" viewBox="0 0 80 40"><path d="M18 32 H62 C70 32 74 26 72 20 C70 14 63 12 58 14 C54 6 42 4 34 10 C28 8 20 12 18 18 C12 18 8 24 10 29 C12 31 15 32 18 32 Z" fill="#FFFFFF"/></svg>
-
-    <div class="home-pet-row">
-      <div class="home-pet-left">
-        <div class="pet-speech" id="petSpeech">${esc(initBubble)}</div>
-        <div class="home-pet-tap" id="petStageTap" onclick="teasePet()">
+    const petHtml = withPet ? `
+      <div class="path-pet-side">
+        <div class="path-pet-bubble" id="petSpeech">${esc(petBubble)}</div>
+        <div class="path-pet-tap" id="petStageTap" onclick="teasePet()">
           <div class="pet-svg-wrap ${isSleepy?"sleepy":""}" id="petWrap">
             ${renderPetGraphic(p, "full")}
           </div>
         </div>
-        <div style="font-size:12.5px;font-weight:800;color:#4B6637;margin-top:-2px">
-          👆 Chạm vào ${P ? esc(P.n) : "Pet"} để chọc ghẹo!
-        </div>
-      </div>
+      </div>` : "";
 
-      <div class="home-pet-side">
-        <div class="pet-meta-pill">
-          <div style="font-family:var(--font-display);font-size:15px;font-weight:800;line-height:1.2">${P ? esc(P.n) : "Pet"} · Cấp ${pt.level}</div>
-          <div class="bar bar-sun" style="height:10px;margin:5px 0 3px;padding:2px"><i style="width:${expPct}%"></i></div>
-          <div style="font-size:11.5px;font-weight:800;color:#8A5E00">${pt.level>=4?"👑 Siêu Cấp":`${pt.exp}/${need} EXP`}</div>
-        </div>
-        <button class="btn-mint farm-side-btn" onclick="playSfx('tap');S.view='farm';S.fm='';render()">
-          ${canFeed?'<span class="pulse-dot"></span>':""}
-          <span style="font-size:26px;line-height:1">🐾</span>
-          <span>Trại Pet</span>
-        </button>
-      </div>
-    </div>
-  </div>
+    return `<div class="path-arena ${withPet?"has-pet":""}">${nodesHtml}${petHtml}</div>`;
+  };
 
-  <button class="hub-btn hub-study pop-in" onclick="openStudy()">
-    <div class="hub-left">
-      <div class="hub-ico">📚</div>
-      <div style="min-width:0">
-        <div class="hub-title">
-          <span>Học tập</span>
-          ${p.examEnabled ? '<span class="hub-badge">🏆 Bài thi!</span>' : (wrongCount ? `<span class="hub-badge">🩹 ${wrongCount} lỗi cũ</span>` : "")}
-        </div>
-        <div class="hub-sub">Toán SGK · Tư duy · Sửa lỗi cũ</div>
-      </div>
-    </div>
-    <div style="font-size:22px;font-weight:900">▶</div>
-  </button>
-
-  <button class="hub-btn hub-sibling pop-in" onclick="openSibling()">
-    <div class="hub-left">
-      <div class="sibling-mini-pet" style="width:52px;height:52px;border-radius:16px">${renderPetGraphic(op,"mini")}</div>
-      <div style="min-width:0">
-        <div class="hub-title" style="font-size:20px">
-          <span>Góc chị em</span>
-          ${unreadCheer ? '<span class="hub-badge pink">💌 Thư mới!</span>' : ""}
-        </div>
-        <div class="hub-sub">
-          ${hasCheerToday ? `${esc(p.cheer.sticker||"💌")} ${esc(p.cheer.from)}: "${esc(p.cheer.msg)}"` : `${esc(sibTitle)}: 🔥 ${op.streak} ngày · hôm nay ${op.todayLessons} lượt`}
-        </div>
-      </div>
-    </div>
-    <div style="font-size:18px;color:var(--pink-sh);font-weight:900">➜</div>
-  </button>`;
-};
-
-V.study=()=>{
-  const x=P0[S.pid], p=prof();
-  const sgkTopics = [...new Map(Q.filter(q=>q.grade===x.grade&&q.mode==="sgk").map(q=>[q.topic,q.mode]))];
-  const tuduyTopics = [...new Map(Q.filter(q=>q.grade===x.grade&&q.mode==="tuduy").map(q=>[q.topic,q.mode]))];
-  const wrongPool = Q.filter(q=>q.grade===x.grade && (p.wrongIds||[]).includes(q.id));
-
-  if(S.studyMode === "sgk" || S.studyMode === "tuduy"){
-    const isSgk = S.studyMode === "sgk";
-    TL = isSgk ? sgkTopics : tuduyTopics;
-    return `
-    <div class="topbar" style="margin-bottom:10px">
-      <button class="icon-btn" onclick="playSfx('tap');S.studyMode='';render()">← Kiểu học</button>
-      <div class="big" style="font-size:20px">${isSgk?"📘 Toán SGK":"🧠 Toán Tư Duy"}</div>
-      ${utilBtns()}
-    </div>
-    ${hudBar(p)}
-    <h3 style="margin-top:6px">${isSgk?"📘 Chủ đề Sách Giáo Khoa":"🧠 Chủ đề Toán Tư Duy"} <span class="mut" style="font-size:13.5px">(5 câu/lượt)</span></h3>
-    ${TL.length ? TL.map(([t,m],i)=>`
-      <button class="lesson-btn pop-in" onclick="bg(${i})">
-        <div class="lesson-left">
-          <div class="lesson-ico ${m==="tuduy"?"tuduy":""}">${topicIcon(t,m)}</div>
-          <div>
-            <div class="lesson-title">${esc(t)}</div>
-            <span class="tag ${m==="sgk"?"tag-sgk":"tag-tuduy"}">${m==="sgk"?"📘 SGK":"🧠 Tư duy"}</span>
-          </div>
-        </div>
-        <div class="play-chip">▶</div>
-      </button>
-    `).join("") : `<div class="card" style="text-align:center"><p class="mut">Chưa có câu hỏi nào cho mục này ở Lớp ${x.grade}.</p></div>`}`;
-  }
+  const hasCheerToday = p.cheer && p.cheer.date === today() && S.cheerSeenDate !== today();
 
   return `
-  <div class="topbar" style="margin-bottom:10px">
-    <button class="icon-btn" onclick="playSfx('tap');S.view='home';render()">← Trang chính</button>
-    <div class="big" style="font-size:21px">📚 Học tập</div>
-    ${utilBtns()}
+  ${kidHeader(`Hành trình Lớp ${x.grade}`, "Chọn bài bất kỳ để luyện ngay (5 câu/lượt)")}
+  <div class="kid-body">
+    ${hasCheerToday ? `
+    <button type="button" class="card card-sun w pop-in" style="padding:10px 14px;margin:0 0 10px;justify-content:flex-start;text-align:left;gap:10px;min-height:0" onclick="goTab('sibling')">
+      <span style="font-size:30px;line-height:1">${esc(p.cheer.sticker||"💌")}</span>
+      <span style="flex:1;min-width:0;font-size:14px;line-height:1.3">
+        <b>${esc(p.cheer.from)} vừa cổ vũ bé:</b> "${esc(p.cheer.msg)}"
+      </span>
+    </button>` : ""}
+
+    ${p.examEnabled ? `
+    <button class="btn-sun w pop-in" style="margin:0 0 12px;padding:13px 14px;flex-direction:column;gap:2px" onclick="bx()">
+      <span style="font-size:18px">🏆 Làm Bài Thi Cuối Kì (10 câu)</span>
+      <span style="font-size:12.5px;opacity:0.88">Đạt từ 80% để mở khóa Pet Siêu Cấp 4!</span>
+    </button>` : ""}
+
+    <div class="path-tabs">
+      <button type="button" class="path-tab ${S.pathFilter==="all"?"active":""}" onclick="setPathFilter('all')">✨ Tất cả</button>
+      <button type="button" class="path-tab ${S.pathFilter==="sgk"?"active":""}" onclick="setPathFilter('sgk')">📘 SGK (${sgkTopics.length})</button>
+      <button type="button" class="path-tab is-td ${S.pathFilter==="tuduy"?"active":""}" onclick="setPathFilter('tuduy')">🧠 Tư duy (${tuduyTopics.length})</button>
+    </div>
+
+    ${showSgk ? `
+      <div class="unit-banner">
+        <div>
+          <div class="unit-banner-t">📘 Cửa 1 · Toán SGK</div>
+          <div class="unit-banner-s">Bám sát sách giáo khoa · Mở khóa tự do</div>
+        </div>
+        <span style="font-size:26px">📖</span>
+      </div>
+      ${renderZigzag(sgkTopics, 0, false, true)}
+    ` : ""}
+
+    ${showTd ? `
+      <div class="unit-banner u-tuduy">
+        <div>
+          <div class="unit-banner-t">🧠 Cửa 2 · Toán Tư Duy</div>
+          <div class="unit-banner-s">Quy luật, logic & thử thách nâng cao</div>
+        </div>
+        <span style="font-size:26px">🚀</span>
+      </div>
+      ${renderZigzag(tuduyTopics, sgkTopics.length, true, !showSgk)}
+    ` : ""}
   </div>
+  ${bottomNav()}`;
+};
 
-  ${hudBar(p)}
+V.review=()=>{
+  const x=P0[S.pid], p=prof();
+  const wrongPool = Q.filter(q=>q.grade===x.grade && (p.wrongIds||[]).includes(q.id));
+  const byTopic = {};
+  wrongPool.forEach(q => { byTopic[q.topic] = (byTopic[q.topic]||0) + 1; });
+  const topicRows = Object.entries(byTopic).map(([t, cnt]) =>
+    `<div class="row" style="padding:8px 0;border-bottom:1.5px dashed var(--bd)"><span>${topicIcon(t,"")} ${esc(t)}</span><span class="pill" style="background:var(--pink-soft);color:var(--bad)">${cnt} câu</span></div>`
+  ).join("");
 
-  ${p.examEnabled ? `
-  <button class="btn-sun w pop-in" style="margin:0 0 14px;padding:15px;flex-direction:column;gap:2px" onclick="bx()">
-    <span style="font-size:19px">🏆 Làm Bài Thi Cuối Kì (10 câu)</span>
-    <span style="font-size:13px;opacity:0.88">Đạt từ 80% để mở khóa Pet Siêu Cấp 4!</span>
-  </button>` : ""}
-
-  <h3 style="margin-top:4px">✨ Chọn kiểu học cho Lớp ${x.grade}</h3>
-
-  <button class="mode-card m-sgk pop-in" onclick="openStudyMode('sgk')">
-    <div class="hub-left">
-      <div class="lesson-ico" style="width:54px;height:54px;font-size:28px;background:#FFFFFF;border-color:#A8D5FF">📘</div>
-      <div>
-        <div class="hub-title" style="font-size:21px">Toán SGK</div>
-        <div class="hub-sub">Bám sát sách giáo khoa · ${sgkTopics.length} chủ đề</div>
+  return `
+  ${kidHeader("🩹 Sửa Lỗi Cũ", wrongPool.length ? `Còn ${wrongPool.length} câu cần chinh phục lại` : "Hôm nay không còn câu sai nào!")}
+  <div class="kid-body">
+    ${wrongPool.length ? `
+      <div class="card card-pink pop-in" style="text-align:center;padding:20px 16px">
+        <div style="font-size:52px;line-height:1">🩹</div>
+        <div class="big" style="margin:6px 0 4px">Còn ${wrongPool.length} câu từng làm sai</div>
+        <p class="mut" style="margin:0 0 14px">Làm đúng ngay lần đầu để xóa sạch khỏi danh sách lỗi cũ và nhận sao nhé!</p>
+        <button class="btn-pink w" style="font-size:19px" onclick="br()">🚀 Bắt đầu sửa lỗi (tối đa 5 câu)</button>
       </div>
-    </div>
-    <div class="play-chip">▶</div>
-  </button>
-
-  <button class="mode-card m-tuduy pop-in" onclick="openStudyMode('tuduy')">
-    <div class="hub-left">
-      <div class="lesson-ico tuduy" style="width:54px;height:54px;font-size:28px;background:#FFFFFF;border-color:#D3C1FF">🧠</div>
-      <div>
-        <div class="hub-title" style="font-size:21px">Toán Tư Duy</div>
-        <div class="hub-sub">Logic, quy luật & nâng cao · ${tuduyTopics.length} chủ đề</div>
+      <div class="card">
+        <div style="font-weight:900;font-size:15.5px;margin-bottom:4px">📋 Phân bổ câu sai theo chủ đề:</div>
+        ${topicRows}
       </div>
-    </div>
-    <div class="play-chip" style="background:var(--lav);box-shadow:0 3px 0 var(--lav-sh)">▶</div>
-  </button>
-
-  <button class="mode-card m-review ${wrongPool.length?"":"clean"} pop-in" onclick="br()">
-    <div class="hub-left">
-      <div class="lesson-ico" style="width:54px;height:54px;font-size:28px;background:#FFFFFF;border-color:${wrongPool.length?"#FFC2D4":"#A9E6C0"}">${wrongPool.length?"🩹":"✨"}</div>
-      <div>
-        <div class="hub-title" style="font-size:21px">Sửa Lỗi Cũ</div>
-        <div class="hub-sub">${wrongPool.length ? `Ôn lại ${wrongPool.length} câu từng làm sai` : "Tuyệt quá! Không còn câu sai nào 🎉"}</div>
+    ` : `
+      <div class="card card-mint pop-in" style="text-align:center;padding:28px 18px">
+        <div style="width:110px;height:110px;margin:0 auto 6px;position:relative">${renderPetGraphic(p,"mini")}</div>
+        <div class="big ok" style="margin-bottom:6px">Tuyệt vời quá ${esc(x.nick)} ơi! 🎉</div>
+        <p class="mut" style="margin:0 0 16px">Bé không còn câu sai nào tồn đọng cả. Quay lại đường học để chinh phục thêm bài mới nhé!</p>
+        <button class="btn-mint w" onclick="goTab('home')">📚 Về hành trình học</button>
       </div>
-    </div>
-    <div class="play-chip" style="background:${wrongPool.length?"var(--pink)":"var(--mint)"};box-shadow:0 3px 0 ${wrongPool.length?"var(--pink-sh)":"var(--mint-sh)"}">${wrongPool.length?"▶":"✓"}</div>
-  </button>`;
+    `}
+  </div>
+  ${bottomNav()}`;
 };
 
 V.sibling=()=>{
@@ -2382,56 +2916,90 @@ V.sibling=()=>{
   const sentToday = p.sentCheer && p.sentCheer.date === today() ? p.sentCheer : null;
 
   return `
-  <div class="topbar" style="margin-bottom:10px">
-    <button class="icon-btn" onclick="playSfx('tap');S.view='home';render()">← Trang chính</button>
-    <div class="big" style="font-size:21px">💌 Góc chị em</div>
-    ${utilBtns()}
+  ${kidHeader("💌 Góc Chị Em", `Xem tiến độ & gửi lời chúc cho ${sibTitle}`)}
+  <div class="kid-body">
+    ${hasCheerToday ? `
+    <div class="card card-sun pop-in" style="padding:14px 16px;display:flex;align-items:center;gap:12px;margin-top:0">
+      <span style="font-size:40px;line-height:1">${esc(p.cheer.sticker||"💌")}</span>
+      <div style="flex:1;min-width:0;font-size:15px;line-height:1.4">
+        <b>${esc(p.cheer.from)} vừa gửi lời cổ vũ hôm nay:</b><br>
+        "${esc(p.cheer.msg)}"
+      </div>
+    </div>` : ""}
+
+    <div class="card card-pink pop-in" style="text-align:center;padding:18px 14px;margin-top:4px">
+      <div style="width:110px;height:110px;margin:0 auto 4px;position:relative">
+        <div class="pet-svg-wrap" style="width:110px;height:110px">${renderPetGraphic(op,"full")}</div>
+      </div>
+      <div class="big" style="font-size:23px">${esc(sibTitle)} <span class="grade-badge" style="vertical-align:middle">Lớp ${o.grade}</span></div>
+      <div class="mut" style="margin-top:3px">
+        ${op.pet.type ? `${PET[op.pet.type].t[op.pet.level-1]} (Cấp ${op.pet.level}/4)` : "Chưa chọn thú cưng"}
+      </div>
+
+      <div class="hud-bar" style="margin:12px 0 14px">
+        <div class="hud-chip h-star">⭐ <span>${op.stars}</span></div>
+        <div class="hud-chip h-fire">🔥 <span>${op.streak}</span></div>
+        <div class="hud-chip h-goal">📝 <span>${op.todayLessons} lượt</span></div>
+      </div>
+
+      ${cheeredToday ? `
+        <div class="card card-mint" style="margin:0;padding:12px 14px;text-align:left;display:flex;align-items:center;gap:10px">
+          <span style="font-size:32px;line-height:1">${esc((sentToday&&sentToday.sticker)||"💖")}</span>
+          <div style="flex:1;min-width:0;font-size:14.5px">
+            <div style="color:var(--ok);font-weight:900">✅ Đã gửi cổ vũ cho ${esc(sibTitle)} hôm nay!</div>
+            ${sentToday?`<div class="mut" style="margin-top:2px">"${esc(sentToday.msg)}"</div>`:""}
+          </div>
+        </div>` : `
+        <div class="card" style="margin:0;padding:14px;text-align:center">
+          <div style="font-size:15px;font-weight:900;margin-bottom:2px">✨ Chọn sticker & ghi lời chúc cho ${esc(sibTitle)}</div>
+          <div class="sticker-grid">
+            ${CHEER_STICKERS.map(st=>`<button type="button" class="sticker-btn ${S.cheerSticker===st?"selected":""}" onclick="pickSticker('${st}')">${st}</button>`).join("")}
+          </div>
+          <div class="preset-chips">
+            ${CHEER_PRESETS_INLINE()}
+          </div>
+          <input id="cheerInput" maxlength="80" value="${esc(S.cheerText)}" oninput="S.cheerText=this.value" placeholder="Ghi lời chúc riêng (hoặc bấm câu mẫu ở trên)...">
+          <button class="btn-pink w" style="margin-top:6px" onclick="sendCheer('${o.id}')">${esc(S.cheerSticker)} Gửi lời cổ vũ tới ${esc(sibTitle)}</button>
+        </div>`}
+    </div>
   </div>
+  ${bottomNav()}`;
+};
 
-  ${hasCheerToday ? `
-  <div class="card card-sun pop-in" style="padding:14px 16px;display:flex;align-items:center;gap:12px">
-    <span style="font-size:40px;line-height:1">${esc(p.cheer.sticker||"💌")}</span>
-    <div style="flex:1;min-width:0;font-size:15px;line-height:1.4">
-      <b>${esc(p.cheer.from)} vừa gửi lời cổ vũ hôm nay:</b><br>
-      "${esc(p.cheer.msg)}"
-    </div>
-  </div>` : ""}
-
-  <div class="card card-pink pop-in" style="text-align:center;padding:20px 16px">
-    <div style="width:118px;height:118px;margin:0 auto 4px;position:relative">
-      <div class="pet-svg-wrap" style="width:118px;height:118px">${renderPetGraphic(op,"full")}</div>
-    </div>
-    <div class="big" style="font-size:24px">${esc(sibTitle)} <span class="grade-badge" style="vertical-align:middle">Lớp ${o.grade}</span></div>
-    <div class="mut" style="margin-top:3px">
-      ${op.pet.type ? `${PET[op.pet.type].t[op.pet.level-1]} (Cấp ${op.pet.level}/4)` : "Chưa chọn thú cưng"}
-    </div>
-
-    <div class="hud-bar" style="margin:12px 0 14px">
-      <div class="hud-chip h-star">⭐ <span>${op.stars}</span></div>
-      <div class="hud-chip h-fire">🔥 <span>${op.streak}</span></div>
-      <div class="hud-chip h-goal">📝 <span>${op.todayLessons} lượt</span></div>
-    </div>
-
-    ${cheeredToday ? `
-      <div class="card card-mint" style="margin:0;padding:12px 14px;text-align:left;display:flex;align-items:center;gap:10px">
-        <span style="font-size:32px;line-height:1">${esc((sentToday&&sentToday.sticker)||"💖")}</span>
-        <div style="flex:1;min-width:0;font-size:14.5px">
-          <div style="color:var(--ok);font-weight:900">✅ Đã gửi cổ vũ cho ${esc(sibTitle)} hôm nay!</div>
-          ${sentToday?`<div class="mut" style="margin-top:2px">"${esc(sentToday.msg)}"</div>`:""}
+V.more=()=>{
+  const x = P0[S.pid], p = prof();
+  const isDark = (document.documentElement.getAttribute("data-theme") === "dark");
+  const pt = p.pet, P = pt.type ? PET[pt.type] : null;
+  return `
+  ${kidHeader("⚙️ Cài Đặt & Hồ Sơ", `${x.name} (${x.nick}) · Lớp ${x.grade}`)}
+  <div class="kid-body">
+    <div class="card pop-in" style="display:flex;align-items:center;gap:14px;margin-top:2px">
+      <div style="width:76px;height:76px;flex-shrink:0;position:relative">${renderPetGraphic(p,"mini")}</div>
+      <div style="flex:1;min-width:0">
+        <div class="big" style="font-size:22px">${esc(x.name)} (${esc(x.nick)})</div>
+        <div class="mut" style="font-size:13.5px">Lớp ${x.grade} · ${P ? `${P.t[pt.level-1]} (Cấp ${pt.level})` : "Chưa chọn Pet"}</div>
+        <div class="mini-stats" style="margin-top:6px">
+          <span class="pill">🔥 Kỷ lục: ${p.bestStreak||p.streak} ngày</span>
+          <span class="pill">📝 Hôm nay: ${p.todayLessons} lượt</span>
         </div>
-      </div>` : `
-      <div class="card" style="margin:0;padding:14px;text-align:center">
-        <div style="font-size:15.5px;font-weight:900;margin-bottom:2px">✨ Chọn sticker & ghi lời chúc cho ${esc(sibTitle)}</div>
-        <div class="sticker-grid">
-          ${CHEER_STICKERS.map(st=>`<button type="button" class="sticker-btn ${S.cheerSticker===st?"selected":""}" onclick="pickSticker('${st}')">${st}</button>`).join("")}
-        </div>
-        <div class="preset-chips">
-          ${CHEER_PRESETS_INLINE()}
-        </div>
-        <input id="cheerInput" maxlength="80" value="${esc(S.cheerText)}" oninput="S.cheerText=this.value" placeholder="Ghi lời chúc riêng (hoặc bấm câu mẫu ở trên)...">
-        <button class="btn-pink w" style="margin-top:6px" onclick="sendCheer('${o.id}')">${esc(S.cheerSticker)} Gửi lời cổ vũ tới ${esc(sibTitle)}</button>
-      </div>`}
-  </div>`;
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="big" style="font-size:19px;margin-bottom:10px">🎛️ Tùy chỉnh nhanh</div>
+      <button type="button" class="w" style="justify-content:space-between;margin-bottom:10px" onclick="toggleSfx()">
+        <span>${SFX_ON?"🔊 Âm thanh hiệu ứng":"🔇 Âm thanh hiệu ứng"}</span>
+        <span class="pill" style="background:${SFX_ON?"var(--mint-soft)":"var(--bg)"};color:${SFX_ON?"var(--ok)":"var(--mut)"}">${SFX_ON?"Đang BẬT":"Đang TẮT"}</span>
+      </button>
+      <button type="button" class="w" style="justify-content:space-between" onclick="toggleTheme()">
+        <span>${isDark?"🌙 Giao diện Tối":"☀️ Giao diện Sáng"}</span>
+        <span class="pill">Bấm để đổi</span>
+      </button>
+    </div>
+
+    <button type="button" class="btn-pink w" style="margin-top:8px" onclick="logout()">🔒 Đổi người / Đăng xuất</button>
+  </div>
+  ${bottomNav()}`;
 };
 
 function CHEER_PRESETS_INLINE(){
@@ -2540,11 +3108,8 @@ V.result=()=>{
     ${r.earn?"":`<p class="mut" style="margin:4px 0">Hôm nay đã nhận đủ 3 lượt có sao. Bé vẫn có thể luyện thêm cho giỏi hơn nha!</p>`}
     <p class="mut" style="margin:6px 0 0">🔥 Chuỗi: <b>${p.streak} ngày</b> · ⭐ Tổng: <b>${p.stars} sao</b></p>
   </div>
-  <button class="btn-mint w" style="margin-top:10px" onclick="playSfx('tap');S.view='farm';S.fm='';render()">🧁 Vào Trại Pet cho ăn nào!</button>
-  <div class="grid g2" style="margin-top:10px">
-    <button class="p" onclick="openStudy()">📚 Học tiếp</button>
-    <button onclick="playSfx('tap');S.view='home';render()">🏠 Trang chính</button>
-  </div>`;
+  <button class="btn-mint w" style="margin-top:10px" onclick="goTab('farm')">🧁 Vào Trại Pet cho ăn nào!</button>
+  <button class="p w" style="margin-top:10px" onclick="goTab('home')">📚 Về hành trình học</button>`;
 };
 
 V.petpick=()=>{
@@ -2573,19 +3138,13 @@ V.petpick=()=>{
 };
 
 V.farm=()=>{
-  const p=prof(),pt=p.pet,P=PET[pt.type],isSleepy=hungry(p);
+  const x=P0[S.pid],p=prof(),pt=p.pet,P=PET[pt.type],isSleepy=hungry(p);
   const need = expNeed(pt.level);
   const expPct = pt.level>=4 ? 100 : Math.min(100, Math.round(pt.exp / need * 100));
   return `
-  <div class="topbar">
-    <button class="icon-btn" onclick="playSfx('tap');S.view='home';render()">← Trang chính</button>
-    <div style="display:flex;gap:8px;align-items:center">
-      <span class="pill" style="background:var(--sun-soft);border-color:#F5D67B;font-size:16px;padding:6px 14px">⭐ <b>${p.stars}</b></span>
-      ${utilBtns()}
-    </div>
-  </div>
-
-  <div class="pet-stage pop-in">
+  ${kidHeader("🐾 Trại Pet của " + x.nick, `${P.t[pt.level-1]} · Cấp ${pt.level}/4`)}
+  <div class="kid-body">
+  <div class="pet-stage pop-in" style="margin-top:2px">
     <svg class="cloud" style="top:16px;left:10px;width:72px" viewBox="0 0 80 40"><path d="M18 32 H62 C70 32 74 26 72 20 C70 14 63 12 58 14 C54 6 42 4 34 10 C28 8 20 12 18 18 C12 18 8 24 10 29 C12 31 15 32 18 32 Z" fill="#FFFFFF"/></svg>
     <svg class="cloud" style="top:34px;left:280px;width:54px;animation-delay:-7s" viewBox="0 0 80 40"><path d="M18 32 H62 C70 32 74 26 72 20 C70 14 63 12 58 14 C54 6 42 4 34 10 C28 8 20 12 18 18 C12 18 8 24 10 29 C12 31 15 32 18 32 Z" fill="#FFFFFF"/></svg>
 
@@ -2640,7 +3199,9 @@ V.farm=()=>{
         </span>
       </button>`;
     }).join("")}
-  </div>`;
+  </div>
+  </div>
+  ${bottomNav()}`;
 };
 
 /* ===== ADMIN & PARENT VIEWS (UNIFIED ROLE-BASED) ===== */
@@ -2939,9 +3500,19 @@ AT.kid=()=>{
 
 /* ===== INTERACTION CONTROLLERS ===== */
 function render(keepScroll){
-  const curRoute = S.view + "|" + (S.view==="admin"?S.tab:"") + "|" + (S.view==="study"?S.studyMode:"") + "|" + (S.view==="quiz"&&S.ses?S.ses.i:"");
+  const curRoute = S.view + "|" + (S.view==="admin"?S.tab:"") + "|" + (S.view==="quiz"&&S.ses?S.ses.i:"");
   const stay = keepScroll === true || curRoute === lastRoute;
   const sy = window.scrollY;
+  const hasNav = !!(S.pid && KID_NAV_VIEWS.includes(S.view));
+  document.body.classList.toggle("has-nav", hasNav);
+  if(S.pid) document.body.setAttribute("data-kid", S.pid);
+  else document.body.removeAttribute("data-kid");
+  const tc = document.querySelector('meta[name="theme-color"]');
+  if(tc){
+    const isDark = document.documentElement.getAttribute("data-theme")==="dark";
+    if(hasNav) tc.setAttribute("content", S.pid==="lop4" ? (isDark?"#3CA343":"#46B84C") : (isDark?"#E85583":"#FF6392"));
+    else tc.setAttribute("content", isDark ? "#1F1B2E" : "#FF9EB5");
+  }
   const a=document.getElementById("app");
   a.className=(S.pid&&P0[S.pid].grade===1)?"g1":"";
   a.innerHTML=V[S.view]();
@@ -2956,83 +3527,102 @@ function render(keepScroll){
   }
 }
 
-function logout(){playSfx("tap");S.pid=null;S.pin="";S.pm="";S.pmInfo=false;S.adminRole=null;S.adminKidId=null;S.view="gate";render()}
+function logout(){playSfx("tap");S.pid=null;S.pin="";S.pm="";S.pmInfo=false;S.adminRole=null;S.adminKidId=null;S.pathFilter="all";S.view="gate";render()}
 
-function openStudy(){
+function setLoginRole(r){
   playSfx("tap");
-  S.studyMode="";
-  S.view="study";
+  S.loginRole = r;
+  S.pin = "";
+  S.pm = "";
+  render(true);
+}
+
+function goTab(tab){
+  playSfx("tap");
+  if(tab === "sibling") S.cheerSeenDate = today();
+  if(tab === "farm") S.fm = "";
+  S.view = tab;
   render();
 }
-function openStudyMode(m){
+
+function setPathFilter(f){
   playSfx("tap");
-  S.studyMode=m;
-  render();
-}
-function openSibling(){
-  playSfx("tap");
-  S.cheerSeenDate=today();
-  S.view="sibling";
-  render();
+  S.pathFilter = f;
+  render(true);
 }
 
 function askExitQuiz(){
   playSfx("tap");
+  const retView = (S.ses && S.ses.review) ? "review" : "home";
   showConfirm("Dừng lượt học này?", "Nếu thoát bây giờ, tiến độ lượt này sẽ chưa được lưu đâu nha!", "Vẫn thoát", ()=>{
-    S.view="study"; render();
+    S.view=retView; render();
   });
 }
 
 function K(k){
   if(S.view==="gate"){
     playSfx("tap");
-    if(k==="clr"){ S.pin=""; S.pm=""; S.pmInfo=false; }
-    else if(k==="del"){ S.pin=S.pin.slice(0,-1); S.pm=""; S.pmInfo=false; }
-    else if(S.pin.length<6){ S.pin+=k; S.pm=""; S.pmInfo=false; }
+    const needLen = S.loginRole === "kid" ? 4 : 6;
+    if(k==="clr"){ S.pin=""; S.pm=""; }
+    else if(k==="del"){ S.pin=S.pin.slice(0,-1); S.pm=""; }
+    else if(S.pin.length < needLen){ S.pin+=k; S.pm=""; }
 
-    if(S.pin.length===4){
-      const matchKid = Object.values(P0).find(x => getKidPin(x.id) === S.pin);
-      if(matchKid){
-        S.pid=matchKid.id; S.pin=""; S.pm=""; S.pmInfo=false;
-        playSfx("ok");
-        settle(prof()); save();
-        push(S.pid,["streak","streakShields","todayLessons","todayStarLessons","lastStudyDate"]);
-        S.pickPet="";
-        S.view=prof().pet.type?"home":"petpick";
-        render();
-        showToast(`✨ Chào mừng ${matchKid.nick} quay lại!`);
-        return;
-      }
-      S.pm="Tiếp tục nhập 2 số nữa (Phụ huynh/Quản lí) · Bấm C hoặc ⌫ nếu bé bấm nhầm";
-      S.pmInfo=true;
-    } else if(S.pin.length===6){
+    if(S.pin.length === needLen){
       const code = S.pin;
-      if(code === getAdminPin()){
-        S.pin=""; S.pm=""; S.pmInfo=false; S.pid=null;
-        playSfx("ok");
-        openAdmin("super", null);
-        showToast("👑 Đã vào Quản lí hệ thống!");
+      if(S.loginRole === "kid"){
+        const matchKid = Object.values(P0).find(x => getKidPin(x.id) === code);
+        if(matchKid){
+          S.pid=matchKid.id; S.pin=""; S.pm=""; S.pathFilter="all";
+          playSfx("ok");
+          settle(prof()); save();
+          push(S.pid,["streak","streakShields","todayLessons","todayStarLessons","todayTopics","lastStudyDate"]);
+          S.pickPet="";
+          S.view=prof().pet.type?"home":"petpick";
+          render();
+          showToast(`✨ Chào mừng ${matchKid.nick} quay lại!`);
+          return;
+        }
+        playSfx("bad");
+        S.pm="Sai mã PIN bé rồi, thử lại nhé!"; S.pin="";
+        render(true);
+        const d=document.getElementById("disp"); if(d) d.classList.add("shake");
         return;
       }
-      const matchParent = Object.values(P0).find(x => getParentPin(x.id) === code);
-      if(matchParent){
-        S.pin=""; S.pm=""; S.pmInfo=false; S.pid=null;
-        playSfx("ok");
-        openAdmin("parent", matchParent.id);
-        showToast(`👨‍👩‍👧 Xin chào phụ huynh bé ${matchParent.nick}!`);
+      if(S.loginRole === "parent"){
+        const matchParent = Object.values(P0).find(x => getParentPin(x.id) === code);
+        if(matchParent){
+          S.pin=""; S.pm=""; S.pid=null;
+          playSfx("ok");
+          openAdmin("parent", matchParent.id);
+          showToast(`👨‍👩‍👧 Xin chào phụ huynh bé ${matchParent.nick}!`);
+          return;
+        }
+        playSfx("bad");
+        S.pm="Sai mã PIN phụ huynh rồi, thử lại nhé!"; S.pin="";
+        render(true);
+        const d=document.getElementById("disp"); if(d) d.classList.add("shake");
         return;
       }
-      playSfx("bad");
-      S.pm="Sai mã PIN rồi, thử lại nhé!"; S.pmInfo=false; S.pin="";
-      render();
-      const d=document.getElementById("disp"); if(d) d.classList.add("shake");
-      return;
+      if(S.loginRole === "super"){
+        if(code === getAdminPin()){
+          S.pin=""; S.pm=""; S.pid=null;
+          playSfx("ok");
+          openAdmin("super", null);
+          showToast("👑 Đã vào Quản lí hệ thống!");
+          return;
+        }
+        playSfx("bad");
+        S.pm="Sai mã PIN quản lí rồi, thử lại nhé!"; S.pin="";
+        render(true);
+        const d=document.getElementById("disp"); if(d) d.classList.add("shake");
+        return;
+      }
     }
 
     const disp = document.getElementById("disp");
     if(disp) disp.outerHTML = renderPinBubbles();
     const pm = document.getElementById("pm");
-    if(pm){ pm.textContent = S.pm; pm.className = S.pmInfo ? "pin-hint" : "bad"; }
+    if(pm) pm.textContent = S.pm;
     return;
   }
   if(S.view==="quiz"){
@@ -3166,9 +3756,13 @@ function finish(){
   const cleared = prevWrong.filter(id => masteredSet.has(id)).length;
   const kept = prevWrong.filter(id => !masteredSet.has(id) && !s.wrong.includes(id));
   p.wrongIds = [...new Set(s.wrong)].concat(kept).slice(0,40);
+  if(!ex && !s.review && s.topic){
+    if(!Array.isArray(p.todayTopics)) p.todayTopics=[];
+    if(!p.todayTopics.includes(s.topic)) p.todayTopics.push(s.topic);
+  }
   p.recent=s.qs.map(q=>q.id).concat(p.recent).slice(0,30);
   const H={profileId:S.pid,sessionType:s.exam?"exam":(s.review?"review":"practice"),topic:s.topic,mode:s.mode,correctCount:s.first+s.retry,firstTryCount:s.first,retryCorrectCount:s.retry,totalCount:s.qs.length,starsEarned:stars,durationSec:Math.round((Date.now()-s.t0)/1000),wrongQuestionIds:s.wrong,timestamp:Date.now()};
-  if(cloudOn){CLOUD.log(H).catch(console.error);push(S.pid,["streak","bestStreak","lastStudyDate","recent","wrongIds","streakShields","examEnabled","examPassed","pet"],{stars:stars,todayLessons:1,todayStarLessons:earn?1:0})}else D.h.push(H);
+  if(cloudOn){CLOUD.log(H).catch(console.error);push(S.pid,["streak","bestStreak","lastStudyDate","todayTopics","recent","wrongIds","streakShields","examEnabled","examPassed","pet"],{stars:stars,todayLessons:1,todayStarLessons:earn?1:0})}else D.h.push(H);
   save();
   S.res={stars,earn,first:s.first,retry:s.retry,right:s.first+s.retry,total:s.qs.length,exam:ex,pass,perf,cleared};
   S.view="result";render();
@@ -3534,14 +4128,10 @@ function checkPinCollision(newPin, role, targetId){
   if(role === "kid"){
     const dupK = kids.find(k => k.id !== targetId && k.pin === newPin);
     if(dupK) return `⚠️ Mã ${newPin} đã trùng với PIN của ${dupK.label}.`;
-    const dupP = sixes.find(s => s.pin.slice(0,4) === newPin);
-    if(dupP) return `⚠️ 4 số ${newPin} trùng với 4 số đầu PIN của ${dupP.label} (${dupP.pin}). Hãy chọn mã khác để tránh nhầm khi đăng nhập!`;
     return "";
   }
   const dupS = sixes.find(s => !(s.role === role && s.id === targetId) && s.pin === newPin);
   if(dupS) return `⚠️ Mã ${newPin} đã trùng với PIN của ${dupS.label}.`;
-  const preK = kids.find(k => newPin.startsWith(k.pin));
-  if(preK) return `⚠️ 4 số đầu (${newPin.slice(0,4)}) trùng với PIN của ${preK.label}. Hãy chọn mã 6 số khác để tránh tự đăng nhập nhầm vào bé!`;
   return "";
 }
 
@@ -3756,7 +4346,7 @@ let wiping = false;
 const freshProfile = x => ({
   name: x.name, nick: x.nick, grade: x.grade, pin: x.pin, parentPin: x.parentPin,
   stars: 0, streak: 0, bestStreak: 0, streakShields: 0,
-  todayLessons: 0, todayStarLessons: 0, lastStudyDate: null,
+  todayLessons: 0, todayStarLessons: 0, todayTopics: [], lastStudyDate: null,
   recent: [], wrongIds: [], cheeredDate: null, cheer: null,
   examPassed: false, examEnabled: false,
   pet: {type: null, level: 1, exp: 0, equippedHat: "", ownedHats: []}
@@ -3983,7 +4573,7 @@ function cloudReady(){if(!window.CLOUD)return;cloudOn=true;syncTxt="đang kết 
   if(S.view==="gate"){
     const sp=document.getElementById("syncPill");
     if(sp){const dc=!cloudOn?"":(syncTxt.includes("đã đồng bộ")?"on":"off");sp.innerHTML=`<span class="sync-dot ${dc}"></span>${esc(syncTxt)}`;}
-  } else if(S.view==="home"||S.view==="study")render(true);
+  } else if(S.view==="home"||S.view==="review"||S.view==="more")render(true);
   else if(S.view==="sibling"){
     const ci = document.getElementById("cheerInput");
     if(!ci || document.activeElement !== ci) render(true);

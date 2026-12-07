@@ -311,17 +311,32 @@ body.has-nav #app {
   opacity: 0.92;
 }
 
+/* Path World (wraps all units so draggable Pet + Stone Pedestal can move anywhere along the journey) */
+.path-world {
+  position: relative;
+  padding-bottom: 12px;
+}
+
 /* Zigzag Path Arena */
 .path-arena {
   position: relative;
-  padding: 14px 0 18px;
+  padding: 18px 0 22px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 24px;
+  gap: 32px;
 }
 .path-arena.has-pet {
-  min-height: 224px;
+  min-height: 240px;
+}
+.path-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  overflow: visible;
 }
 .path-node-wrap {
   position: relative;
@@ -330,6 +345,9 @@ body.has-nav #app {
   align-items: center;
   z-index: 2;
   transition: transform 0.2s ease;
+}
+.path-node-wrap.has-start:not(:first-of-type) {
+  margin-top: 22px;
 }
 .path-start-tag {
   position: absolute;
@@ -439,16 +457,29 @@ body.has-nav #app {
   box-shadow: 0 2px 0 var(--bd);
 }
 
-/* Interactive Pet Standing Beside the Path (Like Duo Owl!) */
+/* Draggable Pet + Stone Pedestal on the Learning Path */
 .path-pet-side {
   position: absolute;
-  right: 8px;
-  top: 76px;
+  left: 0;
+  top: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  z-index: 3;
+  z-index: 8;
   width: 124px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: filter 0.15s ease;
+}
+.path-pet-side.dragging {
+  cursor: grabbing;
+  z-index: 30;
+  filter: drop-shadow(0 12px 12px rgba(0,0,0,0.22));
+}
+.path-pet-side.dragging .pet-pedestal-stage {
+  transform: scale(1.07) translateY(-4px);
 }
 .path-pet-bubble {
   background: var(--card);
@@ -461,29 +492,80 @@ body.has-nav #app {
   line-height: 1.25;
   text-align: center;
   box-shadow: 0 3px 0 var(--bd);
-  margin-bottom: 4px;
-  max-width: 124px;
+  margin-bottom: 2px;
+  max-width: 128px;
+  pointer-events: none;
   transition: transform 0.15s ease;
+}
+.pet-pedestal-stage {
+  position: relative;
+  width: 112px;
+  height: 116px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  transition: transform 0.15s ease;
+}
+.stone-pedestal {
+  width: 110px;
+  height: 44px;
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+  pointer-events: none;
 }
 .path-pet-tap {
   position: relative;
-  width: 98px;
-  height: 98px;
+  width: 92px;
+  height: 92px;
+  margin-bottom: 18px;
   display: flex;
   align-items: center;
   justify-content: center;
-  cursor: pointer;
-  user-select: none;
-  -webkit-user-select: none;
+  z-index: 2;
+  pointer-events: none;
 }
 .path-pet-tap .pet-svg-wrap {
-  width: 94px;
-  height: 94px;
+  width: 88px;
+  height: 88px;
 }
-.path-pet-tap .pet-acc.acc-no   { top: -3px; width: 36px; }
-.path-pet-tap .pet-acc.acc-non  { top: -11px; width: 42px; }
-.path-pet-tap .pet-acc.acc-kinh { top: 25px; width: 46px; }
-.path-pet-tap .pet-acc.acc-khan { bottom: 7px; width: 54px; }
+.path-pet-tap .pet-acc.acc-no   { top: -3px; width: 34px; }
+.path-pet-tap .pet-acc.acc-non  { top: -10px; width: 40px; }
+.path-pet-tap .pet-acc.acc-kinh { top: 23px; width: 44px; }
+.path-pet-tap .pet-acc.acc-khan { bottom: 6px; width: 50px; }
+.pet-drag-tag {
+  margin-top: 2px;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--mut);
+  background: rgba(255,255,255,0.82);
+  border: 1.5px solid var(--bd);
+  border-radius: 999px;
+  padding: 1px 7px;
+  pointer-events: none;
+}
+:root[data-theme="dark"] .pet-drag-tag {
+  background: rgba(31,27,46,0.82);
+}
+
+/* Stone Pedestal in Trại Pet too */
+.farm-pedestal {
+  width: 174px;
+  height: 58px;
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+  pointer-events: none;
+}
+.pet-interactive .pet-svg-wrap {
+  z-index: 2;
+  margin-bottom: 14px;
+}
 
 /* Fixed 5-Icon Bottom Navigation Bar */
 .bnav {
@@ -561,7 +643,7 @@ body.has-nav #app {
   border: 2px solid var(--card);
 }
 body.has-nav #toast {
-  bottom: calc(86px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(96px + env(safe-area-inset-bottom, 0px));
 }
 
 /* 3-Role Login Selector */
@@ -1612,6 +1694,62 @@ button.btn-sm {
   transform: none;
   filter: brightness(0.97);
 }
+.topic-grp.dragging {
+  opacity: 0.45;
+  border-style: dashed;
+  border-color: var(--pri);
+}
+.topic-grp.drop-above {
+  box-shadow: 0 -4px 0 var(--pri), 0 5px 0 var(--bd);
+  border-top-color: var(--pri);
+}
+.topic-grp.drop-below {
+  box-shadow: 0 6px 0 var(--pri);
+  border-bottom-color: var(--pri);
+}
+.topic-hdr-row {
+  display: flex;
+  align-items: center;
+  background: var(--card-soft);
+}
+.topic-drag-handle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  align-self: stretch;
+  color: var(--mut);
+  font-size: 18px;
+  font-weight: 900;
+  cursor: grab;
+  flex-shrink: 0;
+  border-right: 1.5px solid var(--bd);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.topic-drag-handle:active { cursor: grabbing; }
+.topic-move-btns {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 8px 6px 4px;
+  flex-shrink: 0;
+}
+.topic-mv {
+  min-width: 34px;
+  min-height: 28px;
+  padding: 0;
+  border-radius: 10px;
+  font-size: 12px;
+  border-width: 2px;
+  border-bottom-width: 3px;
+  background: var(--card);
+}
+.topic-mv:disabled {
+  opacity: 0.3;
+  cursor: default;
+  transform: none !important;
+}
 
 .topic-body {
   padding: 8px 10px 10px;
@@ -2094,9 +2232,11 @@ label.chk input { width: 20px; height: 20px; margin: 0; }
   .hud-chip { font-size: 15.5px; padding: 7px 4px; }
   .pin-dots { gap: 6px; }
   .pin-bubble { width: 40px; height: 46px; font-size: 18px; border-radius: 14px; }
-  .path-pet-side { width: 106px; right: 2px; top: 82px; }
-  .path-pet-tap { width: 86px; height: 86px; }
-  .path-pet-tap .pet-svg-wrap { width: 82px; height: 82px; }
+  .path-pet-side { width: 112px; }
+  .pet-pedestal-stage { width: 102px; height: 108px; }
+  .stone-pedestal { width: 100px; height: 40px; }
+  .path-pet-tap { width: 82px; height: 82px; margin-bottom: 16px; }
+  .path-pet-tap .pet-svg-wrap { width: 78px; height: 78px; }
   .duo-stat { padding: 4px 8px; font-size: 14.5px; }
   .duo-me { font-size: 14px; padding: 4px 8px 4px 6px; }
 }
@@ -2372,6 +2512,19 @@ const HAT_SVGS = {
   </svg>`
 };
 
+const STONE_PEDESTAL_SVG = `<svg viewBox="0 0 140 58" width="100%" height="100%" aria-hidden="true">
+  <ellipse cx="70" cy="50" rx="58" ry="8" fill="rgba(66,51,43,0.18)"/>
+  <path d="M16 32 C14 22 24 14 40 12 L100 12 C116 14 126 22 124 32 L120 44 C116 50 100 52 70 52 C40 52 24 50 20 44 Z" fill="#A8A196" stroke="#4A3B32" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M22 36 C38 43 102 43 118 36 L116 44 C112 49 96 51 70 51 C44 51 28 49 24 44 Z" fill="#8A8378"/>
+  <ellipse cx="70" cy="22" rx="48" ry="12" fill="#D4CEC3" stroke="#4A3B32" stroke-width="3.5"/>
+  <ellipse cx="62" cy="19" rx="28" ry="5.5" fill="#E6E1D8" opacity="0.85"/>
+  <path d="M28 31 L34 39 M106 32 L101 38" stroke="#6E675E" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M22 25 C17 18 12 20 14 27 C17 28 20 28 22 25 Z" fill="#77D970" stroke="#4A3B32" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M118 24 C123 17 129 19 126 26 C123 27 120 27 118 24 Z" fill="#8CE67C" stroke="#4A3B32" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="34" cy="46" r="4" fill="#B8B1A6" stroke="#4A3B32" stroke-width="2"/>
+  <circle cx="110" cy="46" r="3" fill="#C9C2B6" stroke="#4A3B32" stroke-width="2"/>
+</svg>`;
+
 function renderPetGraphic(p, sizeClass="full", customType=null, customLevel=null, showHat=true){
   const t = customType || (p && p.pet && p.pet.type);
   const lv = customLevel || (p && p.pet && p.pet.level) || 1;
@@ -2570,11 +2723,12 @@ const hungry=p=>!!(p.lastStudyDate&&days(p.lastStudyDate,today())>=2);
 
 function load(){
   let d=null;try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-  if(!d||!d.p)d={p:{},h:[],adminPin:ADMIN_DEF};
+  if(!d||!d.p)d={p:{},h:[],adminPin:ADMIN_DEF,topicOrder:{}};
   if(!/^\d{6}$/.test(d.adminPin||""))d.adminPin=ADMIN_DEF;
+  if(!d.topicOrder||typeof d.topicOrder!=="object")d.topicOrder={};
   for(const id in P0){
     const base = P0[id];
-    d.p[id]=Object.assign({stars:0,streak:0,bestStreak:0,streakShields:0,todayLessons:0,todayStarLessons:0,todayTopics:[],lastStudyDate:null,recent:[],wrongIds:[],cheeredDate:null,cheer:null,sentCheer:null,examPassed:false,examEnabled:false,pin:base.pin,parentPin:base.parentPin},d.p[id]);
+    d.p[id]=Object.assign({stars:0,streak:0,bestStreak:0,streakShields:0,todayLessons:0,todayStarLessons:0,todayTopics:[],lastStudyDate:null,recent:[],wrongIds:[],cheeredDate:null,cheer:null,sentCheer:null,petPos:null,examPassed:false,examEnabled:false,pin:base.pin,parentPin:base.parentPin},d.p[id]);
     if(!/^\d{4}$/.test(d.p[id].pin||""))d.p[id].pin=base.pin;
     if(!/^\d{6}$/.test(d.p[id].parentPin||""))d.p[id].parentPin=base.parentPin;
   }
@@ -2593,6 +2747,23 @@ const getAdminPin = () => (/^\d{6}$/.test(D.adminPin||"") ? D.adminPin : ADMIN_D
 const getKidPin = id => (/^\d{4}$/.test((D.p[id]&&D.p[id].pin)||"") ? D.p[id].pin : P0[id].pin);
 const getParentPin = id => (/^\d{6}$/.test((D.p[id]&&D.p[id].parentPin)||"") ? D.p[id].parentPin : P0[id].parentPin);
 const managedKids = () => S.adminRole === "super" ? Object.values(P0) : (S.adminKidId && P0[S.adminKidId] ? [P0[S.adminKidId]] : []);
+let draggingPet = false;
+function orderKey(grade, mode){ return `${grade}|${mode}`; }
+function sortTopicNames(grade, mode, names){
+  const list = [...new Set(names)];
+  const saved = (D.topicOrder && Array.isArray(D.topicOrder[orderKey(grade, mode)])) ? D.topicOrder[orderKey(grade, mode)] : [];
+  const idxMap = new Map(saved.map((t, i) => [t, i]));
+  return list.sort((a, b) => {
+    const ia = idxMap.has(a) ? idxMap.get(a) : 1e9;
+    const ib = idxMap.has(b) ? idxMap.get(b) : 1e9;
+    if(ia !== ib) return ia - ib;
+    return String(a).localeCompare(String(b), "vi");
+  });
+}
+function saveTopicOrder(){
+  save();
+  if(cloudOn) CLOUD.save("_admin", {isAdmin: true, pin: getAdminPin(), topicOrder: D.topicOrder}).catch(console.error);
+}
 const TEASE_LINES = [
   "Hihi nhột quá đi! 🤭",
   "Á đừng chọc bụng mình mà~ 😆",
@@ -2663,11 +2834,18 @@ function renderPinBubbles(){
 }
 
 function topicIcon(t, m){
+  const s = String(t||"").toLowerCase();
+  if(s.includes("phân số")) return "🍕";
+  if(s.includes("đổi đơn vị") || s.includes("đo")) return "⚖️";
+  if(s.includes("hình") || s.includes("góc") || s.includes("diện tích")) return "📐";
+  if(s.includes("đồng hồ") || s.includes("thời gian")) return "⏰";
+  if(s.includes("so sánh")) return "⚖️";
+  if(s.includes("nhiều chữ số")) return "🚀";
+  if(s.includes("cộng") || s.includes("trừ") || s.includes("nhân") || s.includes("chia")) return "🧮";
+  if(s.includes("dãy số") || s.includes("quy luật")) return "🔢";
+  if(s.includes("tuổi") || s.includes("tỉ số")) return "📊";
+  if(s.includes("thử thách")) return "🏆";
   if(m==="tuduy") return "🧠";
-  if(t.includes("Phân số")) return "🍕";
-  if(t.includes("So sánh")) return "⚖️";
-  if(t.includes("nhiều chữ số")) return "🚀";
-  if(t.includes("Cộng trừ")) return "🧮";
   return "📘";
 }
 
@@ -2774,13 +2952,15 @@ V.gate=()=>{
 
 V.home=()=>{
   const x=P0[S.pid], p=prof(), pt=p.pet;
-  const sgkTopics = [...new Map(Q.filter(q=>q.grade===x.grade&&q.mode==="sgk").map(q=>[q.topic,q.mode]))];
-  const tuduyTopics = [...new Map(Q.filter(q=>q.grade===x.grade&&q.mode==="tuduy").map(q=>[q.topic,q.mode]))];
+  const sgkNames = sortTopicNames(x.grade, "sgk", Q.filter(q=>q.grade===x.grade&&q.mode==="sgk").map(q=>q.topic));
+  const tdNames = sortTopicNames(x.grade, "tuduy", Q.filter(q=>q.grade===x.grade&&q.mode==="tuduy").map(q=>q.topic));
+  const sgkTopics = sgkNames.map(t=>[t,"sgk"]);
+  const tuduyTopics = tdNames.map(t=>[t,"tuduy"]);
   TL = sgkTopics.concat(tuduyTopics);
   const doneSet = new Set(p.todayTopics || []);
   const isSleepy = hungry(p);
-  const petBubble = isSleepy ? "Đói bụng quá 😴 Học 1 bài đi!" : `Chào ${x.nick}! Chạm mình đi 💕`;
-  const offsets = [0, -48, -68, -42, 0, 48, 68, 42];
+  const petBubble = isSleepy ? "Đói bụng quá 😴 Học 1 bài đi!" : `Chào ${x.nick}! Chạm hoặc kéo mình đi 💕`;
+  const offsets = [0, -52, -72, -46, 0, 52, 72, 46];
   const showSgk = S.pathFilter === "all" || S.pathFilter === "sgk";
   const showTd = S.pathFilter === "all" || S.pathFilter === "tuduy";
 
@@ -2790,7 +2970,7 @@ V.home=()=>{
   );
   if(firstUnstarted < 0) firstUnstarted = TL.findIndex(([t,m]) => (m==="sgk"&&showSgk)||(m==="tuduy"&&showTd));
 
-  const renderZigzag = (items, offsetStartIdx, isTuduy, withPet) => {
+  const renderZigzag = (items, offsetStartIdx, isTuduy, addMinHeight) => {
     if(!items.length) return `<div class="card" style="text-align:center"><p class="mut" style="margin:0">Chưa có chủ đề nào trong mục này.</p></div>`;
     const nodesHtml = items.map(([topic, mode], localIdx) => {
       const globalIdx = offsetStartIdx + localIdx;
@@ -2798,7 +2978,7 @@ V.home=()=>{
       const done = doneSet.has(topic);
       const isStart = globalIdx === firstUnstarted;
       const nodeCls = isTuduy ? "n-tuduy" : "";
-      return `<div class="path-node-wrap" style="transform:translateX(${dx}px)">
+      return `<div class="path-node-wrap ${isStart?"has-start":""}" data-done="${done?1:0}" style="transform:translateX(${dx}px)">
         ${isStart ? `<div class="path-start-tag">BẮT ĐẦU</div>` : ""}
         <div class="node-ring ${done?"done":""}">
           <button type="button" class="path-node ${nodeCls}" onclick="bg(${globalIdx})" aria-label="${esc(topic)}">
@@ -2810,17 +2990,10 @@ V.home=()=>{
       </div>`;
     }).join("");
 
-    const petHtml = withPet ? `
-      <div class="path-pet-side">
-        <div class="path-pet-bubble" id="petSpeech">${esc(petBubble)}</div>
-        <div class="path-pet-tap" id="petStageTap" onclick="teasePet()">
-          <div class="pet-svg-wrap ${isSleepy?"sleepy":""}" id="petWrap">
-            ${renderPetGraphic(p, "full")}
-          </div>
-        </div>
-      </div>` : "";
-
-    return `<div class="path-arena ${withPet?"has-pet":""}">${nodesHtml}${petHtml}</div>`;
+    return `<div class="path-arena ${addMinHeight?"has-pet":""}" data-mode="${isTuduy?"tuduy":"sgk"}">
+      <svg class="path-lines" aria-hidden="true"></svg>
+      ${nodesHtml}
+    </div>`;
   };
 
   const hasCheerToday = p.cheer && p.cheer.date === today() && S.cheerSeenDate !== today();
@@ -2848,27 +3021,42 @@ V.home=()=>{
       <button type="button" class="path-tab is-td ${S.pathFilter==="tuduy"?"active":""}" onclick="setPathFilter('tuduy')">🧠 Tư duy (${tuduyTopics.length})</button>
     </div>
 
-    ${showSgk ? `
-      <div class="unit-banner">
-        <div>
-          <div class="unit-banner-t">📘 Cửa 1 · Toán SGK</div>
-          <div class="unit-banner-s">Bám sát sách giáo khoa · Mở khóa tự do</div>
+    <div class="path-world" id="pathWorld">
+      ${showSgk ? `
+        <div class="unit-banner">
+          <div>
+            <div class="unit-banner-t">📘 Cửa 1 · Toán SGK</div>
+            <div class="unit-banner-s">Bám sát sách giáo khoa · Mở khóa tự do</div>
+          </div>
+          <span style="font-size:26px">📖</span>
         </div>
-        <span style="font-size:26px">📖</span>
-      </div>
-      ${renderZigzag(sgkTopics, 0, false, true)}
-    ` : ""}
+        ${renderZigzag(sgkTopics, 0, false, true)}
+      ` : ""}
 
-    ${showTd ? `
-      <div class="unit-banner u-tuduy">
-        <div>
-          <div class="unit-banner-t">🧠 Cửa 2 · Toán Tư Duy</div>
-          <div class="unit-banner-s">Quy luật, logic & thử thách nâng cao</div>
+      ${showTd ? `
+        <div class="unit-banner u-tuduy">
+          <div>
+            <div class="unit-banner-t">🧠 Cửa 2 · Toán Tư Duy</div>
+            <div class="unit-banner-s">Quy luật, logic & thử thách nâng cao</div>
+          </div>
+          <span style="font-size:26px">🚀</span>
         </div>
-        <span style="font-size:26px">🚀</span>
+        ${renderZigzag(tuduyTopics, sgkTopics.length, true, !showSgk)}
+      ` : ""}
+
+      <div class="path-pet-side" id="draggablePet" title="Chạm để chọc ghẹo · Kéo để di chuyển bệ đá & Pet">
+        <div class="path-pet-bubble" id="petSpeech">${esc(petBubble)}</div>
+        <div class="pet-pedestal-stage">
+          <div class="path-pet-tap" id="petStageTap">
+            <div class="pet-svg-wrap ${isSleepy?"sleepy":""}" id="petWrap">
+              ${renderPetGraphic(p, "full")}
+            </div>
+          </div>
+          <div class="stone-pedestal">${STONE_PEDESTAL_SVG}</div>
+        </div>
+        <div class="pet-drag-tag">✥ Kéo để dời</div>
       </div>
-      ${renderZigzag(tuduyTopics, sgkTopics.length, true, !showSgk)}
-    ` : ""}
+    </div>
   </div>
   ${bottomNav()}`;
 };
@@ -3156,6 +3344,7 @@ V.farm=()=>{
       <div class="pet-svg-wrap ${S.justFed?"squish":""} ${isSleepy?"sleepy":""}" id="petWrap">
         ${renderPetGraphic(p, "full")}
       </div>
+      <div class="farm-pedestal">${STONE_PEDESTAL_SVG}</div>
     </div>
 
     <div style="background:rgba(255,255,255,0.88);border-radius:20px;padding:12px 14px;backdrop-filter:blur(4px);margin-top:4px;color:#42332B">
@@ -3344,17 +3533,40 @@ function buildManageList(){
     groups.get(key).items.push(q);
   });
 
-  const sortedGroups = [...groups.values()].sort((a,b) =>
-    a.grade - b.grade ||
-    (modeOrd[a.mode]??9) - (modeOrd[b.mode]??9) ||
-    String(a.topic).localeCompare(b.topic, "vi")
-  );
+  const byBucket = new Map();
+  groups.forEach(g => {
+    const bk = orderKey(g.grade, g.mode);
+    if(!byBucket.has(bk)) byBucket.set(bk, []);
+    byBucket.get(bk).push(g);
+  });
+  const sortedBuckets = [...byBucket.entries()].sort((a,b) => {
+    const [ga, ma] = a[0].split("|");
+    const [gb, mb] = b[0].split("|");
+    return (+ga) - (+gb) || (modeOrd[ma]??9) - (modeOrd[mb]??9);
+  });
+  const sortedGroups = [];
+  sortedBuckets.forEach(([bk, arr]) => {
+    const [gStr, mode] = bk.split("|");
+    const orderedNames = sortTopicNames(+gStr, mode, arr.map(x => x.topic));
+    const mapByTopic = new Map(arr.map(x => [x.topic, x]));
+    orderedNames.forEach((t, idx) => {
+      const item = mapByTopic.get(t);
+      if(item){
+        item.bucketKey = bk;
+        item.pos = idx;
+        item.totalInBucket = orderedNames.length;
+        sortedGroups.push(item);
+      }
+    });
+  });
 
+  const canReorder = !kw;
   const allOpen = sortedGroups.length > 0 && sortedGroups.every(g => !!S.openTopics[g.key]);
-  const summaryRow = `<div class="row" style="margin:6px 0 8px;flex-wrap:wrap;gap:6px">
+  const summaryRow = `<div class="row" style="margin:6px 0 4px;flex-wrap:wrap;gap:6px">
     <span class="mut">Tổng: <b>${L.filter(act).length}/${L.length}</b> câu đang hiện · <b>${sortedGroups.length}</b> mục</span>
     ${sortedGroups.length ? `<button class="btn-sm" style="min-height:34px;padding:4px 10px;font-size:13px" onclick="toggleAllTopics(${allOpen?"false":"true"})">${allOpen?"⬆️ Thu gọn hết":"⬇️ Mở tất cả"}</button>` : ""}
-  </div>`;
+  </div>
+  <div class="mut" style="font-size:12.5px;margin-bottom:8px">${canReorder ? "💡 Kéo thả (⋮⋮) hoặc bấm ▲ ▼ để đổi thứ tự chủ đề trên đường học của bé" : "ℹ️ Xóa ô tìm kiếm để sắp xếp thứ tự các chủ đề"}</div>`;
 
   if(!sortedGroups.length){
     return summaryRow + `<div class="card" style="text-align:center"><p class="mut" style="margin:0">Không tìm thấy câu hỏi nào khớp bộ lọc.</p></div>`;
@@ -3366,21 +3578,31 @@ function buildManageList(){
     const tagCls = g.mode==="sgk"?"tag-sgk":(g.mode==="tuduy"?"tag-tuduy":"tag-thi");
     const encKey = encodeURIComponent(g.key);
     const encTopic = encodeURIComponent(g.topic);
-    return `<div class="topic-grp">
-      <button type="button" class="topic-hdr" onclick="toggleTopicGrp(decodeURIComponent('${encKey}'))">
-        <div style="display:flex;align-items:center;gap:10px;flex:1;min-width:0">
-          <span style="font-size:22px;line-height:1">${topicIcon(g.topic, g.mode)}</span>
-          <div style="min-width:0">
-            <div style="font-size:16.5px;font-weight:800;line-height:1.25">${esc(g.topic)}</div>
-            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:3px">
-              <span class="pill" style="font-size:11.5px;padding:1px 8px">Lớp ${g.grade}</span>
-              <span class="tag ${tagCls}" style="margin:0">${modeLbl[g.mode]||g.mode}</span>
-              <span class="mut" style="font-size:12.5px">${activeCnt}/${g.items.length} câu hiện</span>
+    const dragAttrs = canReorder
+      ? `draggable="true" data-bucket="${esc(g.bucketKey)}" data-topic="${encTopic}" ondragstart="onTopicDragStart(event,this)" ondragover="onTopicDragOver(event,this)" ondragleave="onTopicDragLeave(this)" ondrop="onTopicDrop(event,this)" ondragend="onTopicDragEnd(this)"`
+      : "";
+    return `<div class="topic-grp" ${dragAttrs}>
+      <div class="topic-hdr-row">
+        ${canReorder ? `<div class="topic-drag-handle" title="Kéo để sắp xếp thứ tự">⋮⋮</div>` : ""}
+        <button type="button" class="topic-hdr" style="flex:1;min-width:0" onclick="toggleTopicGrp(decodeURIComponent('${encKey}'))">
+          <div style="display:flex;align-items:center;gap:10px;flex:1;min-width:0">
+            <span style="font-size:22px;line-height:1">${topicIcon(g.topic, g.mode)}</span>
+            <div style="min-width:0">
+              <div style="font-size:16.5px;font-weight:800;line-height:1.25">${esc(g.topic)}</div>
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:3px">
+                <span class="pill" style="font-size:11.5px;padding:1px 8px">Lớp ${g.grade}</span>
+                <span class="tag ${tagCls}" style="margin:0">${modeLbl[g.mode]||g.mode}</span>
+                <span class="mut" style="font-size:12.5px">${activeCnt}/${g.items.length} câu hiện</span>
+              </div>
             </div>
           </div>
-        </div>
-        <span style="font-size:18px;color:var(--mut);margin-left:6px">${open?"▾":"▸"}</span>
-      </button>
+          <span style="font-size:18px;color:var(--mut);margin-left:6px">${open?"▾":"▸"}</span>
+        </button>
+        ${canReorder && g.totalInBucket > 1 ? `<div class="topic-move-btns">
+          <button type="button" class="topic-mv" title="Chuyển lên trên" ${g.pos===0?"disabled":""} onclick="event.stopPropagation();moveTopicOrder(${g.grade},'${g.mode}',decodeURIComponent('${encTopic}'),-1)">▲</button>
+          <button type="button" class="topic-mv" title="Chuyển xuống dưới" ${g.pos===g.totalInBucket-1?"disabled":""} onclick="event.stopPropagation();moveTopicOrder(${g.grade},'${g.mode}',decodeURIComponent('${encTopic}'),1)">▼</button>
+        </div>` : ""}
+      </div>
       ${open ? `<div class="topic-body">
         ${g.items.map(q => `<div class="q-item-row" style="opacity:${act(q)?1:0.52}">
           <div style="font-size:14.5px;line-height:1.4;font-weight:700">
@@ -3517,6 +3739,9 @@ function render(keepScroll){
   a.className=(S.pid&&P0[S.pid].grade===1)?"g1":"";
   a.innerHTML=V[S.view]();
   if(S.view==="quiz")initPad();
+  if(S.view==="home"){
+    requestAnimationFrame(() => { drawPathLines(); initPetDrag(); });
+  }
   S.justFed = false;
   lastRoute = curRoute;
   if(stay){
@@ -3841,6 +4066,226 @@ function teasePet(){
   spawnFloat(pops[Math.floor(Math.random()*pops.length)]);
 }
 
+/* ===== DUOLINGO-STYLE SVG CONNECTING PATHS ===== */
+function drawPathLines(){
+  const arenas = document.querySelectorAll(".path-arena");
+  const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+  const baseRoad = isDark ? "#3F365E" : "#E5D8C5";
+  const baseDash = isDark ? "rgba(255,255,255,0.22)" : "rgba(255,255,255,0.88)";
+  const doneRoad = isDark ? "#D99B00" : "#FFD45C";
+  const doneDash = "#FFFDF5";
+
+  arenas.forEach(arena => {
+    const svg = arena.querySelector("svg.path-lines");
+    if(!svg) return;
+    const nodes = [...arena.querySelectorAll(".path-node")];
+    if(nodes.length < 2){ svg.innerHTML = ""; return; }
+    const ar = arena.getBoundingClientRect();
+    if(!ar.width || !ar.height) return;
+    svg.setAttribute("viewBox", `0 0 ${ar.width} ${ar.height}`);
+
+    const pts = nodes.map(el => {
+      const r = el.getBoundingClientRect();
+      const wrap = el.closest(".path-node-wrap");
+      return {
+        x: (r.left - ar.left) + r.width / 2,
+        y: (r.top - ar.top) + r.height / 2,
+        done: wrap && wrap.dataset.done === "1"
+      };
+    });
+
+    let paths = "";
+    for(let i = 0; i < pts.length - 1; i++){
+      const a = pts[i], b = pts[i+1];
+      const midY = (a.y + b.y) / 2;
+      const d = `M ${a.x.toFixed(1)} ${a.y.toFixed(1)} C ${a.x.toFixed(1)} ${midY.toFixed(1)}, ${b.x.toFixed(1)} ${midY.toFixed(1)}, ${b.x.toFixed(1)} ${b.y.toFixed(1)}`;
+      const segDone = a.done && b.done;
+      const roadCol = segDone ? doneRoad : baseRoad;
+      const dashCol = segDone ? doneDash : baseDash;
+      paths += `<path d="${d}" fill="none" stroke="${roadCol}" stroke-width="15" stroke-linecap="round"/>`;
+      paths += `<path d="${d}" fill="none" stroke="${dashCol}" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="1 14"/>`;
+    }
+    svg.innerHTML = paths;
+  });
+}
+
+window.addEventListener("resize", () => {
+  if(S.view === "home"){ drawPathLines(); positionPetEl(); }
+});
+
+/* ===== DRAGGABLE PET + STONE PEDESTAL ===== */
+function positionPetEl(){
+  const world = document.getElementById("pathWorld");
+  const el = document.getElementById("draggablePet");
+  if(!world || !el || !S.pid) return;
+  const p = prof();
+  const wr = world.getBoundingClientRect();
+  const ew = el.offsetWidth || 124;
+  const eh = el.offsetHeight || 156;
+  const maxX = Math.max(0, wr.width - ew);
+  const maxY = Math.max(40, world.scrollHeight - eh);
+
+  let x, y;
+  if(p.petPos && typeof p.petPos.xPct === "number" && typeof p.petPos.y === "number"){
+    x = Math.round((p.petPos.xPct / 100) * maxX);
+    y = Math.round(p.petPos.y);
+  } else {
+    x = Math.max(0, wr.width - ew - 4);
+    y = 116;
+  }
+  x = Math.max(0, Math.min(maxX, x));
+  y = Math.max(6, Math.min(maxY, y));
+  el.style.left = x + "px";
+  el.style.top = y + "px";
+}
+
+function initPetDrag(){
+  const world = document.getElementById("pathWorld");
+  const el = document.getElementById("draggablePet");
+  if(!world || !el) return;
+  positionPetEl();
+  if(el.dataset.dragInit) return;
+  el.dataset.dragInit = "1";
+
+  let active = false, moved = false;
+  let startPX = 0, startPY = 0, startLeft = 0, startTop = 0;
+
+  el.onpointerdown = e => {
+    if(e.button !== undefined && e.button !== 0) return;
+    active = true; moved = false;
+    startPX = e.clientX; startPY = e.clientY;
+    startLeft = parseFloat(el.style.left) || 0;
+    startTop = parseFloat(el.style.top) || 0;
+    try { el.setPointerCapture(e.pointerId); } catch(err){}
+  };
+
+  el.onpointermove = e => {
+    if(!active) return;
+    const dx = e.clientX - startPX, dy = e.clientY - startPY;
+    if(!moved && Math.hypot(dx, dy) >= 8){
+      moved = true;
+      draggingPet = true;
+      el.classList.add("dragging");
+      const sp = document.getElementById("petSpeech");
+      if(sp) sp.textContent = "Đang dời chỗ nè~ 🪨✨";
+    }
+    if(!moved) return;
+    e.preventDefault();
+    const wr = world.getBoundingClientRect();
+    const maxX = Math.max(0, wr.width - el.offsetWidth);
+    const maxY = Math.max(40, world.scrollHeight - el.offsetHeight);
+    const nx = Math.max(0, Math.min(maxX, startLeft + dx));
+    const ny = Math.max(6, Math.min(maxY, startTop + dy));
+    el.style.left = nx + "px";
+    el.style.top = ny + "px";
+  };
+
+  const finishDrag = e => {
+    if(!active) return;
+    active = false;
+    el.classList.remove("dragging");
+    if(moved){
+      draggingPet = false;
+      const wr = world.getBoundingClientRect();
+      const maxX = Math.max(1, wr.width - el.offsetWidth);
+      const curX = parseFloat(el.style.left) || 0;
+      const curY = parseFloat(el.style.top) || 0;
+      const xPct = Math.max(0, Math.min(100, Math.round((curX / maxX) * 1000) / 10));
+      const y = Math.round(curY);
+      const p = prof();
+      p.petPos = { xPct, y };
+      save();
+      push(S.pid, ["petPos"]);
+      playSfx("tap");
+      const sp = document.getElementById("petSpeech");
+      if(sp) sp.textContent = "Chỗ này đẹp quá đi! 🪨💕";
+      const w = document.getElementById("petWrap");
+      if(w){ w.classList.remove("squish"); void w.offsetWidth; w.classList.add("squish"); }
+    } else {
+      teasePet();
+    }
+  };
+
+  el.onpointerup = finishDrag;
+  el.onpointercancel = finishDrag;
+}
+
+/* ===== ADMIN TOPIC ORDERING (UP/DOWN + DRAG & DROP) ===== */
+let dragTopicInfo = null;
+
+function getBucketTopicList(grade, mode){
+  const src = QA.length ? QA : Q;
+  const raw = src.filter(q => q.grade === +grade && q.mode === mode).map(q => q.topic);
+  return sortTopicNames(+grade, mode, raw);
+}
+
+function applyBucketOrder(grade, mode, newList){
+  if(!D.topicOrder || typeof D.topicOrder !== "object") D.topicOrder = {};
+  D.topicOrder[orderKey(grade, mode)] = newList;
+  saveTopicOrder();
+  playSfx("tap");
+  const box = document.getElementById("mgList");
+  if(box) box.innerHTML = buildManageList();
+  showToast("✅ Đã lưu thứ tự chủ đề!");
+}
+
+function moveTopicOrder(grade, mode, topic, dir){
+  if(S.adminRole !== "super") return;
+  const list = getBucketTopicList(grade, mode);
+  const idx = list.indexOf(topic);
+  const target = idx + dir;
+  if(idx < 0 || target < 0 || target >= list.length) return;
+  [list[idx], list[target]] = [list[target], list[idx]];
+  applyBucketOrder(grade, mode, list);
+}
+
+function onTopicDragStart(ev, el){
+  dragTopicInfo = { bucket: el.dataset.bucket, topic: decodeURIComponent(el.dataset.topic) };
+  el.classList.add("dragging");
+  try { ev.dataTransfer.effectAllowed = "move"; ev.dataTransfer.setData("text/plain", el.dataset.topic); } catch(e){}
+}
+
+function onTopicDragOver(ev, el){
+  if(!dragTopicInfo || el.dataset.bucket !== dragTopicInfo.bucket) return;
+  const targetTopic = decodeURIComponent(el.dataset.topic);
+  if(targetTopic === dragTopicInfo.topic) return;
+  ev.preventDefault();
+  const rect = el.getBoundingClientRect();
+  const after = (ev.clientY - rect.top) > rect.height / 2;
+  el.classList.toggle("drop-above", !after);
+  el.classList.toggle("drop-below", after);
+}
+
+function onTopicDragLeave(el){
+  el.classList.remove("drop-above", "drop-below");
+}
+
+function onTopicDrop(ev, el){
+  if(!dragTopicInfo || el.dataset.bucket !== dragTopicInfo.bucket) return;
+  ev.preventDefault();
+  const dropAfter = el.classList.contains("drop-below");
+  el.classList.remove("drop-above", "drop-below");
+  const targetTopic = decodeURIComponent(el.dataset.topic);
+  if(targetTopic === dragTopicInfo.topic) return;
+  const [gStr, mode] = dragTopicInfo.bucket.split("|");
+  const list = getBucketTopicList(+gStr, mode);
+  const fromIdx = list.indexOf(dragTopicInfo.topic);
+  if(fromIdx < 0) return;
+  list.splice(fromIdx, 1);
+  let toIdx = list.indexOf(targetTopic);
+  if(toIdx < 0) return;
+  if(dropAfter) toIdx += 1;
+  list.splice(toIdx, 0, dragTopicInfo.topic);
+  dragTopicInfo = null;
+  applyBucketOrder(+gStr, mode, list);
+}
+
+function onTopicDragEnd(el){
+  el.classList.remove("dragging");
+  document.querySelectorAll(".topic-grp.drop-above, .topic-grp.drop-below").forEach(x => x.classList.remove("drop-above","drop-below"));
+  dragTopicInfo = null;
+}
+
 function setPet(t){
   playSfx("win");
   const p=prof();p.pet.type=t;push(S.pid,["pet"]);save();
@@ -4162,7 +4607,7 @@ function spAdmin(){
   const err=checkPinCollision(v,"super","_admin");
   if(err){S.am=err;playSfx("bad");render();return}
   D.adminPin=v;save();
-  if(cloudOn)CLOUD.save("_admin",{isAdmin:true,pin:v}).catch(console.error);
+  if(cloudOn)CLOUD.save("_admin",{isAdmin:true,pin:v,topicOrder:D.topicOrder||{}}).catch(console.error);
   S.am="✅ Đã đổi PIN Quản lí tổng thành "+v+".";playSfx("ok");showToast("Đã đổi PIN Quản lí!");render();
 }
 
@@ -4170,9 +4615,10 @@ async function makeBackupJson(){
   const h = cloudOn ? await CLOUD.hist(true) : D.h;
   const payload = {
     app: "MATogetHer",
-    version: 7,
+    version: 9,
     exportedAt: new Date().toISOString(),
     adminPin: getAdminPin(),
+    topicOrder: D.topicOrder || {},
     profiles: D.p,
     questions: QA.length ? QA : Q,
     history: h
@@ -4289,7 +4735,8 @@ async function doRestoreAll(){
 
   try {
     const newAdminPin = /^\d{6}$/.test(data.adminPin||"") ? data.adminPin : getAdminPin();
-    const restoredProfiles = { _admin: { isAdmin: true, pin: newAdminPin } };
+    const newTopicOrder = (data.topicOrder && typeof data.topicOrder === "object") ? data.topicOrder : {};
+    const restoredProfiles = { _admin: { isAdmin: true, pin: newAdminPin, topicOrder: newTopicOrder } };
     Object.values(P0).forEach(x => {
       const base = freshProfile(x);
       const src = data.profiles[x.id] || {};
@@ -4315,6 +4762,7 @@ async function doRestoreAll(){
     }
 
     D.adminPin = newAdminPin;
+    D.topicOrder = newTopicOrder;
     Object.values(P0).forEach(x => { D.p[x.id] = restoredProfiles[x.id]; });
     if(Array.isArray(data.history)) D.h = data.history;
     if(restoredQs){
@@ -4347,7 +4795,7 @@ const freshProfile = x => ({
   name: x.name, nick: x.nick, grade: x.grade, pin: x.pin, parentPin: x.parentPin,
   stars: 0, streak: 0, bestStreak: 0, streakShields: 0,
   todayLessons: 0, todayStarLessons: 0, todayTopics: [], lastStudyDate: null,
-  recent: [], wrongIds: [], cheeredDate: null, cheer: null,
+  recent: [], wrongIds: [], cheeredDate: null, cheer: null, sentCheer: null, petPos: null,
   examPassed: false, examEnabled: false,
   pet: {type: null, level: 1, exp: 0, equippedHat: "", ownedHats: []}
 });
@@ -4500,7 +4948,7 @@ async function doWipeAll(){
 
   try {
     if(cloudOn && window.CLOUD && window.CLOUD.wipeAll){
-      const freshProfiles = { _admin: { isAdmin: true, pin: ADMIN_DEF } };
+      const freshProfiles = { _admin: { isAdmin: true, pin: ADMIN_DEF, topicOrder: {} } };
       Object.values(P0).forEach(x => { freshProfiles[x.id] = freshProfile(x); });
       const seedQs = wipeQuestions ? Q0.map(q => [q.id, qd(q)]) : null;
       await window.CLOUD.wipeAll(freshProfiles, seedQs);
@@ -4554,6 +5002,7 @@ function cloudReady(){if(!window.CLOUD)return;cloudOn=true;syncTxt="đang kết 
     if(id==="_admin"){
       hasAdminDoc = true;
       if(d && /^\d{6}$/.test(d.pin||"")) D.adminPin = d.pin;
+      if(d && d.topicOrder && typeof d.topicOrder === "object") D.topicOrder = d.topicOrder;
       return;
     }
     if(D.p[id]){
@@ -4573,7 +5022,11 @@ function cloudReady(){if(!window.CLOUD)return;cloudOn=true;syncTxt="đang kết 
   if(S.view==="gate"){
     const sp=document.getElementById("syncPill");
     if(sp){const dc=!cloudOn?"":(syncTxt.includes("đã đồng bộ")?"on":"off");sp.innerHTML=`<span class="sync-dot ${dc}"></span>${esc(syncTxt)}`;}
-  } else if(S.view==="home"||S.view==="review"||S.view==="more")render(true);
+  } else if((S.view==="home" && !draggingPet)||S.view==="review"||S.view==="more")render(true);
+  else if(S.view==="admin"&&S.tab==="manage"&&!dragTopicInfo){
+    const box=document.getElementById("mgList");
+    if(box) box.innerHTML=buildManageList();
+  }
   else if(S.view==="sibling"){
     const ci = document.getElementById("cheerInput");
     if(!ci || document.activeElement !== ci) render(true);

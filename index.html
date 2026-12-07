@@ -315,6 +315,69 @@ body.has-nav #app {
   opacity: 0.92;
 }
 
+/* Sub-section (Mục con / Chương) Banner on Kid's Journey */
+.sub-unit-banner {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  margin: 8px 0 6px;
+  border-radius: 18px;
+  background: var(--card);
+  border: 2.5px solid var(--bd);
+  border-left: 7px solid var(--brand);
+  border-bottom: 4px solid var(--bd-strong);
+  color: var(--tx);
+  text-align: left;
+  min-height: 54px;
+}
+.sub-unit-banner.c-brand  { border-left-color: var(--brand); }
+.sub-unit-banner.c-lav    { border-left-color: #9B78FF; }
+.sub-unit-banner.c-sky    { border-left-color: #4DA6FF; }
+.sub-unit-banner.c-orange { border-left-color: #FF9642; }
+.sub-unit-banner.c-mint   { border-left-color: #32C48D; }
+.sub-unit-banner.c-pink   { border-left-color: #FF6B9D; }
+.sub-unit-t {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.sub-unit-s {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--mut);
+  margin-top: 2px;
+}
+
+/* Nested Sub-section Manager inside Admin Section Card */
+.subsec-list {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 2px dashed var(--bd);
+}
+.subsec-item {
+  background: var(--bg);
+  border: 2px solid var(--bd);
+  border-left: 5px solid var(--pri);
+  border-radius: 16px;
+  padding: 9px 11px;
+  margin-top: 8px;
+}
+.subsec-item.c-brand  { border-left-color: #46B84C; }
+.subsec-item.c-lav    { border-left-color: #9B78FF; }
+.subsec-item.c-sky    { border-left-color: #4DA6FF; }
+.subsec-item.c-orange { border-left-color: #FF9642; }
+.subsec-item.c-mint   { border-left-color: #32C48D; }
+.subsec-item.c-pink   { border-left-color: #FF6B9D; }
+.tag-sub {
+  background: var(--card-soft);
+  color: var(--tx);
+  border: 1.5px solid var(--bd-strong);
+}
+
 /* Path World (wraps all units so draggable Pet + Stone Pedestal can move anywhere along the journey) */
 .path-world {
   position: relative;
@@ -2784,7 +2847,7 @@ A(4,"Toán lời văn","tuduy",[
   ["Tổng hai số là 40, hiệu là 8. Tìm số bé.","16",null,"Số bé = (40 − 8) : 2 = 16.",0,"Áp dụng công thức: Số bé = (Tổng − Hiệu) : 2."]
 ]);
 
-const Q0=Q.slice(),ADMIN_DEF="141007",act=q=>q.active!==false,qd=q=>({grade:q.grade,topic:q.topic,mode:q.mode,type:q.type,prompt:q.prompt,answer:q.answer,options:q.options||null,explanation:q.explanation||"",exact:!!q.exact,hint:q.hint||"",image:q.image||"",visual:q.visual||"",active:true});
+const Q0=Q.slice(),ADMIN_DEF="141007",act=q=>q.active!==false,qd=q=>({grade:q.grade,topic:q.topic,mode:q.mode,subMode:q.subMode||"",type:q.type,prompt:q.prompt,answer:q.answer,options:q.options||null,explanation:q.explanation||"",exact:!!q.exact,hint:q.hint||"",image:q.image||"",visual:q.visual||"",active:true});
 const KEY="mtg_v1";
 const P0={
   lop4:{id:"lop4",name:"Tâm Đoan",nick:"Bơ",grade:4,pin:"1111",parentPin:"404040"},
@@ -2829,12 +2892,12 @@ const SEC_COLORS = [
 ];
 const DEFAULT_SECTIONS = () => ({
   "1": [
-    { id: "sgk", name: "Toán SGK", sub: "Bám sát sách giáo khoa · Mở khóa tự do", icon: "📘", color: "brand" },
-    { id: "tuduy", name: "Toán Tư Duy", sub: "Quy luật, logic & thử thách nâng cao", icon: "🧠", color: "lav" }
+    { id: "sgk", name: "Toán SGK", sub: "Bám sát sách giáo khoa · Mở khóa tự do", icon: "📘", color: "brand", children: [] },
+    { id: "tuduy", name: "Toán Tư Duy", sub: "Quy luật, logic & thử thách nâng cao", icon: "🧠", color: "lav", children: [] }
   ],
   "4": [
-    { id: "sgk", name: "Toán SGK", sub: "Bám sát sách giáo khoa · Mở khóa tự do", icon: "📘", color: "brand" },
-    { id: "tuduy", name: "Toán Tư Duy", sub: "Quy luật, logic & thử thách nâng cao", icon: "🧠", color: "lav" }
+    { id: "sgk", name: "Toán SGK", sub: "Bám sát sách giáo khoa · Mở khóa tự do", icon: "📘", color: "brand", children: [] },
+    { id: "tuduy", name: "Toán Tư Duy", sub: "Quy luật, logic & thử thách nâng cao", icon: "🧠", color: "lav", children: [] }
   ]
 });
 function normSections(s){
@@ -2843,11 +2906,19 @@ function normSections(s){
   ["1","4"].forEach(g => {
     if(s && Array.isArray(s[g])){
       out[g] = s[g].filter(x => x && x.id && x.name).map(x => ({
-        id: String(x.id).trim(),
+        id: String(x.id).replace(/\|/g,"").trim(),
         name: String(x.name).trim(),
         sub: String(x.sub || "").trim(),
         icon: String(x.icon || "📘").trim() || "📘",
-        color: SEC_COLORS.some(c => c[0] === x.color) ? x.color : "brand"
+        color: SEC_COLORS.some(c => c[0] === x.color) ? x.color : "brand",
+        children: Array.isArray(x.children)
+          ? x.children.filter(c => c && c.id && c.name).map(c => ({
+              id: String(c.id).replace(/\|/g,"").trim(),
+              name: String(c.name).trim(),
+              sub: String(c.sub || "").trim(),
+              icon: String(c.icon || "📑").trim() || "📑"
+            }))
+          : []
       }));
     } else {
       out[g] = def[g];
@@ -2858,10 +2929,11 @@ function normSections(s){
 
 function load(){
   let d=null;try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-  if(!d||!d.p)d={p:{},h:[],adminPin:ADMIN_DEF,topicOrder:{},sections:DEFAULT_SECTIONS()};
+  if(!d||!d.p)d={p:{},h:[],adminPin:ADMIN_DEF,topicOrder:{},sections:DEFAULT_SECTIONS(),seeded:false};
   if(!/^\d{6}$/.test(d.adminPin||""))d.adminPin=ADMIN_DEF;
   if(!d.topicOrder||typeof d.topicOrder!=="object")d.topicOrder={};
   d.sections = normSections(d.sections);
+  d.seeded = !!d.seeded;
   for(const id in P0){
     const base = P0[id];
     d.p[id]=Object.assign({stars:0,streak:0,bestStreak:0,streakShields:0,todayLessons:0,todayStarLessons:0,todayTopics:[],lastStudyDate:null,recent:[],wrongIds:[],cheeredDate:null,cheer:null,sentCheer:null,petPos:null,examPassed:false,examEnabled:false,pin:base.pin,parentPin:base.parentPin},d.p[id]);
@@ -2878,16 +2950,16 @@ function settle(p){
   if(gap>1){const m=gap-1;if(p.streakShields>=m){p.streakShields-=m;p.lastStudyDate=yest(t)}else p.streak=0}
 }
 
-let D=load(),S={view:"gate",loginRole:"kid",pathFilter:"all",pid:null,pin:"",pm:"",pmInfo:false,adminRole:null,adminKidId:null,ans:"",ses:null,pad:false,padCol:"#3A2E28",padErase:false,rs:0,res:null,pickPet:"",mgSubTab:"questions",secGrade:"1",mgFilter:"all",mgMode:"all",mgSearch:"",openTopics:{},justFed:false,draftImg:"",editImg:"",addPreset:null,studyMode:"",teaseIdx:0,cheerSeenDate:"",cheerSticker:"💖",cheerText:"",secPickIcon:"📘",secPickColor:"brand"},TL=[],lastRoute="";
+let D=load(),S={view:"gate",loginRole:"kid",pathFilter:"all",closedSubs:{},pid:null,pin:"",pm:"",pmInfo:false,adminRole:null,adminKidId:null,ans:"",ses:null,pad:false,padCol:"#3A2E28",padErase:false,rs:0,res:null,pickPet:"",mgSubTab:"questions",secGrade:"1",mgFilter:"all",mgMode:"all",mgSubMode:"all",mgSearch:"",openTopics:{},justFed:false,draftImg:"",editImg:"",addPreset:null,studyMode:"",teaseIdx:0,cheerSeenDate:"",cheerSticker:"💖",cheerText:"",secPickIcon:"📘",secPickColor:"brand"},TL=[],lastRoute="";
 const getAdminPin = () => (/^\d{6}$/.test(D.adminPin||"") ? D.adminPin : ADMIN_DEF);
 const getKidPin = id => (/^\d{4}$/.test((D.p[id]&&D.p[id].pin)||"") ? D.p[id].pin : P0[id].pin);
 const getParentPin = id => (/^\d{6}$/.test((D.p[id]&&D.p[id].parentPin)||"") ? D.p[id].parentPin : P0[id].parentPin);
 const managedKids = () => S.adminRole === "super" ? Object.values(P0) : (S.adminKidId && P0[S.adminKidId] ? [P0[S.adminKidId]] : []);
 let draggingPet = false;
-function orderKey(grade, mode){ return `${grade}|${mode}`; }
-function sortTopicNames(grade, mode, names){
+function orderKey(grade, mode, subMode=""){ return subMode ? `${grade}|${mode}|${subMode}` : `${grade}|${mode}`; }
+function sortTopicNames(grade, mode, names, subMode=""){
   const list = [...new Set(names)];
-  const saved = (D.topicOrder && Array.isArray(D.topicOrder[orderKey(grade, mode)])) ? D.topicOrder[orderKey(grade, mode)] : [];
+  const saved = (D.topicOrder && Array.isArray(D.topicOrder[orderKey(grade, mode, subMode)])) ? D.topicOrder[orderKey(grade, mode, subMode)] : [];
   const idxMap = new Map(saved.map((t, i) => [t, i]));
   return list.sort((a, b) => {
     const ia = idxMap.has(a) ? idxMap.get(a) : 1e9;
@@ -2897,8 +2969,9 @@ function sortTopicNames(grade, mode, names){
   });
 }
 function saveAdminMeta(){
+  D.seeded = true;
   save();
-  if(cloudOn) CLOUD.save("_admin", {isAdmin: true, pin: getAdminPin(), topicOrder: D.topicOrder || {}, sections: D.sections}).catch(console.error);
+  if(cloudOn) CLOUD.save("_admin", {isAdmin: true, pin: getAdminPin(), topicOrder: D.topicOrder || {}, sections: D.sections, seeded: true}).catch(console.error);
 }
 function saveTopicOrder(){ saveAdminMeta(); }
 function getSections(grade){
@@ -2909,13 +2982,32 @@ function getSections(grade){
 function findSection(grade, modeId){
   return getSections(grade).find(s => s.id === modeId) || null;
 }
+function getSubSections(grade, modeId){
+  const s = findSection(grade, modeId);
+  return (s && Array.isArray(s.children)) ? s.children : [];
+}
+function findSubSection(grade, modeId, subId){
+  if(!subId) return null;
+  return getSubSections(grade, modeId).find(c => c.id === subId) || null;
+}
+function subModeDisplay(grade, modeId, subId){
+  if(!subId) return null;
+  const c = findSubSection(grade, modeId, subId);
+  if(c) return c;
+  return { id: subId, name: subId, sub: "", icon: "📑" };
+}
+function subModeSortIndex(grade, modeId, subId){
+  if(!subId) return -1;
+  const idx = getSubSections(grade, modeId).findIndex(c => c.id === subId);
+  return idx >= 0 ? idx : 5000;
+}
 function modeDisplay(grade, modeId){
-  if(modeId === "kiemtra") return { id: "kiemtra", name: "Bài thi cuối kì", icon: "🏆", color: "sun", sub: "" };
+  if(modeId === "kiemtra") return { id: "kiemtra", name: "Bài thi cuối kì", icon: "🏆", color: "sun", sub: "", children: [] };
   const s = findSection(grade, modeId);
   if(s) return s;
-  if(modeId === "sgk") return { id: "sgk", name: "Toán SGK", icon: "📘", color: "brand", sub: "" };
-  if(modeId === "tuduy") return { id: "tuduy", name: "Toán Tư Duy", icon: "🧠", color: "lav", sub: "" };
-  return { id: modeId, name: modeId, icon: "📁", color: "sky", sub: "" };
+  if(modeId === "sgk") return { id: "sgk", name: "Toán SGK", icon: "📘", color: "brand", sub: "", children: [] };
+  if(modeId === "tuduy") return { id: "tuduy", name: "Toán Tư Duy", icon: "🧠", color: "lav", sub: "", children: [] };
+  return { id: modeId, name: modeId, icon: "📁", color: "sky", sub: "", children: [] };
 }
 function modeSortIndex(grade, modeId){
   if(modeId === "kiemtra") return 9999;
@@ -2923,13 +3015,20 @@ function modeSortIndex(grade, modeId){
   return idx >= 0 ? idx : 5000;
 }
 function buildJsonTargetOptions(){
-  return `<option value="auto">📌 Giữ theo trường "mode" trong JSON (tự tạo mục nếu chưa có)</option>`
-    + `<optgroup label="🍓 Gán tất cả vào mục của Lớp 1">`
-    + getSections(1).map(s => `<option value="1|${esc(s.id)}">Lớp 1 · ${esc(s.icon)} ${esc(s.name)}</option>`).join("")
-    + `<option value="1|kiemtra">Lớp 1 · 🏆 Bài thi cuối kì</option></optgroup>`
-    + `<optgroup label="🥑 Gán tất cả vào mục của Lớp 4">`
-    + getSections(4).map(s => `<option value="4|${esc(s.id)}">Lớp 4 · ${esc(s.icon)} ${esc(s.name)}</option>`).join("")
-    + `<option value="4|kiemtra">Lớp 4 · 🏆 Bài thi cuối kì</option></optgroup>`;
+  const renderGradeGroup = (g, label) => {
+    let out = `<optgroup label="${label}">`;
+    getSections(g).forEach(s => {
+      out += `<option value="${g}|${esc(s.id)}|">Lớp ${g} · ${esc(s.icon)} ${esc(s.name)}</option>`;
+      (s.children || []).forEach(c => {
+        out += `<option value="${g}|${esc(s.id)}|${esc(c.id)}">Lớp ${g} · ${esc(s.icon)} ${esc(s.name)} ▸ ${esc(c.icon)} ${esc(c.name)}</option>`;
+      });
+    });
+    out += `<option value="${g}|kiemtra|">Lớp ${g} · 🏆 Bài thi cuối kì</option></optgroup>`;
+    return out;
+  };
+  return `<option value="auto">📌 Giữ theo "mode" & "subMode" trong JSON (tự tạo nếu chưa có)</option>`
+    + renderGradeGroup(1, "🍓 Gán tất cả vào mục của Lớp 1")
+    + renderGradeGroup(4, "🥑 Gán tất cả vào mục của Lớp 4");
 }
 function buildModeOptions(grade, selectedMode){
   const secs = getSections(grade);
@@ -2945,9 +3044,25 @@ function buildModeOptions(grade, selectedMode){
   opts += `<option value="kiemtra" ${selectedMode==="kiemtra"?"selected":""}>🏆 Bài thi cuối kì</option>`;
   return opts;
 }
+function buildSubModeOptions(grade, modeId, selectedSub=""){
+  if(!modeId || modeId === "kiemtra"){
+    return `<option value="">— Không dùng mục con —</option>`;
+  }
+  const subs = getSubSections(grade, modeId);
+  let foundSel = !selectedSub;
+  let opts = `<option value="" ${!selectedSub?"selected":""}>— Trực tiếp trong mục lớn (không chọn mục con) —</option>`;
+  opts += subs.map(c => {
+    if(c.id === selectedSub) foundSel = true;
+    return `<option value="${esc(c.id)}" ${c.id===selectedSub?"selected":""}>↳ ${esc(c.icon)} ${esc(c.name)}</option>`;
+  }).join("");
+  if(selectedSub && !foundSel){
+    opts += `<option value="${esc(selectedSub)}" selected>↳ 📑 ${esc(selectedSub)}</option>`;
+  }
+  return opts;
+}
 function resolveOrCreateMode(grade, rawMode){
-  const m = String(rawMode || "").trim();
-  if(!m) return (getSections(grade)[0] && getSections(grade)[0].id) || "sgk";
+  const m = String(rawMode || "").replace(/\|/g,"").trim();
+  if(!m) return (getSections(grade)[0] && getSections(grade)[0].id) || "kiemtra";
   if(m.toLowerCase() === "kiemtra" || m.toLowerCase() === "bài thi" || m.toLowerCase() === "bài thi cuối kì") return "kiemtra";
   const secs = getSections(grade);
   const byId = secs.find(s => s.id === m);
@@ -2955,18 +3070,39 @@ function resolveOrCreateMode(grade, rawMode){
   const low = m.toLowerCase();
   const byName = secs.find(s => s.name.toLowerCase() === low);
   if(byName) return byName.id;
-  // Auto-create custom section for this grade
   const colCycle = ["brand","lav","sky","orange","mint","pink"];
   const newSec = {
     id: "sec_" + Date.now() + "_" + Math.floor(Math.random()*1000),
     name: m,
     sub: "Mở khóa tự do · 5 câu/lượt",
     icon: "📘",
-    color: colCycle[secs.length % colCycle.length]
+    color: colCycle[secs.length % colCycle.length],
+    children: []
   };
   secs.push(newSec);
   saveAdminMeta();
   return newSec.id;
+}
+function resolveOrCreateSubMode(grade, modeId, rawSub){
+  const sm = String(rawSub || "").replace(/\|/g,"").trim();
+  if(!sm || !modeId || modeId === "kiemtra") return "";
+  const parent = findSection(grade, modeId);
+  if(!parent) return "";
+  if(!Array.isArray(parent.children)) parent.children = [];
+  const byId = parent.children.find(c => c.id === sm);
+  if(byId) return byId.id;
+  const low = sm.toLowerCase();
+  const byName = parent.children.find(c => c.name.toLowerCase() === low);
+  if(byName) return byName.id;
+  const newSub = {
+    id: "sub_" + Date.now() + "_" + Math.floor(Math.random()*1000),
+    name: sm,
+    sub: "",
+    icon: SEC_ICONS[(parent.children.length + 2) % SEC_ICONS.length]
+  };
+  parent.children.push(newSub);
+  saveAdminMeta();
+  return newSub.id;
 }
 const TEASE_LINES = [
   "Hihi nhột quá đi! 🤭",
@@ -3158,7 +3294,6 @@ V.home=()=>{
   const x=P0[S.pid], p=prof();
   const baseSecs = getSections(x.grade).slice();
   const knownIds = new Set(baseSecs.map(s => s.id));
-  // Preserve any questions whose mode isn't in configured sections (except kiemtra)
   const orphanModes = [...new Set(Q.filter(q => q.grade === x.grade && q.mode !== "kiemtra" && !knownIds.has(q.mode)).map(q => q.mode))];
   const allSecs = baseSecs.concat(orphanModes.map(m => modeDisplay(x.grade, m)));
 
@@ -3166,32 +3301,49 @@ V.home=()=>{
 
   TL = [];
   const secData = allSecs.map((sec, idx) => {
-    const names = sortTopicNames(x.grade, sec.id, Q.filter(q => q.grade === x.grade && q.mode === sec.id).map(q => q.topic));
-    const startIdx = TL.length;
-    const topics = names.map(t => [t, sec.id]);
-    TL.push(...topics);
-    return { sec, doorNum: idx + 1, topics, startIdx };
+    const secQs = Q.filter(q => q.grade === x.grade && q.mode === sec.id);
+    // Direct topics (subMode === "")
+    const directNames = sortTopicNames(x.grade, sec.id, secQs.filter(q => !(q.subMode || "")).map(q => q.topic), "");
+    const directStart = TL.length;
+    const directTopics = directNames.map(t => [t, sec.id, ""]);
+    TL.push(...directTopics);
+
+    // Sub-sections (configured + any orphan subMode on questions)
+    const cfgSubs = Array.isArray(sec.children) ? sec.children.slice() : [];
+    const knownSubIds = new Set(cfgSubs.map(c => c.id));
+    const orphanSubIds = [...new Set(secQs.map(q => q.subMode || "").filter(sm => sm && !knownSubIds.has(sm)))];
+    const allSubs = cfgSubs.concat(orphanSubIds.map(sm => subModeDisplay(x.grade, sec.id, sm)));
+
+    const subData = allSubs.map(sub => {
+      const sNames = sortTopicNames(x.grade, sec.id, secQs.filter(q => (q.subMode || "") === sub.id).map(q => q.topic), sub.id);
+      const sStart = TL.length;
+      const sTopics = sNames.map(t => [t, sec.id, sub.id]);
+      TL.push(...sTopics);
+      return { sub, topics: sTopics, startIdx: sStart };
+    });
+
+    const totalTopics = directTopics.length + subData.reduce((acc, s) => acc + s.topics.length, 0);
+    return { sec, doorNum: idx + 1, directTopics, directStart, subData, totalTopics, topics: { length: totalTopics } };
   });
 
   const visibleSecs = S.pathFilter === "all" ? secData : secData.filter(sd => sd.sec.id === S.pathFilter);
   const visibleModeSet = new Set(visibleSecs.map(sd => sd.sec.id));
   const doneSet = new Set(p.todayTopics || []);
-  const isTopicDone = (t, m) => doneSet.has(`${m}|${t}`) || doneSet.has(t);
+  const isTopicDone = (t, m, sm="") => doneSet.has(`${m}|${sm}|${t}`) || (!sm && (doneSet.has(`${m}|${t}`) || doneSet.has(t)));
   const isSleepy = hungry(p);
   const petBubble = isSleepy ? "Đói bụng quá 😴 Học 1 bài đi!" : `Chào ${x.nick}! Chạm hoặc kéo mình đi 💕`;
   const offsets = [0, -52, -72, -46, 0, 52, 72, 46];
 
-  let firstUnstarted = TL.findIndex(([t, m]) => visibleModeSet.has(m) && !isTopicDone(t, m));
+  let firstUnstarted = TL.findIndex(([t, m, sm]) => visibleModeSet.has(m) && !isTopicDone(t, m, sm));
   if(firstUnstarted < 0) firstUnstarted = TL.findIndex(([t, m]) => visibleModeSet.has(m));
 
-  const renderZigzag = (sd, isFirstVisible) => {
-    const { sec, topics, startIdx } = sd;
-    if(!topics.length) return `<div class="card" style="text-align:center;padding:14px"><p class="mut" style="margin:0;font-size:14px">Chưa có chủ đề nào trong mục này.</p></div>`;
+  const renderZigzag = (sec, topics, startIdx, addMinHeight) => {
+    if(!topics.length) return `<div class="card" style="text-align:center;padding:12px"><p class="mut" style="margin:0;font-size:13.5px">Chưa có bài học nào trong mục này.</p></div>`;
     const colCls = "c-" + (sec.color || "brand");
-    const nodesHtml = topics.map(([topic, mode], localIdx) => {
+    const nodesHtml = topics.map(([topic, mode, subMode], localIdx) => {
       const globalIdx = startIdx + localIdx;
       const dx = offsets[localIdx % offsets.length];
-      const done = isTopicDone(topic, mode);
+      const done = isTopicDone(topic, mode, subMode);
       const isStart = globalIdx === firstUnstarted;
       return `<div class="path-node-wrap ${isStart?"has-start":""}" data-done="${done?1:0}" style="transform:translateX(${dx}px)">
         ${isStart ? `<div class="path-start-tag">BẮT ĐẦU</div>` : ""}
@@ -3205,7 +3357,7 @@ V.home=()=>{
       </div>`;
     }).join("");
 
-    return `<div class="path-arena ${isFirstVisible?"has-pet":""}" data-mode="${esc(sec.id)}">
+    return `<div class="path-arena ${addMinHeight?"has-pet":""}" data-mode="${esc(sec.id)}">
       <svg class="path-lines" aria-hidden="true"></svg>
       ${nodesHtml}
     </div>`;
@@ -3214,8 +3366,35 @@ V.home=()=>{
   const hasCheerToday = p.cheer && p.cheer.date === today() && S.cheerSeenDate !== today();
   const unitsHtml = visibleSecs.length
     ? visibleSecs.map((sd, vIdx) => {
-        const { sec, doorNum } = sd;
+        const { sec, doorNum, directTopics, directStart, subData } = sd;
         const colCls = "c-" + (sec.color || "brand");
+        let bodyHtml = "";
+        if(directTopics.length){
+          bodyHtml += renderZigzag(sec, directTopics, directStart, vIdx === 0);
+        }
+        if(subData.length){
+          bodyHtml += subData.map((subItem, sIdx) => {
+            const sub = subItem.sub;
+            const subKey = `${sec.id}|${sub.id}`;
+            const isClosed = !!S.closedSubs[subKey];
+            const encSubKey = encodeURIComponent(subKey);
+            return `
+              <button type="button" class="sub-unit-banner ${colCls}" onclick="toggleHomeSub(decodeURIComponent('${encSubKey}'))">
+                <div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1">
+                  <span style="font-size:22px;line-height:1">${esc(sub.icon||"📑")}</span>
+                  <div style="min-width:0">
+                    <div class="sub-unit-t">${esc(sub.name)}</div>
+                    <div class="sub-unit-s">${sub.sub ? esc(sub.sub) + " · " : ""}${subItem.topics.length} bài học</div>
+                  </div>
+                </div>
+                <span style="font-size:17px;color:var(--mut);flex-shrink:0">${isClosed ? "▸" : "▾"}</span>
+              </button>
+              ${isClosed ? "" : renderZigzag(sec, subItem.topics, subItem.startIdx, vIdx === 0 && !directTopics.length && sIdx === 0)}`;
+          }).join("");
+        }
+        if(!directTopics.length && !subData.length){
+          bodyHtml = `<div class="card" style="text-align:center;padding:14px"><p class="mut" style="margin:0;font-size:14px">Chưa có mục con hoặc bài học nào trong mục này.</p></div>`;
+        }
         return `
           <div class="unit-banner ${colCls}">
             <div style="min-width:0">
@@ -3224,7 +3403,7 @@ V.home=()=>{
             </div>
             <span style="font-size:26px;flex-shrink:0">${esc(sec.icon)}</span>
           </div>
-          ${renderZigzag(sd, vIdx === 0)}`;
+          ${bodyHtml}`;
       }).join("")
     : `<div class="card" style="text-align:center;min-height:200px;display:flex;align-items:center;justify-content:center"><p class="mut" style="margin:0">Chưa có mục học nào cho Lớp ${x.grade}. Hãy thêm mục học ở trang Quản lí nhé!</p></div>`;
 
@@ -3695,8 +3874,10 @@ AT.add=()=>{
   if(!cloudOn)return'<div class="card card-pink"><p class="bad" style="margin:0">⚠️ Cần bật kết nối Firebase để lưu câu hỏi mới lên đám mây.</p></div>';
   const tl=[...new Set(QA.map(q=>q.topic))];
   const defG = S.addPreset ? S.addPreset.grade : 1;
-  const defM = S.addPreset ? S.addPreset.mode : ((getSections(defG)[0] && getSections(defG)[0].id) || "sgk");
-  const pr = { grade: defG, mode: defM, topic: (S.addPreset && S.addPreset.topic) || "" };
+  const defM = S.addPreset ? S.addPreset.mode : ((getSections(defG)[0] && getSections(defG)[0].id) || "kiemtra");
+  const defSub = (S.addPreset && S.addPreset.subMode) ? S.addPreset.subMode : "";
+  const pr = { grade: defG, mode: defM, subMode: defSub, topic: (S.addPreset && S.addPreset.topic) || "" };
+  const showSubRow = pr.mode && pr.mode !== "kiemtra";
 
   const jsonTargetOpts = buildJsonTargetOptions();
 
@@ -3707,8 +3888,12 @@ AT.add=()=>{
       <option value="4" ${pr.grade==4?"selected":""}>🥑 Lớp 4 (Bơ)</option>
     </select>
     <div class="row" style="gap:6px">
-      <select id="fm" style="flex:1;margin:6px 0">${buildModeOptions(pr.grade, pr.mode)}</select>
-      <button type="button" class="btn-sm" style="flex-shrink:0;min-height:46px" title="Tạo mục học mới cho lớp này" onclick="openSectionModal(+document.getElementById('fg').value, null, 'add')">➕ Mục</button>
+      <select id="fm" style="flex:1;margin:6px 0" onchange="onAddModeChange()">${buildModeOptions(pr.grade, pr.mode)}</select>
+      <button type="button" class="btn-sm" style="flex-shrink:0;min-height:46px" title="Tạo mục lớn mới cho lớp này" onclick="openSectionModal(+document.getElementById('fg').value, null, 'add')">➕ Mục</button>
+    </div>
+    <div id="addSubRow" class="row" style="gap:6px;display:${showSubRow?"flex":"none"}">
+      <select id="fsm" style="flex:1;margin:6px 0">${buildSubModeOptions(pr.grade, pr.mode, pr.subMode)}</select>
+      <button type="button" class="btn-sm" style="flex-shrink:0;min-height:46px" title="Tạo mục con (Chương) dưới mục đang chọn" onclick="openSubSectionModal(+document.getElementById('fg').value, document.getElementById('fm').value, null, 'add')">➕ Mục con</button>
     </div>
     <input id="ft" list="tl" value="${esc(pr.topic)}" placeholder="Tên chủ đề / bài học (VD: Bài 1: Các số 0-5, Phân số...)">
     <datalist id="tl">${tl.map(t=>`<option value="${esc(t)}">`).join("")}</datalist>
@@ -3733,43 +3918,49 @@ AT.add=()=>{
     <div class="big" style="font-size:20px;margin-bottom:6px">📥 Dán JSON nhập hàng loạt</div>
     <div class="mut" style="font-size:13px;margin-bottom:4px">Chọn mục lưu cho các câu hỏi trong JSON:</div>
     <select id="fjTarget" style="font-size:14.5px">${jsonTargetOpts}</select>
-    <textarea id="fj" rows="6" placeholder='[{"grade":1,"topic":"Các số 0-5","mode":"Chủ đề 1: Các số từ 0 đến 10","prompt":"...","answer":"5","options":null,"hint":"...","visual":"🍎🍎🍎🍎🍎"}]'></textarea>
+    <textarea id="fj" rows="6" placeholder='[{"grade":1,"mode":"Toán SGK","subMode":"Chương 1: Các số 0-10","topic":"Bài 1: Các số 0-5","prompt":"...","answer":"5","options":null,"hint":"...","visual":"🍎🍎🍎🍎🍎"}]'></textarea>
     <button class="p w" onclick="addJ()">⚡ Kiểm tra và nhập</button>
   </div>
   <p id="am2" class="bad" style="font-weight:800"></p>`;
 };
 
 function buildManageList(){
-  const src = QA.length ? QA : Q;
+  const src = cloudOn ? QA : Q;
   const kw = (S.mgSearch || "").trim().toLowerCase();
   const L = src.filter(q =>
     (S.mgFilter==="all" || String(q.grade)===S.mgFilter) &&
     (S.mgMode==="all" || q.mode===S.mgMode) &&
+    (S.mgSubMode==="all" || (S.mgSubMode==="_none" ? !(q.subMode||"") : (q.subMode||"")===S.mgSubMode)) &&
     (!kw || String(q.prompt).toLowerCase().includes(kw) || String(q.topic).toLowerCase().includes(kw) || String(q.answer).toLowerCase().includes(kw))
   );
 
   const groups = new Map();
   L.forEach(q => {
-    const key = `${q.grade}|${q.mode}|${q.topic}`;
-    if(!groups.has(key)) groups.set(key, {key, grade: q.grade, mode: q.mode, topic: q.topic, items: []});
+    const sm = q.subMode || "";
+    const key = `${q.grade}|${q.mode}|${sm}|${q.topic}`;
+    if(!groups.has(key)) groups.set(key, {key, grade: q.grade, mode: q.mode, subMode: sm, topic: q.topic, items: []});
     groups.get(key).items.push(q);
   });
 
   const byBucket = new Map();
   groups.forEach(g => {
-    const bk = orderKey(g.grade, g.mode);
+    const bk = orderKey(g.grade, g.mode, g.subMode);
     if(!byBucket.has(bk)) byBucket.set(bk, []);
     byBucket.get(bk).push(g);
   });
   const sortedBuckets = [...byBucket.entries()].sort((a,b) => {
-    const [ga, ma] = a[0].split("|");
-    const [gb, mb] = b[0].split("|");
-    return (+ga) - (+gb) || modeSortIndex(+ga, ma) - modeSortIndex(+gb, mb) || ma.localeCompare(mb, "vi");
+    const [ga, ma, sa=""] = a[0].split("|");
+    const [gb, mb, sb=""] = b[0].split("|");
+    return (+ga) - (+gb)
+      || modeSortIndex(+ga, ma) - modeSortIndex(+gb, mb)
+      || ma.localeCompare(mb, "vi")
+      || subModeSortIndex(+ga, ma, sa) - subModeSortIndex(+gb, mb, sb)
+      || sa.localeCompare(sb, "vi");
   });
   const sortedGroups = [];
   sortedBuckets.forEach(([bk, arr]) => {
-    const [gStr, mode] = bk.split("|");
-    const orderedNames = sortTopicNames(+gStr, mode, arr.map(x => x.topic));
+    const [gStr, mode, subMode=""] = bk.split("|");
+    const orderedNames = sortTopicNames(+gStr, mode, arr.map(x => x.topic), subMode);
     const mapByTopic = new Map(arr.map(x => [x.topic, x]));
     orderedNames.forEach((t, idx) => {
       const item = mapByTopic.get(t);
@@ -3788,7 +3979,7 @@ function buildManageList(){
     <span class="mut">Tổng: <b>${L.filter(act).length}/${L.length}</b> câu đang hiện · <b>${sortedGroups.length}</b> chủ đề</span>
     ${sortedGroups.length ? `<button class="btn-sm" style="min-height:34px;padding:4px 10px;font-size:13px" onclick="toggleAllTopics(${allOpen?"false":"true"})">${allOpen?"⬆️ Thu gọn hết":"⬇️ Mở tất cả"}</button>` : ""}
   </div>
-  <div class="mut" style="font-size:12.5px;margin-bottom:8px">${canReorder ? "💡 Kéo thả (⋮⋮) hoặc bấm ▲ ▼ để đổi thứ tự chủ đề trên đường học của bé" : "ℹ️ Xóa ô tìm kiếm để sắp xếp thứ tự các chủ đề"}</div>`;
+  <div class="mut" style="font-size:12.5px;margin-bottom:8px">${canReorder ? "💡 Kéo thả (⋮⋮) hoặc bấm ▲ ▼ để đổi thứ tự bài học trong cùng mục/mục con" : "ℹ️ Xóa ô tìm kiếm để sắp xếp thứ tự các chủ đề"}</div>`;
 
   if(!sortedGroups.length){
     return summaryRow + `<div class="card" style="text-align:center"><p class="mut" style="margin:0">Không tìm thấy câu hỏi nào khớp bộ lọc.</p></div>`;
@@ -3798,10 +3989,12 @@ function buildManageList(){
     const open = kw ? true : !!S.openTopics[g.key];
     const activeCnt = g.items.filter(act).length;
     const md = modeDisplay(g.grade, g.mode);
+    const smd = g.subMode ? subModeDisplay(g.grade, g.mode, g.subMode) : null;
     const tagCls = "tag-" + (md.color || "brand");
     const encKey = encodeURIComponent(g.key);
     const encTopic = encodeURIComponent(g.topic);
     const encMode = encodeURIComponent(g.mode);
+    const encSub = encodeURIComponent(g.subMode || "");
     const dragAttrs = canReorder
       ? `draggable="true" data-bucket="${esc(g.bucketKey)}" data-topic="${encTopic}" ondragstart="onTopicDragStart(event,this)" ondragover="onTopicDragOver(event,this)" ondragleave="onTopicDragLeave(this)" ondrop="onTopicDrop(event,this)" ondragend="onTopicDragEnd(this)"`
       : "";
@@ -3813,18 +4006,19 @@ function buildManageList(){
             <span style="font-size:22px;line-height:1">${topicIcon(g.topic, g.mode)}</span>
             <div style="min-width:0">
               <div style="font-size:16.5px;font-weight:800;line-height:1.25">${esc(g.topic)}</div>
-              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:3px">
+              <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:3px">
                 <span class="pill" style="font-size:11.5px;padding:1px 8px">Lớp ${g.grade}</span>
                 <span class="tag ${tagCls}" style="margin:0">${esc(md.icon)} ${esc(md.name)}</span>
-                <span class="mut" style="font-size:12.5px">${activeCnt}/${g.items.length} câu hiện</span>
+                ${smd ? `<span class="tag tag-sub" style="margin:0">↳ ${esc(smd.icon)} ${esc(smd.name)}</span>` : ""}
+                <span class="mut" style="font-size:12.5px">${activeCnt}/${g.items.length} câu</span>
               </div>
             </div>
           </div>
           <span style="font-size:18px;color:var(--mut);margin-left:6px">${open?"▾":"▸"}</span>
         </button>
         ${canReorder && g.totalInBucket > 1 ? `<div class="topic-move-btns">
-          <button type="button" class="topic-mv" title="Chuyển lên trên" ${g.pos===0?"disabled":""} onclick="event.stopPropagation();moveTopicOrder(${g.grade},decodeURIComponent('${encMode}'),decodeURIComponent('${encTopic}'),-1)">▲</button>
-          <button type="button" class="topic-mv" title="Chuyển xuống dưới" ${g.pos===g.totalInBucket-1?"disabled":""} onclick="event.stopPropagation();moveTopicOrder(${g.grade},decodeURIComponent('${encMode}'),decodeURIComponent('${encTopic}'),1)">▼</button>
+          <button type="button" class="topic-mv" title="Chuyển lên trên" ${g.pos===0?"disabled":""} onclick="event.stopPropagation();moveTopicOrder(${g.grade},decodeURIComponent('${encMode}'),decodeURIComponent('${encSub}'),decodeURIComponent('${encTopic}'),-1)">▲</button>
+          <button type="button" class="topic-mv" title="Chuyển xuống dưới" ${g.pos===g.totalInBucket-1?"disabled":""} onclick="event.stopPropagation();moveTopicOrder(${g.grade},decodeURIComponent('${encMode}'),decodeURIComponent('${encSub}'),decodeURIComponent('${encTopic}'),1)">▼</button>
         </div>` : ""}
       </div>
       ${open ? `<div class="topic-body">
@@ -3845,7 +4039,7 @@ function buildManageList(){
             <button type="button" style="color:var(--bad)" onclick="confirmDelQ('${q.id}')">🗑️ Xóa</button>
           </div>
         </div>`).join("")}
-        <button type="button" class="btn-ghost w" style="margin-top:6px" onclick="quickAddToTopic(${g.grade},decodeURIComponent('${encMode}'),decodeURIComponent('${encTopic}'))">➕ Thêm câu mới vào chủ đề "${esc(g.topic)}"</button>
+        <button type="button" class="btn-ghost w" style="margin-top:6px" onclick="quickAddToTopic(${g.grade},decodeURIComponent('${encMode}'),decodeURIComponent('${encSub}'),decodeURIComponent('${encTopic}'))">➕ Thêm câu mới vào chủ đề "${esc(g.topic)}"</button>
       </div>` : ""}
     </div>`;
   }).join("");
@@ -3854,20 +4048,52 @@ function buildManageList(){
 function buildSectionManager(){
   const g = +S.secGrade;
   const secs = getSections(g);
-  const src = QA.length ? QA : Q;
+  const src = cloudOn ? QA : Q;
+  const gradePracticeQs = src.filter(q => q.grade === g && q.mode !== "kiemtra");
 
   const listHtml = secs.length
     ? secs.map((s, idx) => {
         const qs = src.filter(q => q.grade === g && q.mode === s.id);
-        const topicCnt = new Set(qs.map(q => q.topic)).size;
+        const topicCnt = new Set(qs.map(q => `${q.subMode||""}|${q.topic}`)).size;
+        const subs = Array.isArray(s.children) ? s.children : [];
         const encId = encodeURIComponent(s.id);
+        const subListHtml = subs.length
+          ? `<div class="subsec-list">
+              <div class="mut" style="font-size:12.5px;margin-bottom:2px">📂 Các mục con (${subs.length}):</div>
+              ${subs.map((c, cIdx) => {
+                const cQs = qs.filter(q => (q.subMode || "") === c.id);
+                const cTopicCnt = new Set(cQs.map(q => q.topic)).size;
+                const encSubId = encodeURIComponent(c.id);
+                return `<div class="subsec-item c-${esc(s.color||"brand")}">
+                  <div class="row" style="align-items:flex-start;gap:8px">
+                    <span style="font-size:20px;line-height:1.2">${esc(c.icon||"📑")}</span>
+                    <div style="flex:1;min-width:0">
+                      <div style="font-size:15px;font-weight:900;line-height:1.25">${esc(c.name)}</div>
+                      ${c.sub ? `<div class="mut" style="font-size:12.5px">${esc(c.sub)}</div>` : ""}
+                      <div class="mut" style="font-size:12px;margin-top:2px">📚 <b>${cTopicCnt}</b> bài · 📝 <b>${cQs.length}</b> câu</div>
+                    </div>
+                    ${subs.length > 1 ? `<div style="display:flex;flex-direction:column;gap:3px;flex-shrink:0">
+                      <button type="button" class="topic-mv" style="min-width:30px;min-height:24px;font-size:11px" title="Lên" ${cIdx===0?"disabled":""} onclick="moveSubSectionOrder(${g},decodeURIComponent('${encId}'),decodeURIComponent('${encSubId}'),-1)">▲</button>
+                      <button type="button" class="topic-mv" style="min-width:30px;min-height:24px;font-size:11px" title="Xuống" ${cIdx===subs.length-1?"disabled":""} onclick="moveSubSectionOrder(${g},decodeURIComponent('${encId}'),decodeURIComponent('${encSubId}'),1)">▼</button>
+                    </div>` : ""}
+                  </div>
+                  <div class="q-item-acts" style="margin-top:6px">
+                    <button type="button" onclick="openSubSectionModal(${g},decodeURIComponent('${encId}'),decodeURIComponent('${encSubId}'))">✏️ Sửa</button>
+                    <button type="button" onclick="quickAddToTopic(${g},decodeURIComponent('${encId}'),decodeURIComponent('${encSubId}'),'')">➕ Thêm câu</button>
+                    <button type="button" style="color:var(--bad)" onclick="openDeleteSubSectionModal(${g},decodeURIComponent('${encId}'),decodeURIComponent('${encSubId}'))">🗑️ Xóa</button>
+                  </div>
+                </div>`;
+              }).join("")}
+            </div>`
+          : "";
+
         return `<div class="sec-card">
           <div class="row" style="align-items:flex-start;gap:10px">
             <div class="sec-badge-ico c-${esc(s.color||"brand")}">${esc(s.icon)}</div>
             <div style="flex:1;min-width:0">
               <div style="font-size:17px;font-weight:900;line-height:1.25">Cửa ${idx+1} · ${esc(s.name)}</div>
               ${s.sub ? `<div class="mut" style="font-size:13px;margin-top:2px">${esc(s.sub)}</div>` : ""}
-              <div class="mut" style="font-size:12.5px;margin-top:4px">📚 <b>${topicCnt}</b> chủ đề · 📝 <b>${qs.length}</b> câu hỏi</div>
+              <div class="mut" style="font-size:12.5px;margin-top:4px">📂 <b>${subs.length}</b> mục con · 📚 <b>${topicCnt}</b> bài · 📝 <b>${qs.length}</b> câu</div>
             </div>
             ${secs.length > 1 ? `<div style="display:flex;flex-direction:column;gap:4px;flex-shrink:0">
               <button type="button" class="topic-mv" title="Chuyển lên" ${idx===0?"disabled":""} onclick="moveSectionOrder(${g},decodeURIComponent('${encId}'),-1)">▲</button>
@@ -3875,25 +4101,28 @@ function buildSectionManager(){
             </div>` : ""}
           </div>
           <div class="q-item-acts" style="margin-top:10px">
-            <button type="button" onclick="openSectionModal(${g},decodeURIComponent('${encId}'))">✏️ Đổi tên & màu</button>
-            <button type="button" onclick="quickAddToTopic(${g},decodeURIComponent('${encId}'),'')">➕ Thêm câu vào mục này</button>
-            <button type="button" style="color:var(--bad)" onclick="openDeleteSectionModal(${g},decodeURIComponent('${encId}'))">🗑️ Xóa mục</button>
+            <button type="button" class="btn-lav" style="border-color:var(--lav);border-bottom-color:var(--lav-sh)" onclick="openSubSectionModal(${g},decodeURIComponent('${encId}'),null)">➕ Mục con</button>
+            <button type="button" onclick="openSectionModal(${g},decodeURIComponent('${encId}'))">✏️ Sửa</button>
+            <button type="button" onclick="quickAddToTopic(${g},decodeURIComponent('${encId}'),'','')">➕ Câu hỏi</button>
+            <button type="button" style="color:var(--bad)" onclick="openDeleteSectionModal(${g},decodeURIComponent('${encId}'))">🗑️ Xóa</button>
           </div>
+          ${subListHtml}
         </div>`;
       }).join("")
-    : `<div class="card" style="text-align:center"><p class="mut" style="margin:0">Lớp ${g} chưa có mục học nào. Bấm nút bên dưới để tạo mục mới!</p></div>`;
+    : `<div class="card" style="text-align:center"><p class="mut" style="margin:0">Lớp ${g} đang trống mục học. Bấm <b>➕ Thêm mục lớn</b> ở trên để tạo cấu trúc mới theo ý bạn!</p></div>`;
 
   return `
   <div class="card" style="padding:12px 14px;margin:8px 0">
-    <div style="font-size:13.5px;font-weight:800;color:var(--mut);margin-bottom:6px">Chọn lớp cần chỉnh sửa các mục (Cửa học):</div>
+    <div style="font-size:13.5px;font-weight:800;color:var(--mut);margin-bottom:6px">Chọn lớp cần chỉnh sửa các mục (Cửa & Mục con):</div>
     <div class="grid g2" style="margin-bottom:10px">
       <button type="button" class="btn-sm ${S.secGrade==="1"?"btn-pink":""}" onclick="playSfx('tap');S.secGrade='1';render(true)">🍓 Lớp 1 (Bột)</button>
       <button type="button" class="btn-sm ${S.secGrade==="4"?"btn-mint":""}" onclick="playSfx('tap');S.secGrade='4';render(true)">🥑 Lớp 4 (Bơ)</button>
     </div>
-    <button type="button" class="p w" onclick="openSectionModal(${g},null)">➕ Thêm mục học mới cho Lớp ${g}</button>
+    <button type="button" class="p w" onclick="openSectionModal(${g},null)">➕ Thêm mục lớn (Cửa) mới cho Lớp ${g}</button>
+    ${(secs.length || gradePracticeQs.length) ? `<button type="button" class="btn-pink w btn-sm" style="margin-top:8px" onclick="openDeleteAllSectionsModal(${g})">🗑️ Xóa toàn bộ mục của Lớp ${g}</button>` : ""}
   </div>
   ${listHtml}
-  <p class="mut" style="font-size:13px;text-align:center;margin:10px 0 4px">ℹ️ Mục <b>🏆 Bài thi cuối kì</b> luôn được giữ cố định riêng cho phần kiểm tra tiến hóa Pet Cấp 4.</p>`;
+  <p class="mut" style="font-size:13px;text-align:center;margin:10px 0 4px">ℹ️ Mục <b>🏆 Bài thi cuối kì</b> luôn được giữ riêng cho phần kiểm tra tiến hóa Pet Cấp 4.</p>`;
 }
 
 AT.manage=()=>{
@@ -3904,7 +4133,6 @@ AT.manage=()=>{
 
   if(S.mgSubTab === "sections") return subTabs + buildSectionManager();
 
-  // Build dynamic mode filter pills based on selected grade
   const modePills = [["all","Tất cả"]];
   const seenMode = new Set();
   const gradesToShow = S.mgFilter === "all" ? [1, 4] : [+S.mgFilter];
@@ -3916,7 +4144,7 @@ AT.manage=()=>{
       }
     });
   });
-  const src = QA.length ? QA : Q;
+  const src = cloudOn ? QA : Q;
   src.filter(q => S.mgFilter==="all" || String(q.grade)===S.mgFilter).forEach(q => {
     if(q.mode !== "kiemtra" && !seenMode.has(q.mode)){
       seenMode.add(q.mode);
@@ -3925,7 +4153,30 @@ AT.manage=()=>{
     }
   });
   modePills.push(["kiemtra", "🏆 Bài thi"]);
-  if(!modePills.some(p => p[0] === S.mgMode)) S.mgMode = "all";
+  if(!modePills.some(p => p[0] === S.mgMode)){ S.mgMode = "all"; S.mgSubMode = "all"; }
+
+  // Build sub-section filter pills when a specific parent mode with children is selected
+  const subPills = [];
+  if(S.mgMode !== "all" && S.mgMode !== "kiemtra"){
+    const seenSub = new Set();
+    gradesToShow.forEach(g => {
+      getSubSections(g, S.mgMode).forEach(c => {
+        if(!seenSub.has(c.id)){
+          seenSub.add(c.id);
+          subPills.push([c.id, `↳ ${c.icon} ${c.name}`]);
+        }
+      });
+    });
+    src.filter(q => (S.mgFilter==="all" || String(q.grade)===S.mgFilter) && q.mode===S.mgMode && q.subMode).forEach(q => {
+      if(!seenSub.has(q.subMode)){
+        seenSub.add(q.subMode);
+        const smd = subModeDisplay(q.grade, q.mode, q.subMode);
+        subPills.push([q.subMode, `↳ ${smd.icon} ${smd.name}`]);
+      }
+    });
+  }
+  if(!subPills.length) S.mgSubMode = "all";
+  else if(S.mgSubMode !== "all" && S.mgSubMode !== "_none" && !subPills.some(p => p[0] === S.mgSubMode)) S.mgSubMode = "all";
 
   return subTabs + `
   <div class="card" style="padding:12px 14px;margin:8px 0">
@@ -3934,12 +4185,19 @@ AT.manage=()=>{
       ${[["all","Tất cả"],["1","Lớp 1"],["4","Lớp 4"]].map(([k,l])=>`<button type="button" class="${S.mgFilter===k?"p":""}" onclick="setMgFilter('g','${k}')">${l}</button>`).join("")}
     </div>
     <div class="row" style="margin-top:6px">
-      <div style="font-size:13.5px;font-weight:800;color:var(--mut)">Lọc theo mục học:</div>
+      <div style="font-size:13.5px;font-weight:800;color:var(--mut)">Lọc theo mục lớn:</div>
       <button type="button" class="btn-ghost" style="min-height:28px;padding:2px 9px;font-size:12.5px" onclick="playSfx('tap');S.mgSubTab='sections';if(S.mgFilter==='1'||S.mgFilter==='4')S.secGrade=S.mgFilter;render(true)">⚙️ Sửa các mục</button>
     </div>
     <div class="filter-pills">
       ${modePills.map(([k,l])=>`<button type="button" class="${S.mgMode===k?"p":""}" onclick="setMgFilter('m',decodeURIComponent('${encodeURIComponent(k)}'))">${esc(l)}</button>`).join("")}
     </div>
+    ${subPills.length ? `
+    <div style="font-size:13.5px;font-weight:800;color:var(--mut);margin-top:6px">Lọc theo mục con:</div>
+    <div class="filter-pills">
+      <button type="button" class="${S.mgSubMode==="all"?"btn-lav":""}" onclick="setMgFilter('s','all')">Tất cả</button>
+      <button type="button" class="${S.mgSubMode==="_none"?"btn-lav":""}" onclick="setMgFilter('s','_none')">Trực tiếp</button>
+      ${subPills.map(([k,l])=>`<button type="button" class="${S.mgSubMode===k?"btn-lav":""}" onclick="setMgFilter('s',decodeURIComponent('${encodeURIComponent(k)}'))">${esc(l)}</button>`).join("")}
+    </div>` : ""}
     <input id="mgSearchInput" value="${esc(S.mgSearch)}" oninput="onMgSearch(this.value)" placeholder="🔍 Tìm nhanh theo chủ đề, đề bài hoặc đáp án..." style="margin:6px 0 0;padding:10px 12px;font-size:15px">
   </div>
   <div id="mgList">${buildManageList()}</div>`;
@@ -4170,12 +4428,17 @@ function K(k){
   }
 }
 
+function toggleHomeSub(subKey){
+  playSfx("tap");
+  S.closedSubs[subKey] = !S.closedSubs[subKey];
+  render(true);
+}
 function bg(i){
   playSfx("tap");
-  const[topic,mode]=TL[i],g=P0[S.pid].grade,rec=prof().recent;
-  const pool=Q.filter(q=>q.grade===g&&q.mode===mode&&q.topic===topic);
+  const[topic,mode,subMode=""]=TL[i],g=P0[S.pid].grade,rec=prof().recent;
+  const pool=Q.filter(q=>q.grade===g&&q.mode===mode&&(q.subMode||"")===(subMode||"")&&q.topic===topic);
   const qs=shuf(pool.filter(q=>!rec.includes(q.id))).concat(shuf(pool.filter(q=>rec.includes(q.id)))).slice(0,5);
-  S.ses={topic,mode,qs,i:0,att:0,first:0,retry:0,wrong:[],mastered:[],fb:null,msg:"",t0:Date.now()};
+  S.ses={topic,mode,subMode,qs,i:0,att:0,first:0,retry:0,wrong:[],mastered:[],fb:null,msg:"",t0:Date.now()};
   S.ans="";S.pad=false;S.padErase=false;S.view="quiz";render();
 }
 
@@ -4285,7 +4548,7 @@ function finish(){
   p.wrongIds = [...new Set(s.wrong)].concat(kept).slice(0,40);
   if(!ex && !s.review && s.topic){
     if(!Array.isArray(p.todayTopics)) p.todayTopics=[];
-    const tk = `${s.mode}|${s.topic}`;
+    const tk = `${s.mode}|${s.subMode||""}|${s.topic}`;
     if(!p.todayTopics.includes(tk)) p.todayTopics.push(tk);
   }
   p.recent=s.qs.map(q=>q.id).concat(p.recent).slice(0,30);
@@ -4516,15 +4779,15 @@ function initPetDrag(){
 /* ===== ADMIN TOPIC ORDERING (UP/DOWN + DRAG & DROP) ===== */
 let dragTopicInfo = null;
 
-function getBucketTopicList(grade, mode){
-  const src = QA.length ? QA : Q;
-  const raw = src.filter(q => q.grade === +grade && q.mode === mode).map(q => q.topic);
-  return sortTopicNames(+grade, mode, raw);
+function getBucketTopicList(grade, mode, subMode=""){
+  const src = cloudOn ? QA : Q;
+  const raw = src.filter(q => q.grade === +grade && q.mode === mode && (q.subMode || "") === (subMode || "")).map(q => q.topic);
+  return sortTopicNames(+grade, mode, raw, subMode);
 }
 
-function applyBucketOrder(grade, mode, newList){
+function applyBucketOrder(grade, mode, subMode, newList){
   if(!D.topicOrder || typeof D.topicOrder !== "object") D.topicOrder = {};
-  D.topicOrder[orderKey(grade, mode)] = newList;
+  D.topicOrder[orderKey(grade, mode, subMode)] = newList;
   saveTopicOrder();
   playSfx("tap");
   const box = document.getElementById("mgList");
@@ -4532,14 +4795,14 @@ function applyBucketOrder(grade, mode, newList){
   showToast("✅ Đã lưu thứ tự chủ đề!");
 }
 
-function moveTopicOrder(grade, mode, topic, dir){
+function moveTopicOrder(grade, mode, subMode, topic, dir){
   if(S.adminRole !== "super") return;
-  const list = getBucketTopicList(grade, mode);
+  const list = getBucketTopicList(grade, mode, subMode);
   const idx = list.indexOf(topic);
   const target = idx + dir;
   if(idx < 0 || target < 0 || target >= list.length) return;
   [list[idx], list[target]] = [list[target], list[idx]];
-  applyBucketOrder(grade, mode, list);
+  applyBucketOrder(grade, mode, subMode, list);
 }
 
 function onTopicDragStart(ev, el){
@@ -4570,8 +4833,8 @@ function onTopicDrop(ev, el){
   el.classList.remove("drop-above", "drop-below");
   const targetTopic = decodeURIComponent(el.dataset.topic);
   if(targetTopic === dragTopicInfo.topic) return;
-  const [gStr, mode] = dragTopicInfo.bucket.split("|");
-  const list = getBucketTopicList(+gStr, mode);
+  const [gStr, mode, subMode=""] = dragTopicInfo.bucket.split("|");
+  const list = getBucketTopicList(+gStr, mode, subMode);
   const fromIdx = list.indexOf(dragTopicInfo.topic);
   if(fromIdx < 0) return;
   list.splice(fromIdx, 1);
@@ -4580,7 +4843,7 @@ function onTopicDrop(ev, el){
   if(dropAfter) toIdx += 1;
   list.splice(toIdx, 0, dragTopicInfo.topic);
   dragTopicInfo = null;
-  applyBucketOrder(+gStr, mode, list);
+  applyBucketOrder(+gStr, mode, subMode, list);
 }
 
 function onTopicDragEnd(el){
@@ -4647,7 +4910,7 @@ function hat(id){
 /* Admin Helpers */
 function vq(o){if(![1,4].includes(+o.grade))return"grade phải là 1 hoặc 4";if(!o.topic||!String(o.topic).trim())return"thiếu topic";if(!o.mode||!String(o.mode).trim())return"thiếu mục (mode)";if(!o.prompt||!String(o.prompt).trim())return"thiếu prompt";if(o.answer==null||!String(o.answer).trim())return"thiếu answer";
  if(o.options){if(!Array.isArray(o.options)||o.options.length<2)return"options cần ít nhất 2 lựa chọn";if(!o.options.map(String).includes(String(o.answer)))return"answer phải nằm trong options"}return""}
-const mk=o=>({grade:+o.grade,topic:String(o.topic).trim(),mode:String(o.mode).trim(),type:o.options?"tracnghiem":"dienso",prompt:String(o.prompt).trim(),answer:String(o.answer).trim(),options:o.options?o.options.map(String):null,explanation:o.explanation?String(o.explanation):"",hint:o.hint?String(o.hint).trim():"",image:o.image?String(o.image).trim():"",visual:o.visual?String(o.visual).trim():"",exact:!!o.exact,active:true});
+const mk=o=>({grade:+o.grade,topic:String(o.topic).trim(),mode:String(o.mode).trim(),subMode:(String(o.mode).trim()==="kiemtra"||!o.subMode)?"":String(o.subMode).trim(),type:o.options?"tracnghiem":"dienso",prompt:String(o.prompt).trim(),answer:String(o.answer).trim(),options:o.options?o.options.map(String):null,explanation:o.explanation?String(o.explanation):"",hint:o.hint?String(o.hint).trim():"",image:o.image?String(o.image).trim():"",visual:o.visual?String(o.visual).trim():"",exact:!!o.exact,active:true});
 const dup=d=>QA.some(q=>q.grade===d.grade&&q.prompt===d.prompt);
 const am2=t=>{const el=document.getElementById("am2");if(el)el.textContent=t};
 function pickQImg(input){
@@ -4685,17 +4948,35 @@ function clearDraftImg(){
   const fi = document.getElementById("fimg");
   if(fi) fi.value = "";
 }
-function addQ(){if(S.adminRole!=="super")return;const v=i=>document.getElementById(i).value,ops=v("fo").split("|").map(x=>x.trim()).filter(Boolean);
- const imgVal = S.draftImg || v("fi").trim();
- const o={grade:v("fg"),topic:v("ft"),mode:v("fm"),prompt:v("fp"),answer:v("fa"),options:ops.length?ops:null,hint:v("fh"),image:imgVal,visual:v("fv"),explanation:v("fe"),exact:document.getElementById("fx").checked},e=vq(o);
- if(e){am2("Lỗi: "+e);return}const d=mk(o);if(dup(d)){am2("Câu này đã có (trùng đề bài).");return}
- CLOUD.saveQ("p"+Date.now(),d).catch(console.error);S.draftImg="";S.addPreset=null;S.am="✅ Đã lưu 1 câu hỏi mới.";showToast("Đã lưu câu hỏi!");render()}
+function addQ(){
+  if(S.adminRole!=="super")return;
+  const v=i=>{const el=document.getElementById(i);return el?el.value:""};
+  const ops=v("fo").split("|").map(x=>x.trim()).filter(Boolean);
+  const imgVal = S.draftImg || v("fi").trim();
+  const modeVal = v("fm");
+  const subVal = modeVal === "kiemtra" ? "" : v("fsm");
+  const o={grade:v("fg"),topic:v("ft"),mode:modeVal,subMode:subVal,prompt:v("fp"),answer:v("fa"),options:ops.length?ops:null,hint:v("fh"),image:imgVal,visual:v("fv"),explanation:v("fe"),exact:document.getElementById("fx").checked},e=vq(o);
+  if(e){am2("Lỗi: "+e);return}
+  const d=mk(o);
+  if(dup(d)){am2("Câu này đã có (trùng đề bài).");return}
+  CLOUD.saveQ("p"+Date.now(),d).catch(console.error);
+  S.draftImg="";S.addPreset={grade:+d.grade,mode:d.mode,subMode:d.subMode,topic:d.topic};
+  S.am="✅ Đã lưu 1 câu hỏi mới.";showToast("Đã lưu câu hỏi!");render();
+}
 function onAddGradeChange(){
   const gEl = document.getElementById("fg"), mEl = document.getElementById("fm");
   if(!gEl || !mEl) return;
   const g = +gEl.value;
   const defM = (getSections(g)[0] && getSections(g)[0].id) || "kiemtra";
   mEl.innerHTML = buildModeOptions(g, defM);
+  onAddModeChange();
+}
+function onAddModeChange(){
+  const gEl = document.getElementById("fg"), mEl = document.getElementById("fm"), smEl = document.getElementById("fsm"), row = document.getElementById("addSubRow");
+  if(!gEl || !mEl || !smEl) return;
+  const g = +gEl.value, m = mEl.value;
+  if(row) row.style.display = (m && m !== "kiemtra") ? "flex" : "none";
+  smEl.innerHTML = buildSubModeOptions(g, m, "");
 }
 function onEditGradeChange(){
   const gEl = document.getElementById("eg"), mEl = document.getElementById("em");
@@ -4705,6 +4986,16 @@ function onEditGradeChange(){
   const keep = cur === "kiemtra" || !!findSection(g, cur);
   const nextM = keep ? cur : ((getSections(g)[0] && getSections(g)[0].id) || "kiemtra");
   mEl.innerHTML = buildModeOptions(g, nextM);
+  onEditModeChange();
+}
+function onEditModeChange(){
+  const gEl = document.getElementById("eg"), mEl = document.getElementById("em"), smEl = document.getElementById("esm"), wrap = document.getElementById("editSubWrap");
+  if(!gEl || !mEl || !smEl) return;
+  const g = +gEl.value, m = mEl.value;
+  if(wrap) wrap.style.display = (m && m !== "kiemtra") ? "block" : "none";
+  const curSub = smEl.value;
+  const keepSub = !!findSubSection(g, m, curSub);
+  smEl.innerHTML = buildSubModeOptions(g, m, keepSub ? curSub : "");
 }
 function addJ(){
   if(S.adminRole!=="super")return;
@@ -4715,8 +5006,14 @@ function addJ(){
   const override = targetVal !== "auto" ? targetVal.split("|") : null;
   const prep = a.map(raw => {
     const o = Object.assign({}, raw || {});
-    if(override){ o.grade = +override[0]; o.mode = override[1]; }
-    else if(!o.mode && [1,4].includes(+o.grade)){ o.mode = (getSections(+o.grade)[0] && getSections(+o.grade)[0].id) || "sgk"; }
+    if(override){
+      o.grade = +override[0];
+      o.mode = override[1];
+      o.subMode = override[2] || "";
+    } else {
+      if(!o.mode && [1,4].includes(+o.grade)){ o.mode = (getSections(+o.grade)[0] && getSections(+o.grade)[0].id) || "kiemtra"; }
+      o.subMode = o.subMode || o.subSection || o.chapter || o.chuong || "";
+    }
     return o;
   });
   const er=[];prep.forEach((o,i)=>{const e=vq(o);if(e)er.push("Câu "+(i+1)+": "+e)});
@@ -4724,6 +5021,7 @@ function addJ(){
   let cnt=0,sk=0;
   prep.forEach((o,i)=>{
     o.mode = resolveOrCreateMode(+o.grade, o.mode);
+    o.subMode = o.mode === "kiemtra" ? "" : resolveOrCreateSubMode(+o.grade, o.mode, o.subMode);
     const d=mk(o);
     if(dup(d)){sk++;return}
     cnt++;
@@ -4826,7 +5124,8 @@ function saveSectionModal(grade, encSecId, fromCtx){
       name,
       sub: sub || "Mở khóa tự do · 5 câu/lượt",
       icon: S.secPickIcon || "📘",
-      color: S.secPickColor || "brand"
+      color: S.secPickColor || "brand",
+      children: []
     });
   }
   saveAdminMeta();
@@ -4836,7 +5135,7 @@ function saveSectionModal(grade, encSecId, fromCtx){
 
   if(fromCtx === "add"){
     const mEl = document.getElementById("fm");
-    if(mEl) mEl.innerHTML = buildModeOptions(g, targetId);
+    if(mEl){ mEl.innerHTML = buildModeOptions(g, targetId); onAddModeChange(); }
     const jEl = document.getElementById("fjTarget");
     if(jEl){
       const prevJ = jEl.value;
@@ -4909,14 +5208,15 @@ async function execDeleteSection(grade, secId, action, moveTo){
   const idx = secs.findIndex(s => s.id === secId);
   if(idx < 0) return;
   const secName = secs[idx].name;
-  const src = QA.length ? QA : Q;
+  const src = cloudOn ? QA : Q;
   const affected = src.filter(q => q.grade === g && q.mode === secId);
 
   try {
     if(action === "move" && moveTo){
       await Promise.all(affected.map(q => {
         q.mode = moveTo;
-        return cloudOn ? CLOUD.saveQ(q.id, { mode: moveTo }) : Promise.resolve();
+        q.subMode = "";
+        return cloudOn ? CLOUD.saveQ(q.id, { mode: moveTo, subMode: "" }) : Promise.resolve();
       }));
     } else if(action === "delete"){
       await Promise.all(affected.map(q =>
@@ -4927,10 +5227,13 @@ async function execDeleteSection(grade, secId, action, moveTo){
       Q = Q.filter(q => !delIds.has(q.id));
     }
     secs.splice(idx, 1);
-    if(D.topicOrder) delete D.topicOrder[orderKey(g, secId)];
-    if(S.mgMode === secId) S.mgMode = "all";
+    if(D.topicOrder){
+      const pref = `${g}|${secId}`;
+      Object.keys(D.topicOrder).forEach(k => { if(k === pref || k.startsWith(pref + "|")) delete D.topicOrder[k]; });
+    }
+    if(S.mgMode === secId){ S.mgMode = "all"; S.mgSubMode = "all"; }
     if(S.pathFilter === secId) S.pathFilter = "all";
-    if(QA.length) Q = QA.filter(act);
+    if(cloudOn) Q = QA.filter(act);
     saveAdminMeta();
     closeModal();
     playSfx("ok");
@@ -4942,9 +5245,281 @@ async function execDeleteSection(grade, secId, action, moveTo){
     showToast("Lỗi khi xóa mục: " + (e.message || e));
   }
 }
+
+/* ===== DELETE ALL SECTIONS OF A GRADE (INCLUDING CỬA 1 TOÁN SGK, ...) ===== */
+function openDeleteAllSectionsModal(grade){
+  if(S.adminRole!=="super")return;
+  playSfx("tap");
+  const g = +grade;
+  const secs = getSections(g);
+  const subCnt = secs.reduce((a, s) => a + (Array.isArray(s.children) ? s.children.length : 0), 0);
+  const src = cloudOn ? QA : Q;
+  const practiceQs = src.filter(q => q.grade === g && q.mode !== "kiemtra");
+  const examQs = src.filter(q => q.grade === g && q.mode === "kiemtra");
+
+  const root = document.getElementById("modal-root");
+  root.innerHTML = `<div class="modal-bg" onclick="if(event.target===this)closeModal()">
+    <div class="modal-box modal-scroll">
+      <div style="text-align:center">
+        <div style="font-size:42px;margin-bottom:4px">🧹</div>
+        <div class="big bad" style="margin-bottom:4px">Xóa toàn bộ mục của Lớp ${g}?</div>
+        <p class="mut" style="margin:0 0 12px">
+          Hiện Lớp ${g} có <b>${secs.length} mục lớn</b>${subCnt ? ` (${subCnt} mục con)` : ""} và <b>${practiceQs.length} câu hỏi luyện tập</b>${examQs.length ? ` (+ ${examQs.length} câu Bài thi)` : ""}.
+        </p>
+      </div>
+      <div class="card-pink" style="padding:10px 12px;border-radius:16px;border:2px solid #FFC5D3;margin-bottom:10px">
+        <div style="font-weight:800;font-size:14px;margin-bottom:6px" class="bad">🗑️ Cách 1: Xóa sạch để dựng lại từ đầu</div>
+        <p class="mut" style="font-size:13px;margin:0 0 8px">Xóa toàn bộ các Cửa (kể cả Toán SGK, Toán Tư Duy...), mục con và ${practiceQs.length} câu hỏi luyện tập của Lớp ${g}.</p>
+        ${examQs.length ? `<label class="chk" style="margin:0 0 8px;font-size:13.5px"><input type="checkbox" id="delAllIncExam"> <span>Xóa luôn cả ${examQs.length} câu Bài thi cuối kì Lớp ${g}</span></label>` : ""}
+        <button type="button" class="btn-pink w btn-sm" onclick="execDeleteAllSections(${g},'delete',!!(document.getElementById('delAllIncExam')&&document.getElementById('delAllIncExam').checked))">🗑️ Xóa toàn bộ mục & câu hỏi</button>
+      </div>
+      ${practiceQs.length ? `
+      <div class="card-soft" style="padding:10px 12px;border-radius:16px;border:2px solid var(--bd);margin-bottom:10px">
+        <div style="font-weight:800;font-size:14px;margin-bottom:6px">📦 Cách 2: Chỉ xóa các mục, giữ lại câu hỏi</div>
+        <p class="mut" style="font-size:13px;margin:0 0 8px">Xóa hết các Cửa của Lớp ${g} và gom ${practiceQs.length} câu hỏi sang <b>🏆 Bài thi cuối kì</b> để cất tạm.</p>
+        <button type="button" class="btn-mint w btn-sm" onclick="execDeleteAllSections(${g},'move',false)">📦 Cất câu hỏi & Xóa hết mục</button>
+      </div>` : ""}
+      <button type="button" class="w" onclick="closeModal()">Hủy</button>
+    </div>
+  </div>`;
+}
+
+async function execDeleteAllSections(grade, action, includeExam){
+  if(S.adminRole!=="super")return;
+  const g = +grade;
+  const src = cloudOn ? QA : Q;
+  const practiceQs = src.filter(q => q.grade === g && q.mode !== "kiemtra");
+  const examQs = includeExam ? src.filter(q => q.grade === g && q.mode === "kiemtra") : [];
+  const toDelete = action === "delete" ? practiceQs.concat(examQs) : [];
+
+  try {
+    if(action === "move" && practiceQs.length){
+      await Promise.all(practiceQs.map(q => {
+        q.mode = "kiemtra";
+        q.subMode = "";
+        return cloudOn ? CLOUD.saveQ(q.id, { mode: "kiemtra", subMode: "" }) : Promise.resolve();
+      }));
+    } else if(action === "delete" && toDelete.length){
+      await Promise.all(toDelete.map(q =>
+        (cloudOn && window.CLOUD && window.CLOUD.delQ) ? window.CLOUD.delQ(q.id) : Promise.resolve()
+      ));
+      const delIds = new Set(toDelete.map(q => q.id));
+      QA = QA.filter(q => !delIds.has(q.id));
+      Q = Q.filter(q => !delIds.has(q.id));
+    }
+    D.sections[String(g)] = [];
+    if(D.topicOrder){
+      const pref = `${g}|`;
+      Object.keys(D.topicOrder).forEach(k => { if(k.startsWith(pref)) delete D.topicOrder[k]; });
+    }
+    S.mgMode = "all";
+    S.mgSubMode = "all";
+    S.pathFilter = "all";
+    if(cloudOn) Q = QA.filter(act);
+    saveAdminMeta();
+    closeModal();
+    playSfx("ok");
+    showToast(`🧹 Đã xóa toàn bộ mục của Lớp ${g}!`);
+    render(true);
+  } catch(e){
+    console.error(e);
+    playSfx("bad");
+    showToast("Lỗi khi xóa toàn bộ mục: " + (e.message || e));
+  }
+}
+
+/* ===== SUB-SECTION (MỤC CON / CHƯƠNG) CRUD CONTROLLERS ===== */
+function openSubSectionModal(grade, modeId, subId, fromCtx="manage"){
+  if(S.adminRole!=="super")return;
+  const g = +grade;
+  const parent = findSection(g, modeId);
+  if(!parent){ showToast("Hãy chọn hoặc tạo một mục lớn trước!"); return; }
+  playSfx("tap");
+  const existing = subId ? findSubSection(g, modeId, subId) : null;
+  S.secPickIcon = existing ? existing.icon : SEC_ICONS[(getSubSections(g, modeId).length + 2) % SEC_ICONS.length];
+  const encMode = encodeURIComponent(modeId);
+  const encSub = subId ? encodeURIComponent(subId) : "";
+
+  const root = document.getElementById("modal-root");
+  root.innerHTML = `<div class="modal-bg" onclick="if(event.target===this)closeModal()">
+    <div class="modal-box modal-scroll">
+      <div class="row" style="margin-bottom:6px">
+        <div class="big" style="font-size:20px">${existing ? "✏️ Sửa mục con" : "➕ Thêm mục con"}</div>
+        <button class="icon-btn" style="min-width:38px;min-height:38px;padding:0" onclick="closeModal()">✕</button>
+      </div>
+      <div class="pill" style="margin-bottom:8px">Thuộc mục lớn: ${esc(parent.icon)} ${esc(parent.name)} (Lớp ${g})</div>
+      <div class="mut" style="font-size:13px">Tên mục con (VD: Chương 1: Làm quen với các số từ 0-10):</div>
+      <input id="subSecName" maxlength="55" value="${esc(existing ? existing.name : "")}" placeholder="VD: Chương 1: Các số từ 0 đến 10">
+      <div class="mut" style="font-size:13px;margin-top:4px">Mô tả ngắn (tùy chọn):</div>
+      <input id="subSecSub" maxlength="70" value="${esc(existing ? existing.sub : "")}" placeholder="VD: Đếm, so sánh và tách gộp số...">
+      <div class="mut" style="font-size:13px;margin-top:6px">Chọn biểu tượng:</div>
+      <div class="ico-picker" id="secIcoPicker">
+        ${SEC_ICONS.map(ic => `<button type="button" class="ico-opt ${S.secPickIcon===ic?"selected":""}" onclick="pickSecIcon('${ic}')">${ic}</button>`).join("")}
+      </div>
+      <p id="subSecErr" class="bad" style="min-height:1.2em;margin:4px 0 8px;font-size:14px"></p>
+      <div class="grid g2">
+        <button type="button" onclick="closeModal()">Hủy</button>
+        <button type="button" class="btn-mint" onclick="saveSubSectionModal(${g},'${encMode}','${encSub}','${fromCtx}')">💾 Lưu mục con</button>
+      </div>
+    </div>
+  </div>`;
+  setTimeout(() => { const el = document.getElementById("subSecName"); if(el) el.focus(); }, 60);
+}
+
+function saveSubSectionModal(grade, encMode, encSub, fromCtx){
+  if(S.adminRole!=="super")return;
+  const g = +grade;
+  const modeId = decodeURIComponent(encMode);
+  const subId = encSub ? decodeURIComponent(encSub) : null;
+  const parent = findSection(g, modeId);
+  if(!parent) return;
+  if(!Array.isArray(parent.children)) parent.children = [];
+
+  const nameEl = document.getElementById("subSecName");
+  const subEl = document.getElementById("subSecSub");
+  const errEl = document.getElementById("subSecErr");
+  const name = nameEl ? nameEl.value.trim() : "";
+  const sub = subEl ? subEl.value.trim() : "";
+  if(!name){
+    playSfx("bad");
+    if(errEl) errEl.textContent = "⚠️ Hãy nhập tên mục con!";
+    if(nameEl) nameEl.focus();
+    return;
+  }
+  const dupSub = parent.children.find(c => c.id !== subId && c.name.toLowerCase() === name.toLowerCase());
+  if(dupSub){
+    playSfx("bad");
+    if(errEl) errEl.textContent = `⚠️ Mục "${parent.name}" đã có mục con tên "${name}" rồi.`;
+    return;
+  }
+  let targetSubId = subId;
+  if(subId){
+    const ex = parent.children.find(c => c.id === subId);
+    if(ex){ ex.name = name; ex.sub = sub; ex.icon = S.secPickIcon || ex.icon; }
+  } else {
+    targetSubId = "sub_" + Date.now();
+    parent.children.push({ id: targetSubId, name, sub, icon: S.secPickIcon || "📑" });
+  }
+  saveAdminMeta();
+  closeModal();
+  playSfx("ok");
+  showToast(subId ? `✅ Đã cập nhật mục con "${name}"!` : `✅ Đã thêm mục con "${name}"!`);
+
+  if(fromCtx === "add"){
+    const smEl = document.getElementById("fsm");
+    if(smEl) smEl.innerHTML = buildSubModeOptions(g, modeId, targetSubId);
+    const jEl = document.getElementById("fjTarget");
+    if(jEl){
+      const prevJ = jEl.value;
+      jEl.innerHTML = buildJsonTargetOptions();
+      jEl.value = prevJ;
+    }
+  } else {
+    render(true);
+  }
+}
+
+function moveSubSectionOrder(grade, modeId, subId, dir){
+  if(S.adminRole!=="super")return;
+  const subs = getSubSections(grade, modeId);
+  const idx = subs.findIndex(c => c.id === subId);
+  const target = idx + dir;
+  if(idx < 0 || target < 0 || target >= subs.length) return;
+  [subs[idx], subs[target]] = [subs[target], subs[idx]];
+  saveAdminMeta();
+  playSfx("tap");
+  showToast("✅ Đã đổi thứ tự mục con!");
+  render(true);
+}
+
+function openDeleteSubSectionModal(grade, modeId, subId){
+  if(S.adminRole!=="super")return;
+  const g = +grade;
+  const parent = findSection(g, modeId);
+  const sub = findSubSection(g, modeId, subId);
+  if(!parent || !sub) return;
+  playSfx("tap");
+  const src = cloudOn ? QA : Q;
+  const affected = src.filter(q => q.grade === g && q.mode === modeId && (q.subMode || "") === subId);
+  const encMode = encodeURIComponent(modeId);
+  const encSub = encodeURIComponent(subId);
+
+  if(!affected.length){
+    showConfirm(`Xóa mục con "${sub.name}"?`, `Mục con này chưa có câu hỏi nào và sẽ bị xóa khỏi "${parent.name}".`, "Xóa mục con", () => execDeleteSubSection(g, modeId, subId, "none", ""));
+    return;
+  }
+
+  const otherSubs = (parent.children || []).filter(c => c.id !== subId);
+  const moveOpts = `<option value="">⬆️ Đưa trực tiếp lên mục lớn (${esc(parent.icon)} ${esc(parent.name)})</option>`
+    + otherSubs.map(c => `<option value="${esc(c.id)}">↳ ${esc(c.icon)} ${esc(c.name)}</option>`).join("");
+
+  const root = document.getElementById("modal-root");
+  root.innerHTML = `<div class="modal-bg" onclick="if(event.target===this)closeModal()">
+    <div class="modal-box modal-scroll">
+      <div style="text-align:center">
+        <div style="font-size:40px;margin-bottom:4px">🗑️</div>
+        <div class="big bad" style="margin-bottom:4px">Xóa mục con "${esc(sub.name)}"?</div>
+        <p class="mut" style="margin:0 0 12px">Mục con này đang có <b>${affected.length} câu hỏi</b>. Bạn muốn xử lý các câu hỏi này thế nào?</p>
+      </div>
+      <div class="card-soft" style="padding:10px 12px;border-radius:16px;border:2px solid var(--bd);margin-bottom:10px">
+        <div style="font-weight:800;font-size:14px;margin-bottom:6px">📦 Cách 1: Chuyển ${affected.length} câu sang chỗ khác</div>
+        <select id="delSubMoveTo" style="margin:0 0 8px">${moveOpts}</select>
+        <button type="button" class="btn-mint w btn-sm" onclick="execDeleteSubSection(${g},decodeURIComponent('${encMode}'),decodeURIComponent('${encSub}'),'move',document.getElementById('delSubMoveTo').value)">📦 Chuyển câu hỏi & Xóa mục con</button>
+      </div>
+      <div class="card-pink" style="padding:10px 12px;border-radius:16px;border:2px solid #FFC5D3;margin-bottom:10px">
+        <div style="font-weight:800;font-size:14px;margin-bottom:6px" class="bad">⚠️ Cách 2: Xóa luôn cả ${affected.length} câu hỏi bên trong</div>
+        <button type="button" class="btn-pink w btn-sm" onclick="execDeleteSubSection(${g},decodeURIComponent('${encMode}'),decodeURIComponent('${encSub}'),'delete','')">🗑️ Xóa mục con & Xóa hết câu hỏi</button>
+      </div>
+      <button type="button" class="w" onclick="closeModal()">Hủy</button>
+    </div>
+  </div>`;
+}
+
+async function execDeleteSubSection(grade, modeId, subId, action, moveToSub){
+  if(S.adminRole!=="super")return;
+  const g = +grade;
+  const parent = findSection(g, modeId);
+  if(!parent || !Array.isArray(parent.children)) return;
+  const idx = parent.children.findIndex(c => c.id === subId);
+  if(idx < 0) return;
+  const subName = parent.children[idx].name;
+  const src = cloudOn ? QA : Q;
+  const affected = src.filter(q => q.grade === g && q.mode === modeId && (q.subMode || "") === subId);
+
+  try {
+    if(action === "move"){
+      await Promise.all(affected.map(q => {
+        q.subMode = moveToSub || "";
+        return cloudOn ? CLOUD.saveQ(q.id, { subMode: moveToSub || "" }) : Promise.resolve();
+      }));
+    } else if(action === "delete"){
+      await Promise.all(affected.map(q =>
+        (cloudOn && window.CLOUD && window.CLOUD.delQ) ? window.CLOUD.delQ(q.id) : Promise.resolve()
+      ));
+      const delIds = new Set(affected.map(q => q.id));
+      QA = QA.filter(q => !delIds.has(q.id));
+      Q = Q.filter(q => !delIds.has(q.id));
+    }
+    parent.children.splice(idx, 1);
+    if(D.topicOrder) delete D.topicOrder[orderKey(g, modeId, subId)];
+    if(S.mgSubMode === subId) S.mgSubMode = "all";
+    if(cloudOn) Q = QA.filter(act);
+    saveAdminMeta();
+    closeModal();
+    playSfx("ok");
+    showToast(`🗑️ Đã xóa mục con "${subName}"!`);
+    render(true);
+  } catch(e){
+    console.error(e);
+    playSfx("bad");
+    showToast("Lỗi khi xóa mục con: " + (e.message || e));
+  }
+}
 function setMgFilter(kind, val){
   playSfx("tap");
-  if(kind==="g") S.mgFilter=val; else S.mgMode=val;
+  if(kind==="g"){ S.mgFilter=val; S.mgSubMode="all"; }
+  else if(kind==="m"){ S.mgMode=val; S.mgSubMode="all"; }
+  else if(kind==="s"){ S.mgSubMode=val; }
   render(true);
 }
 function onMgSearch(v){
@@ -4960,14 +5535,14 @@ function toggleTopicGrp(key){
 }
 function toggleAllTopics(open){
   playSfx("tap");
-  const src = QA.length ? QA : Q;
-  src.forEach(q => { S.openTopics[`${q.grade}|${q.mode}|${q.topic}`] = !!open; });
+  const src = cloudOn ? QA : Q;
+  src.forEach(q => { S.openTopics[`${q.grade}|${q.mode}|${q.subMode||""}|${q.topic}`] = !!open; });
   const box = document.getElementById("mgList");
   if(box) box.innerHTML = buildManageList();
 }
-function quickAddToTopic(grade, mode, topic){
+function quickAddToTopic(grade, mode, subMode, topic){
   playSfx("tap");
-  S.addPreset = {grade, mode, topic};
+  S.addPreset = {grade, mode, subMode: subMode || "", topic: topic || ""};
   S.tab = "add";
   S.am = "";
   render();
@@ -4976,7 +5551,7 @@ function quickAddToTopic(grade, mode, topic){
 function tq(id){
   if(S.adminRole!=="super")return;
   playSfx("tap");
-  const list = QA.length ? QA : Q;
+  const list = cloudOn ? QA : Q;
   const q=list.find(x=>x.id===id); if(!q) return;
   const nextActive = !act(q);
   q.active = nextActive;
@@ -4989,7 +5564,7 @@ function tq(id){
 
 function openEditQModal(id){
   if(S.adminRole!=="super")return;
-  const list = QA.length ? QA : Q;
+  const list = cloudOn ? QA : Q;
   const q = list.find(x=>x.id===id); if(!q) return;
   playSfx("tap");
   S.editImg = q.image || "";
@@ -5003,7 +5578,10 @@ function openEditQModal(id){
       </div>
       <div class="grid g2">
         <select id="eg" onchange="onEditGradeChange()"><option value="1" ${q.grade==1?"selected":""}>Lớp 1</option><option value="4" ${q.grade==4?"selected":""}>Lớp 4</option></select>
-        <select id="em">${buildModeOptions(q.grade, q.mode)}</select>
+        <select id="em" onchange="onEditModeChange()">${buildModeOptions(q.grade, q.mode)}</select>
+      </div>
+      <div id="editSubWrap" style="display:${(q.mode&&q.mode!=="kiemtra")?"block":"none"}">
+        <select id="esm">${buildSubModeOptions(q.grade, q.mode, q.subMode||"")}</select>
       </div>
       <input id="et" list="etl" value="${esc(q.topic)}" placeholder="Chủ đề">
       <datalist id="etl">${tl.map(t=>`<option value="${esc(t)}">`).join("")}</datalist>
@@ -5061,20 +5639,22 @@ function clearEditImg(){
 
 function saveEditQ(id){
   if(S.adminRole!=="super")return;
-  const v = k => document.getElementById(k).value;
+  const v = k => { const el = document.getElementById(k); return el ? el.value : ""; };
   const ops = v("eo").split("|").map(x=>x.trim()).filter(Boolean);
   const linkImg = v("ei").trim();
   const imgVal = linkImg || S.editImg || "";
-  const list = QA.length ? QA : Q;
+  const list = cloudOn ? QA : Q;
   const orig = list.find(x=>x.id===id);
-  const o = {grade:v("eg"), topic:v("et"), mode:v("em"), prompt:v("ep"), answer:v("ea"), options:ops.length?ops:null, hint:v("eh"), image:imgVal, visual:v("ev"), explanation:v("ee"), exact:document.getElementById("ex").checked};
+  const mVal = v("em");
+  const smVal = mVal === "kiemtra" ? "" : v("esm");
+  const o = {grade:v("eg"), topic:v("et"), mode:mVal, subMode:smVal, prompt:v("ep"), answer:v("ea"), options:ops.length?ops:null, hint:v("eh"), image:imgVal, visual:v("ev"), explanation:v("ee"), exact:document.getElementById("ex").checked};
   const err = vq(o);
   if(err){ const el=document.getElementById("editErr"); if(el) el.textContent="Lỗi: "+err; playSfx("bad"); return; }
   const d = mk(o);
   d.active = orig ? act(orig) : true;
   if(orig) Object.assign(orig, d);
-  if(QA.length) Q = QA.filter(act);
-  S.openTopics[`${d.grade}|${d.mode}|${d.topic}`] = true;
+  if(cloudOn) Q = QA.filter(act);
+  S.openTopics[`${d.grade}|${d.mode}|${d.subMode||""}|${d.topic}`] = true;
   if(cloudOn) CLOUD.saveQ(id, d).catch(console.error);
   closeModal();
   playSfx("ok");
@@ -5085,7 +5665,7 @@ function saveEditQ(id){
 
 function confirmDelQ(id){
   if(S.adminRole!=="super")return;
-  const list = QA.length ? QA : Q;
+  const list = cloudOn ? QA : Q;
   const q = list.find(x=>x.id===id); if(!q) return;
   playSfx("tap");
   showConfirm("Xóa hẳn câu hỏi này?", `"${String(q.prompt).slice(0,90)}" sẽ bị xóa vĩnh viễn khỏi kho câu hỏi.`, "Xóa hẳn", () => delQ(id));
@@ -5164,13 +5744,13 @@ async function makeBackupJson(){
   const h = cloudOn ? await CLOUD.hist(true) : D.h;
   const payload = {
     app: "MATogetHer",
-    version: 10,
+    version: 11,
     exportedAt: new Date().toISOString(),
     adminPin: getAdminPin(),
     topicOrder: D.topicOrder || {},
     sections: D.sections,
     profiles: D.p,
-    questions: QA.length ? QA : Q,
+    questions: cloudOn ? QA : Q,
     history: h
   };
   return JSON.stringify(payload, null, 2);
@@ -5287,7 +5867,7 @@ async function doRestoreAll(){
     const newAdminPin = /^\d{6}$/.test(data.adminPin||"") ? data.adminPin : getAdminPin();
     const newTopicOrder = (data.topicOrder && typeof data.topicOrder === "object") ? data.topicOrder : {};
     const newSections = normSections(data.sections);
-    const restoredProfiles = { _admin: { isAdmin: true, pin: newAdminPin, topicOrder: newTopicOrder, sections: newSections } };
+    const restoredProfiles = { _admin: { isAdmin: true, pin: newAdminPin, topicOrder: newTopicOrder, sections: newSections, seeded: true } };
     Object.values(P0).forEach(x => {
       const base = freshProfile(x);
       const src = data.profiles[x.id] || {};
@@ -5500,7 +6080,7 @@ async function doWipeAll(){
 
   try {
     if(cloudOn && window.CLOUD && window.CLOUD.wipeAll){
-      const freshProfiles = { _admin: { isAdmin: true, pin: ADMIN_DEF, topicOrder: {}, sections: wipeQuestions ? DEFAULT_SECTIONS() : D.sections } };
+      const freshProfiles = { _admin: { isAdmin: true, pin: ADMIN_DEF, topicOrder: {}, sections: wipeQuestions ? DEFAULT_SECTIONS() : D.sections, seeded: true } };
       Object.values(P0).forEach(x => { freshProfiles[x.id] = freshProfile(x); });
       const seedQs = wipeQuestions ? Q0.map(q => [q.id, qd(q)]) : null;
       await window.CLOUD.wipeAll(freshProfiles, seedQs);
@@ -5556,6 +6136,7 @@ function cloudReady(){if(!window.CLOUD)return;cloudOn=true;syncTxt="đang kết 
       if(d && /^\d{6}$/.test(d.pin||"")) D.adminPin = d.pin;
       if(d && d.topicOrder && typeof d.topicOrder === "object") D.topicOrder = d.topicOrder;
       if(d && d.sections && typeof d.sections === "object") D.sections = normSections(d.sections);
+      if(d && (d.seeded || d.sections)) D.seeded = true;
       return;
     }
     if(D.p[id]){
@@ -5565,7 +6146,7 @@ function cloudReady(){if(!window.CLOUD)return;cloudOn=true;syncTxt="đang kết 
       normPet(D.p[id]); settle(D.p[id]);
     }
   });
-  if(!cache && !hasAdminDoc) CLOUD.save("_admin",{isAdmin:true,pin:getAdminPin(),topicOrder:D.topicOrder||{},sections:D.sections}).catch(console.error);
+  if(!cache && !hasAdminDoc) CLOUD.save("_admin",{isAdmin:true,pin:getAdminPin(),topicOrder:D.topicOrder||{},sections:D.sections,seeded:!!D.seeded}).catch(console.error);
   Object.values(P0).forEach(x=>{
     const found = list.find(([i])=>i===x.id);
     if(!found) CLOUD.save(x.id,{name:x.name,nick:x.nick,grade:x.grade,pin:x.pin,parentPin:x.parentPin},{stars:0}).catch(console.error);
@@ -5589,11 +6170,27 @@ function cloudReady(){if(!window.CLOUD)return;cloudOn=true;syncTxt="đang kết 
   }});
  CLOUD.watchQ((L,c)=>{
   if(wiping)return;
-  QA=L;Q=L.length?L.filter(act):Q0;
-  if(!c&&!L.length)Q0.forEach(q=>CLOUD.saveQ(q.id,qd(q)).catch(console.error));
+  QA=L;
+  if(L.length){
+    Q=L.filter(act);
+    if(!D.seeded){ D.seeded=true; save(); }
+  } else if(!c && !D.seeded){
+    Q=Q0.slice();
+    D.seeded=true; saveAdminMeta();
+    Q0.forEach(q=>CLOUD.saveQ(q.id,qd(q)).catch(console.error));
+  } else if(D.seeded){
+    Q=[];
+  } else {
+    Q=Q0.slice();
+  }
   if(S.view==="admin"&&S.tab==="manage"){
-    const box = document.getElementById("mgList");
-    if(box) box.innerHTML = buildManageList();
+    const mr=document.getElementById("modal-root");
+    if(!mr || !mr.innerHTML){
+      if(S.mgSubTab==="sections") render(true);
+      else { const box = document.getElementById("mgList"); if(box) box.innerHTML = buildManageList(); }
+    }
+  } else if(S.view==="home" && !draggingPet){
+    render(true);
   }})}
 if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
 render();

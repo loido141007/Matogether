@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Matogether – Học Toán Vui Cùng Pet</title>
+<title>MATogetHer – Học Toán Vui Cùng Pet</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1090,31 +1090,70 @@ canvas#pad {
   box-shadow: 0 0 0 3px var(--pri);
 }
 
-/* PIN Bubbles */
+/* PIN Bubbles (4 digits for Kids + 2 optional digits for Parent/Admin) */
 .pin-dots {
   display: flex;
+  align-items: center;
   justify-content: center;
-  gap: 14px;
-  margin: 14px 0 8px;
+  gap: 8px;
+  margin: 12px 0 8px;
+}
+
+.pin-sep {
+  color: var(--bd-strong);
+  font-weight: 900;
+  font-size: 18px;
+  margin: 0 -2px;
+  user-select: none;
 }
 
 .pin-bubble {
-  width: 52px;
-  height: 52px;
-  border-radius: 18px;
+  width: 46px;
+  height: 50px;
+  border-radius: 16px;
   border: 3px solid var(--bd);
   background: var(--card);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 24px;
-  transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.15s;
+  font-size: 21px;
+  transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.15s, background 0.15s;
+}
+
+.pin-bubble.ext {
+  border-style: dashed;
+  border-color: var(--bd-strong);
+  background: var(--bg);
+  opacity: 0.78;
 }
 
 .pin-bubble.filled {
+  border-style: solid;
   border-color: var(--pink);
   background: var(--pink-soft);
-  transform: scale(1.08);
+  transform: scale(1.07);
+  opacity: 1;
+}
+
+.pin-bubble.ext.filled {
+  border-color: var(--lav);
+  background: var(--lav-soft);
+}
+
+.pin-hint {
+  color: var(--mut);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.wrong-item {
+  background: var(--bg);
+  border: 2px solid var(--bd);
+  border-radius: 14px;
+  padding: 8px 12px;
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.35;
 }
 
 /* Pet Farm Stage */
@@ -1419,6 +1458,8 @@ label.chk input { width: 20px; height: 20px; margin: 0; }
   .home-pet-tap .pet-svg-wrap { width: 114px; height: 114px; }
   .home-pet-side { width: 116px; }
   .hud-chip { font-size: 15.5px; padding: 7px 4px; }
+  .pin-dots { gap: 6px; }
+  .pin-bubble { width: 40px; height: 46px; font-size: 18px; border-radius: 14px; }
 }
 </style>
 </head>
@@ -1854,9 +1895,12 @@ A(4,"Toán lời văn","tuduy",[
   ["Tổng hai số là 40, hiệu là 8. Tìm số bé.","16",null,"Số bé = (40 − 8) : 2 = 16.",0,"Áp dụng công thức: Số bé = (Tổng − Hiệu) : 2."]
 ]);
 
-const Q0=Q.slice(),ADMIN="1410",act=q=>q.active!==false,qd=q=>({grade:q.grade,topic:q.topic,mode:q.mode,type:q.type,prompt:q.prompt,answer:q.answer,options:q.options||null,explanation:q.explanation||"",exact:!!q.exact,hint:q.hint||"",image:q.image||"",visual:q.visual||"",active:true});
+const Q0=Q.slice(),ADMIN_DEF="141007",act=q=>q.active!==false,qd=q=>({grade:q.grade,topic:q.topic,mode:q.mode,type:q.type,prompt:q.prompt,answer:q.answer,options:q.options||null,explanation:q.explanation||"",exact:!!q.exact,hint:q.hint||"",image:q.image||"",visual:q.visual||"",active:true});
 const KEY="mtg_v1";
-const P0={lop4:{id:"lop4",name:"Tâm Đoan",nick:"Bơ",grade:4,pin:"1111"},lop1:{id:"lop1",name:"Kim Ngân",nick:"Bột",grade:1,pin:"2222"}};
+const P0={
+  lop4:{id:"lop4",name:"Tâm Đoan",nick:"Bơ",grade:4,pin:"1111",parentPin:"404040"},
+  lop1:{id:"lop1",name:"Kim Ngân",nick:"Bột",grade:1,pin:"2222",parentPin:"101010"}
+};
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 const today=()=>new Date(Date.now()+252e5).toISOString().slice(0,10);
 const days=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5);
@@ -1885,8 +1929,14 @@ const hungry=p=>!p.lastStudyDate||days(p.lastStudyDate,today())>=2;
 
 function load(){
   let d=null;try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-  if(!d||!d.p)d={p:{},h:[]};
-  for(const id in P0)d.p[id]=Object.assign({stars:0,streak:0,bestStreak:0,streakShields:0,todayLessons:0,todayStarLessons:0,lastStudyDate:null,recent:[],wrongIds:[],cheeredDate:null,cheer:null,examPassed:false,examEnabled:false},d.p[id]);
+  if(!d||!d.p)d={p:{},h:[],adminPin:ADMIN_DEF};
+  if(!/^\d{6}$/.test(d.adminPin||""))d.adminPin=ADMIN_DEF;
+  for(const id in P0){
+    const base = P0[id];
+    d.p[id]=Object.assign({stars:0,streak:0,bestStreak:0,streakShields:0,todayLessons:0,todayStarLessons:0,lastStudyDate:null,recent:[],wrongIds:[],cheeredDate:null,cheer:null,examPassed:false,examEnabled:false,pin:base.pin,parentPin:base.parentPin},d.p[id]);
+    if(!/^\d{4}$/.test(d.p[id].pin||""))d.p[id].pin=base.pin;
+    if(!/^\d{6}$/.test(d.p[id].parentPin||""))d.p[id].parentPin=base.parentPin;
+  }
   for(const id in P0)normPet(d.p[id]);
   return d;
 }
@@ -1897,7 +1947,11 @@ function settle(p){
   if(gap>1){const m=gap-1;if(p.streakShields>=m){p.streakShields-=m;p.lastStudyDate=yest(t)}else p.streak=0}
 }
 
-let D=load(),S={view:"gate",pid:null,pin:"",pm:"",ans:"",ses:null,pad:false,padCol:"#3A2E28",rs:0,res:null,pickPet:"",mgFilter:"all",justFed:false,draftImg:"",studyMode:"",teaseIdx:0,cheerSeenDate:""},TL=[];
+let D=load(),S={view:"gate",pid:null,pin:"",pm:"",pmInfo:false,adminRole:null,adminKidId:null,ans:"",ses:null,pad:false,padCol:"#3A2E28",rs:0,res:null,pickPet:"",mgFilter:"all",justFed:false,draftImg:"",studyMode:"",teaseIdx:0,cheerSeenDate:""},TL=[];
+const getAdminPin = () => (/^\d{6}$/.test(D.adminPin||"") ? D.adminPin : ADMIN_DEF);
+const getKidPin = id => (/^\d{4}$/.test((D.p[id]&&D.p[id].pin)||"") ? D.p[id].pin : P0[id].pin);
+const getParentPin = id => (/^\d{6}$/.test((D.p[id]&&D.p[id].parentPin)||"") ? D.p[id].parentPin : P0[id].parentPin);
+const managedKids = () => S.adminRole === "super" ? Object.values(P0) : (S.adminKidId && P0[S.adminKidId] ? [P0[S.adminKidId]] : []);
 const TEASE_LINES = [
   "Hihi nhột quá đi! 🤭",
   "Á đừng chọc bụng mình mà~ 😆",
@@ -1937,15 +1991,23 @@ function hudBar(p){
 }
 
 function np(x){
+  const leftBtn = x === "clr"
+    ? `<button class="key-frac" style="font-size:20px" onclick="K('clr')" aria-label="Xóa hết">C</button>`
+    : (x ? `<button class="key-frac" onclick="K('${x}')">${x}</button>` : "<span></span>");
   return `<div class="numpad">`
     +[1,2,3,4,5,6,7,8,9].map(k=>`<button onclick="K('${k}')">${k}</button>`).join("")
-    +(x?`<button class="key-frac" onclick="K('${x}')">${x}</button>`:"<span></span>")
+    +leftBtn
     +`<button onclick="K('0')">0</button>`
     +`<button class="key-del" onclick="K('del')" aria-label="Xóa">⌫</button></div>`;
 }
 
 function renderPinBubbles(){
-  return `<div class="pin-dots" id="disp">${[0,1,2,3].map(i=>`<div class="pin-bubble ${i<S.pin.length?"filled":""}">${i<S.pin.length?"⭐":""}</div>`).join("")}</div>`;
+  const b = i => {
+    const ext = i >= 4;
+    const fill = i < S.pin.length;
+    return `<div class="pin-bubble ${ext?"ext":""} ${fill?"filled":""}">${fill?(ext?"🔑":"⭐"):""}</div>`;
+  };
+  return `<div class="pin-dots" id="disp">${[0,1,2,3].map(b).join("")}<span class="pin-sep">·</span>${[4,5].map(b).join("")}</div>`;
 }
 
 function topicIcon(t, m){
@@ -1978,14 +2040,14 @@ V.gate=()=>{
     <div class="sync-pill" id="syncPill"><span class="sync-dot ${dotCls}"></span>${esc(syncTxt)}</div>
   </div>
 
-  <div class="card pop-in" style="text-align:center;padding:16px 16px 12px;margin:0 0 12px">
-    <div class="big" style="font-size:22px">🔑 Nhập mã PIN 4 số</div>
-    <p class="mut" style="margin:3px 0 6px;font-size:14px">Nhập đúng mã của ai sẽ mở ngay góc của người đó!</p>
+  <div class="card pop-in" style="text-align:center;padding:16px 14px 12px;margin:0 0 12px">
+    <div class="big" style="font-size:22px">🔑 Nhập mã PIN</div>
+    <p class="mut" style="margin:3px 0 4px;font-size:13.5px">Bé nhập <b>4 số</b> · Phụ huynh & Quản lí nhập <b>6 số</b></p>
     ${renderPinBubbles()}
-    <p id="pm" class="bad" style="min-height:1.35em;margin:4px 0 0;font-size:15px">${esc(S.pm)}</p>
+    <p id="pm" class="${S.pmInfo?"pin-hint":"bad"}" style="min-height:1.45em;margin:4px 0 0;font-size:14px">${esc(S.pm)}</p>
   </div>
 
-  ${np("")}`;
+  ${np("clr")}`;
 };
 
 V.home=()=>{
@@ -2402,32 +2464,48 @@ V.farm=()=>{
   </div>`;
 };
 
-/* ===== ADMIN VIEWS ===== */
+/* ===== ADMIN & PARENT VIEWS (UNIFIED ROLE-BASED) ===== */
 const AT={};
-function openAdmin(){S.view="admin";S.tab="report";S.am="";S.rep=null;render();loadRep()}
+function openAdmin(role="super", kidId=null){
+  S.adminRole = role;
+  S.adminKidId = kidId;
+  S.view = "admin";
+  S.tab = "report";
+  S.am = "";
+  S.rep = null;
+  render();
+  loadRep();
+}
 function loadRep(){
   const src=cloudOn?CLOUD.hist(false):Promise.resolve(D.h.filter(h=>h.timestamp>Date.now()-7*864e5));
   src.then(r=>{S.rep=r;if(S.view==="admin"&&S.tab==="report")render()}).catch(e=>{S.rep=[];S.am="Không tải được báo cáo: "+e.message;render()});
 }
 
 V.admin=()=>{
-  const T=[["report","📊 Báo cáo"],["add","➕ Thêm câu"],["manage","📋 Câu hỏi"],["kid","👧 Bé & Thi"]];
+  const isSuper = S.adminRole === "super";
+  const kidObj = S.adminKidId ? P0[S.adminKidId] : null;
+  const title = isSuper ? "👑 Quản lí hệ thống" : `👨‍👩‍👧 Phụ huynh bé ${kidObj ? kidObj.nick : ""}`;
+  const T = isSuper
+    ? [["report","📊 Báo cáo"],["add","➕ Thêm câu"],["manage","📋 Câu hỏi"],["kid","🔑 Bé & PIN"]]
+    : [["report","📊 Tiến độ học"],["kid","👧 Hồ sơ & Thi"]];
+  if(!T.some(t => t[0] === S.tab)) S.tab = "report";
   return `
   <div class="topbar">
     <button class="icon-btn" onclick="logout()">🔒 Thoát</button>
-    <div class="big" style="font-size:22px">Góc Phụ Huynh</div>
+    <div class="big" style="font-size:20px">${esc(title)}</div>
     ${utilBtns()}
   </div>
   <div class="grid g2" style="margin:10px 0">
     ${T.map(t=>`<button class="btn-sm ${S.tab===t[0]?"p":""}" onclick="playSfx('tap');S.tab='${t[0]}';S.am='';render();${t[0]==="report"?"loadRep()":""}">${t[1]}</button>`).join("")}
   </div>
-  ${S.am?`<div class="card card-mint" style="padding:10px 14px;font-size:15px">${esc(S.am)}</div>`:""}
+  ${S.am?`<div class="card ${S.am.startsWith("⚠️")||S.am.startsWith("❌")?"card-pink":"card-mint"}" style="padding:10px 14px;font-size:15px">${esc(S.am)}</div>`:""}
   ${AT[S.tab]()}`;
 };
 
 AT.report=()=>{
   if(!S.rep)return'<div class="card" style="text-align:center"><p class="mut">⏳ Đang tải báo cáo 7 ngày…</p></div>';
-  return Object.values(P0).map(x=>{
+  return managedKids().map(x=>{
+    const p=D.p[x.id];
     const h=S.rep.filter(r=>r.profileId===x.id&&r.sessionType!=="exam");
     const sum=k=>h.reduce((a,r)=>a+(r[k]||0),0),tot=sum("totalCount"),by={};
     h.forEach(r=>{const b=by[r.topic]||(by[r.topic]={t:0,c:0});b.t+=r.totalCount;b.c+=r.correctCount});
@@ -2442,19 +2520,31 @@ AT.report=()=>{
       </div>`;
     }).join("")||'<p class="mut" style="margin:6px 0 0">Chưa có dữ liệu luyện tập trong 7 ngày qua.</p>';
 
+    const wrongQs = Q.filter(q=>q.grade===x.grade && (p.wrongIds||[]).includes(q.id));
+    const wrongHtml = wrongQs.length
+      ? `<div style="margin-top:14px">
+          <div class="mut">🩹 Các câu bé đang làm sai cần ôn (${wrongQs.length} câu):</div>
+          ${wrongQs.slice(0,8).map(q=>`<div class="wrong-item"><b>${esc(q.topic)}:</b> ${esc(q.prompt)} <span style="color:var(--ok);font-weight:900">→ ${esc(q.answer)}</span></div>`).join("")}
+          ${wrongQs.length>8?`<p class="mut" style="margin:6px 0 0;font-size:13px">... và ${wrongQs.length-8} câu khác.</p>`:""}
+        </div>`
+      : `<div class="mut" style="margin-top:12px;color:var(--ok)">✨ Hiện tại bé không còn câu sai tồn đọng nào!</div>`;
+
     return `<div class="card">
       <div class="row">
         <div class="big">${esc(x.name)} (${esc(x.nick)})</div>
         <span class="pill">Lớp ${x.grade}</span>
       </div>
       <div class="mini-stats" style="margin:10px 0">
-        <span class="pill">📝 ${h.length} lượt</span>
+        <span class="pill">⭐ ${p.stars} sao</span>
+        <span class="pill">🔥 ${p.streak} ngày</span>
+        <span class="pill">📝 ${h.length} lượt (7 ngày)</span>
         <span class="pill">⏱️ ${Math.round(sum("durationSec")/60)} phút</span>
         <span class="pill">🎯 Đúng ${acc}%</span>
         <span class="pill">⚡ Lần đầu ${acc1}%</span>
       </div>
       <div class="mut" style="margin-top:10px">Chủ đề từ yếu đến mạnh:</div>
       ${tp}
+      ${wrongHtml}
     </div>`;
   }).join("");
 };
@@ -2514,28 +2604,57 @@ AT.manage=()=>{
   </div>`).join("");
 };
 
-AT.kid=()=>Object.values(P0).map(x=>{
-  const p=D.p[x.id];
-  return `<div class="card">
-    <div class="row" style="margin-bottom:8px">
-      <div class="big">${esc(x.name)} (${esc(x.nick)})</div>
-      <span class="pill">Lớp ${x.grade}</span>
+AT.kid=()=>{
+  const isSuper = S.adminRole === "super";
+  const superPinCard = isSuper ? `
+  <div class="card card-lav">
+    <div class="row" style="margin-bottom:6px">
+      <div class="big" style="font-size:20px">👑 Mã PIN Quản lí tổng</div>
+      <span class="pill">6 số</span>
     </div>
-    <p class="mut" style="margin:0 0 10px">
-      🔑 PIN: <b>${esc(p.pin||x.pin)}</b> · ⭐ Sao: <b>${p.stars}</b> · 🐾 Pet: <b>${p.pet.type?PET[p.pet.type].t[p.pet.level-1]:"Chưa chọn"}</b> · 🛡️ Khiên: <b>${p.streakShields}</b> · 🏆 Bài thi: <b>${p.examPassed?"Đã đạt":"Chưa đạt"}</b>
-    </p>
-    <button class="w" style="margin-bottom:10px;background:var(--sun-soft);border-color:#F5D67B" onclick="openStarModal('${x.id}')">
-      ⭐ Chỉnh số sao của ${esc(x.nick)} (hiện có ${p.stars} ⭐)
-    </button>
-    <button class="${p.examEnabled?"btn-sun":""} w" onclick="tx('${x.id}')">
-      ${p.examEnabled?"🏆 Đang BẬT bài thi cuối kì (bấm để tắt)":"🔓 Bật bài thi cuối kì cho bé"}
-    </button>
-    <div class="row" style="margin-top:10px">
-      <input id="pn_${x.id}" inputmode="numeric" maxlength="4" placeholder="PIN mới (4 số)" style="margin:0">
-      <button class="btn-sm" style="flex-shrink:0" onclick="sp('${x.id}')">Đổi PIN</button>
+    <p class="mut" style="margin:0 0 8px">Mã hiện tại: <b>${esc(getAdminPin())}</b> (quản lí tất cả bé, câu hỏi và mọi mã PIN)</p>
+    <div class="row">
+      <input id="pn_super" inputmode="numeric" maxlength="6" placeholder="PIN Quản lí mới (6 số)" style="margin:0">
+      <button class="btn-sm btn-lav" style="flex-shrink:0" onclick="spAdmin()">Đổi PIN</button>
     </div>
-  </div>`;
-}).join("")+`
+  </div>` : "";
+
+  const kidCards = managedKids().map(x=>{
+    const p=D.p[x.id];
+    const petTxt = p.pet.type ? `${PET[p.pet.type].t[p.pet.level-1]} (Cấp ${p.pet.level}/4)` : "Chưa chọn";
+    return `<div class="card">
+      <div class="row" style="margin-bottom:8px">
+        <div class="big">${esc(x.name)} (${esc(x.nick)})</div>
+        <span class="pill">Lớp ${x.grade}</span>
+      </div>
+      <p class="mut" style="margin:0 0 10px">
+        ⭐ Sao: <b>${p.stars}</b> · 🔥 Chuỗi: <b>${p.streak} ngày</b> · 🐾 Pet: <b>${esc(petTxt)}</b> · 🛡️ Khiên: <b>${p.streakShields}</b> · 🏆 Bài thi: <b>${p.examPassed?"Đã đạt":"Chưa đạt"}</b>
+      </p>
+      ${isSuper ? `
+      <div class="card-soft" style="padding:10px 12px;border-radius:16px;border:2px solid var(--bd);margin-bottom:10px">
+        <div style="font-size:14px;font-weight:800;margin-bottom:6px">🔑 Quản lí PIN của nhà bé ${esc(x.nick)}</div>
+        <div class="mut" style="font-size:13.5px;margin-bottom:6px">PIN bé (4 số): <b>${esc(getKidPin(x.id))}</b></div>
+        <div class="row" style="margin-bottom:8px">
+          <input id="pn_${x.id}" inputmode="numeric" maxlength="4" placeholder="PIN mới của bé (4 số)" style="margin:0">
+          <button class="btn-sm" style="flex-shrink:0" onclick="sp('${x.id}')">Đổi PIN bé</button>
+        </div>
+        <div class="mut" style="font-size:13.5px;margin-bottom:6px">PIN phụ huynh (6 số): <b>${esc(getParentPin(x.id))}</b></div>
+        <div class="row">
+          <input id="pp_${x.id}" inputmode="numeric" maxlength="6" placeholder="PIN phụ huynh mới (6 số)" style="margin:0">
+          <button class="btn-sm" style="flex-shrink:0" onclick="spp('${x.id}')">Đổi PIN PH</button>
+        </div>
+      </div>
+      <button class="w" style="margin-bottom:10px;background:var(--sun-soft);border-color:#F5D67B" onclick="openStarModal('${x.id}')">
+        ⭐ Chỉnh số sao của ${esc(x.nick)} (hiện có ${p.stars} ⭐)
+      </button>` : ""}
+      <button class="${p.examEnabled?"btn-sun":""} w" onclick="tx('${x.id}')">
+        ${p.examEnabled?"🏆 Đang BẬT bài thi cuối kì (bấm để tắt)":"🔓 Bật bài thi cuối kì cho bé"}
+      </button>
+      ${isSuper ? "" : `<p class="mut" style="margin:10px 0 0;font-size:13px">ℹ️ Muốn đổi mã PIN hoặc chỉnh số sao, phụ huynh nhắn người quản lí hệ thống nhé!</p>`}
+    </div>`;
+  }).join("");
+
+  const superTools = isSuper ? `
   <div class="card">
     <div class="big" style="font-size:20px;margin-bottom:8px">💾 Sao lưu dữ liệu</div>
     <button class="w" onclick="bk()">Tạo bản sao lưu JSON</button>
@@ -2546,7 +2665,10 @@ AT.kid=()=>Object.values(P0).map(x=>{
     <div class="big bad" style="font-size:20px;margin-bottom:6px">⚠️ Xóa tất cả dữ liệu</div>
     <p class="mut" style="margin:0 0 12px">Đặt lại toàn bộ sao, chuỗi ngày, thú cưng, phụ kiện, mã PIN và lịch sử học tập của các bé${cloudOn?" trên cả máy này và Firebase":" trên máy này"}. Hành động này không thể hoàn tác.</p>
     <button class="btn-pink w" onclick="openWipeModal()">🗑️ Xóa tất cả dữ liệu</button>
-  </div>`;
+  </div>` : "";
+
+  return superPinCard + kidCards + superTools;
+};
 
 /* ===== INTERACTION CONTROLLERS ===== */
 function render(){
@@ -2558,7 +2680,7 @@ function render(){
   window.scrollTo(0,0);
 }
 
-function logout(){playSfx("tap");S.pid=null;S.pin="";S.pm="";S.view="gate";render()}
+function logout(){playSfx("tap");S.pid=null;S.pin="";S.pm="";S.pmInfo=false;S.adminRole=null;S.adminKidId=null;S.view="gate";render()}
 
 function openStudy(){
   playSfx("tap");
@@ -2588,34 +2710,53 @@ function askExitQuiz(){
 function K(k){
   if(S.view==="gate"){
     playSfx("tap");
-    if(k==="del")S.pin=S.pin.slice(0,-1);else if(S.pin.length<4)S.pin+=k;
-    S.pm="";
+    if(k==="clr"){ S.pin=""; S.pm=""; S.pmInfo=false; }
+    else if(k==="del"){ S.pin=S.pin.slice(0,-1); S.pm=""; S.pmInfo=false; }
+    else if(S.pin.length<6){ S.pin+=k; S.pm=""; S.pmInfo=false; }
+
     if(S.pin.length===4){
-      const code = S.pin;
-      if(code===ADMIN){
-        S.pin="";S.pid=null;playSfx("ok");openAdmin();return;
-      }
-      const match = Object.values(P0).find(x=>(D.p[x.id].pin||x.pin)===code);
-      if(match){
-        S.pid=match.id;S.pin="";playSfx("ok");
-        settle(prof());save();
+      const matchKid = Object.values(P0).find(x => getKidPin(x.id) === S.pin);
+      if(matchKid){
+        S.pid=matchKid.id; S.pin=""; S.pm=""; S.pmInfo=false;
+        playSfx("ok");
+        settle(prof()); save();
         push(S.pid,["streak","streakShields","todayLessons","todayStarLessons","lastStudyDate"]);
         S.pickPet="";
         S.view=prof().pet.type?"home":"petpick";
         render();
-        showToast(`✨ Chào mừng ${match.nick} quay lại!`);
+        showToast(`✨ Chào mừng ${matchKid.nick} quay lại!`);
+        return;
+      }
+      S.pm="Tiếp tục nhập 2 số nữa (Phụ huynh/Quản lí) · Bấm C hoặc ⌫ nếu bé bấm nhầm";
+      S.pmInfo=true;
+    } else if(S.pin.length===6){
+      const code = S.pin;
+      if(code === getAdminPin()){
+        S.pin=""; S.pm=""; S.pmInfo=false; S.pid=null;
+        playSfx("ok");
+        openAdmin("super", null);
+        showToast("👑 Đã vào Quản lí hệ thống!");
+        return;
+      }
+      const matchParent = Object.values(P0).find(x => getParentPin(x.id) === code);
+      if(matchParent){
+        S.pin=""; S.pm=""; S.pmInfo=false; S.pid=null;
+        playSfx("ok");
+        openAdmin("parent", matchParent.id);
+        showToast(`👨‍👩‍👧 Xin chào phụ huynh bé ${matchParent.nick}!`);
         return;
       }
       playSfx("bad");
-      S.pm="Sai mã PIN rồi, thử lại nhé!";S.pin="";
+      S.pm="Sai mã PIN rồi, thử lại nhé!"; S.pmInfo=false; S.pin="";
       render();
       const d=document.getElementById("disp"); if(d) d.classList.add("shake");
       return;
     }
+
     const disp = document.getElementById("disp");
     if(disp) disp.outerHTML = renderPinBubbles();
     const pm = document.getElementById("pm");
-    if(pm) pm.textContent = S.pm;
+    if(pm){ pm.textContent = S.pm; pm.className = S.pmInfo ? "pin-hint" : "bad"; }
     return;
   }
   if(S.view==="quiz"){
@@ -2884,33 +3025,80 @@ function clearDraftImg(){
   const fi = document.getElementById("fimg");
   if(fi) fi.value = "";
 }
-function addQ(){const v=i=>document.getElementById(i).value,ops=v("fo").split("|").map(x=>x.trim()).filter(Boolean);
+function addQ(){if(S.adminRole!=="super")return;const v=i=>document.getElementById(i).value,ops=v("fo").split("|").map(x=>x.trim()).filter(Boolean);
  const imgVal = S.draftImg || v("fi").trim();
  const o={grade:v("fg"),topic:v("ft"),mode:v("fm"),prompt:v("fp"),answer:v("fa"),options:ops.length?ops:null,hint:v("fh"),image:imgVal,visual:v("fv"),explanation:v("fe"),exact:document.getElementById("fx").checked},e=vq(o);
  if(e){am2("Lỗi: "+e);return}const d=mk(o);if(dup(d)){am2("Câu này đã có (trùng đề bài).");return}
  CLOUD.saveQ("p"+Date.now(),d).catch(console.error);S.draftImg="";S.am="✅ Đã lưu 1 câu hỏi mới.";showToast("Đã lưu câu hỏi!");render()}
-function addJ(){let a;try{a=JSON.parse(document.getElementById("fj").value)}catch(e){am2("JSON sai cú pháp: "+e.message);return}
+function addJ(){if(S.adminRole!=="super")return;let a;try{a=JSON.parse(document.getElementById("fj").value)}catch(e){am2("JSON sai cú pháp: "+e.message);return}
  if(!Array.isArray(a)||!a.length){am2("Cần một mảng [ ... ] có ít nhất 1 câu.");return}
  const er=[];a.forEach((o,i)=>{const e=vq(o||{});if(e)er.push("Câu "+(i+1)+": "+e)});
  if(er.length){am2(er.slice(0,5).join(" | ")+(er.length>5?" ...":""));return}
  let cnt=0,sk=0;a.forEach((o,i)=>{const d=mk(o);if(dup(d)){sk++;return}cnt++;CLOUD.saveQ("p"+Date.now()+"_"+i,d).catch(console.error)});
  S.am=`✅ Đã nhập ${cnt} câu${sk?`, bỏ qua ${sk} câu trùng`:""}.`;showToast(`Đã nhập ${cnt} câu!`);render()}
 function tq(id){
+  if(S.adminRole!=="super")return;
   const list = QA.length ? QA : Q;
   const q=list.find(x=>x.id===id); if(!q) return;
   if(cloudOn) CLOUD.saveQ(id,{active:!act(q)}).catch(console.error);
   else { q.active = !act(q); render(); }
 }
-function tx(id){const p=D.p[id];p.examEnabled=!p.examEnabled;save();push(id,["examEnabled"]);showToast(p.examEnabled?"Đã bật bài thi!":"Đã tắt bài thi!");render()}
-function sp(id){
-  const v=document.getElementById("pn_"+id).value.trim();
-  if(!/^\d{4}$/.test(v)){S.am="⚠️ PIN phải đủ 4 chữ số.";render();return}
-  if(v===ADMIN){S.am="⚠️ Không được dùng trùng mã PIN Góc Phụ Huynh (1410).";playSfx("bad");render();return}
-  const dupKid=Object.values(P0).find(x=>x.id!==id&&(D.p[x.id].pin||x.pin)===v);
-  if(dupKid){S.am="⚠️ Mã PIN này đã trùng với bé "+dupKid.nick+". Hãy chọn mã khác!";playSfx("bad");render();return}
-  D.p[id].pin=v;save();push(id,["pin"]);S.am="✅ Đã đổi PIN của "+P0[id].nick+" thành "+v+".";showToast("Đã đổi PIN!");render();
+function tx(id){
+  if(S.adminRole!=="super" && S.adminKidId!==id) return;
+  const p=D.p[id];p.examEnabled=!p.examEnabled;save();push(id,["examEnabled"]);showToast(p.examEnabled?"Đã bật bài thi!":"Đã tắt bài thi!");render();
 }
-async function bk(){const h=cloudOn?await CLOUD.hist(true):D.h;document.getElementById("bkt").value=JSON.stringify({profiles:D.p,questions:QA.length?QA:Q,history:h});showToast("Đã tạo bản sao lưu!")}
+
+function checkPinCollision(newPin, role, targetId){
+  const kids = Object.values(P0).map(x => ({ id: x.id, label: "bé " + x.nick, pin: getKidPin(x.id) }));
+  const sixes = [{ role: "super", id: "_admin", label: "Quản lí tổng", pin: getAdminPin() }]
+    .concat(Object.values(P0).map(x => ({ role: "parent", id: x.id, label: "phụ huynh bé " + x.nick, pin: getParentPin(x.id) })));
+
+  if(role === "kid"){
+    const dupK = kids.find(k => k.id !== targetId && k.pin === newPin);
+    if(dupK) return `⚠️ Mã ${newPin} đã trùng với PIN của ${dupK.label}.`;
+    const dupP = sixes.find(s => s.pin.slice(0,4) === newPin);
+    if(dupP) return `⚠️ 4 số ${newPin} trùng với 4 số đầu PIN của ${dupP.label} (${dupP.pin}). Hãy chọn mã khác để tránh nhầm khi đăng nhập!`;
+    return "";
+  }
+  const dupS = sixes.find(s => !(s.role === role && s.id === targetId) && s.pin === newPin);
+  if(dupS) return `⚠️ Mã ${newPin} đã trùng với PIN của ${dupS.label}.`;
+  const preK = kids.find(k => newPin.startsWith(k.pin));
+  if(preK) return `⚠️ 4 số đầu (${newPin.slice(0,4)}) trùng với PIN của ${preK.label}. Hãy chọn mã 6 số khác để tránh tự đăng nhập nhầm vào bé!`;
+  return "";
+}
+
+function sp(id){
+  if(S.adminRole!=="super")return;
+  const v=document.getElementById("pn_"+id).value.trim();
+  if(!/^\d{4}$/.test(v)){S.am="⚠️ PIN của bé phải đủ 4 chữ số.";playSfx("bad");render();return}
+  const err=checkPinCollision(v,"kid",id);
+  if(err){S.am=err;playSfx("bad");render();return}
+  D.p[id].pin=v;save();push(id,["pin"]);
+  S.am="✅ Đã đổi PIN của bé "+P0[id].nick+" thành "+v+".";playSfx("ok");showToast("Đã đổi PIN bé!");render();
+}
+
+function spp(id){
+  if(S.adminRole!=="super")return;
+  const v=document.getElementById("pp_"+id).value.trim();
+  if(!/^\d{6}$/.test(v)){S.am="⚠️ PIN phụ huynh phải đủ 6 chữ số.";playSfx("bad");render();return}
+  const err=checkPinCollision(v,"parent",id);
+  if(err){S.am=err;playSfx("bad");render();return}
+  D.p[id].parentPin=v;save();push(id,["parentPin"]);
+  S.am="✅ Đã đổi PIN phụ huynh bé "+P0[id].nick+" thành "+v+".";playSfx("ok");showToast("Đã đổi PIN phụ huynh!");render();
+}
+
+function spAdmin(){
+  if(S.adminRole!=="super")return;
+  const v=document.getElementById("pn_super").value.trim();
+  if(!/^\d{6}$/.test(v)){S.am="⚠️ PIN Quản lí tổng phải đủ 6 chữ số.";playSfx("bad");render();return}
+  const err=checkPinCollision(v,"super","_admin");
+  if(err){S.am=err;playSfx("bad");render();return}
+  D.adminPin=v;save();
+  if(cloudOn)CLOUD.save("_admin",{isAdmin:true,pin:v}).catch(console.error);
+  S.am="✅ Đã đổi PIN Quản lí tổng thành "+v+".";playSfx("ok");showToast("Đã đổi PIN Quản lí!");render();
+}
+
+async function bk(){if(S.adminRole!=="super")return;const h=cloudOn?await CLOUD.hist(true):D.h;document.getElementById("bkt").value=JSON.stringify({adminPin:getAdminPin(),profiles:D.p,questions:QA.length?QA:Q,history:h});showToast("Đã tạo bản sao lưu!")}
 function copyBk(){const t=document.getElementById("bkt").value;if(!t){showToast("Hãy bấm Tạo bản sao lưu trước!");return}if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>showToast("Đã sao chép vào bộ nhớ tạm!"));}
 function bx(){playSfx("tap");const g=P0[S.pid].grade;let pool=Q.filter(q=>q.grade===g&&q.mode==="kiemtra");if(pool.length<10)pool=Q.filter(q=>q.grade===g);
  S.ses={topic:"Bài thi cuối kì",mode:"kiemtra",exam:true,qs:shuf(pool.slice()).slice(0,10),i:0,att:0,first:0,retry:0,wrong:[],mastered:[],fb:null,msg:"",t0:Date.now()};S.ans="";S.pad=false;S.view="quiz";render()}
@@ -2919,7 +3107,7 @@ function bx(){playSfx("tap");const g=P0[S.pid].grade;let pool=Q.filter(q=>q.grad
 const WIPE_CODE = "14102007loido";
 let wiping = false;
 const freshProfile = x => ({
-  name: x.name, nick: x.nick, grade: x.grade, pin: x.pin,
+  name: x.name, nick: x.nick, grade: x.grade, pin: x.pin, parentPin: x.parentPin,
   stars: 0, streak: 0, bestStreak: 0, streakShields: 0,
   todayLessons: 0, todayStarLessons: 0, lastStudyDate: null,
   recent: [], wrongIds: [], cheeredDate: null, cheer: null,
@@ -2929,6 +3117,7 @@ const freshProfile = x => ({
 
 /* Adjust Kid Stars (Protected by Passcode 14102007loido) */
 function openStarModal(id){
+  if(S.adminRole!=="super")return;
   playSfx("tap");
   const x = P0[id], p = D.p[id];
   const root = document.getElementById("modal-root");
@@ -3019,6 +3208,7 @@ function saveStars(id){
 }
 
 function openWipeModal(){
+  if(S.adminRole!=="super")return;
   playSfx("tap");
   const root = document.getElementById("modal-root");
   root.innerHTML = `<div class="modal-bg" onclick="if(event.target===this&&!wiping)closeModal()">
@@ -3073,7 +3263,7 @@ async function doWipeAll(){
 
   try {
     if(cloudOn && window.CLOUD && window.CLOUD.wipeAll){
-      const freshProfiles = {};
+      const freshProfiles = { _admin: { isAdmin: true, pin: ADMIN_DEF } };
       Object.values(P0).forEach(x => { freshProfiles[x.id] = freshProfile(x); });
       const seedQs = wipeQuestions ? Q0.map(q => [q.id, qd(q)]) : null;
       await window.CLOUD.wipeAll(freshProfiles, seedQs);
@@ -3084,7 +3274,7 @@ async function doWipeAll(){
       Q = Q0.slice();
       QA = Q0.map(q => Object.assign({id: q.id}, qd(q)));
     }
-    S.pid = null; S.pin = ""; S.pm = ""; S.ans = ""; S.ses = null; S.res = null; S.rep = null; S.am = "";
+    S.pid = null; S.pin = ""; S.pm = ""; S.pmInfo = false; S.adminRole = null; S.adminKidId = null; S.ans = ""; S.ses = null; S.res = null; S.rep = null; S.am = "";
     wiping = false;
     closeModal();
     S.view = "gate";
@@ -3109,6 +3299,7 @@ window.addEventListener("keydown", e => {
   if(S.view === "gate" || (S.view === "quiz" && S.ses && !S.ses.fb && !S.ses.qs[S.ses.i].options)){
     if(/^[0-9]$/.test(e.key)) { e.preventDefault(); K(e.key); }
     else if(e.key === "Backspace") { e.preventDefault(); K("del"); }
+    else if(e.key === "Escape" && S.view === "gate") { e.preventDefault(); K("clr"); }
     else if(e.key === "/" && S.view === "quiz" && S.pid && P0[S.pid].grade === 4) { e.preventDefault(); K("/"); }
     else if(e.key === "Enter" && S.view === "quiz") { e.preventDefault(); K("ok"); }
   }
@@ -3120,8 +3311,26 @@ function push(id,keys,inc){if(!cloudOn)return;const p=D.p[id],o={};keys.forEach(
 function cloudReady(){if(!window.CLOUD)return;cloudOn=true;syncTxt="đang kết nối…";
  CLOUD.watch((list,cache)=>{
   if(wiping)return;
-  list.forEach(([id,d])=>{if(D.p[id]){Object.assign(D.p[id],d);normPet(D.p[id]);settle(D.p[id])}});
-  Object.values(P0).forEach(x=>{if(!list.some(([i])=>i===x.id))CLOUD.save(x.id,{name:x.name,nick:x.nick,grade:x.grade},{stars:0}).catch(console.error)});
+  let hasAdminDoc = false;
+  list.forEach(([id,d])=>{
+    if(id==="_admin"){
+      hasAdminDoc = true;
+      if(d && /^\d{6}$/.test(d.pin||"")) D.adminPin = d.pin;
+      return;
+    }
+    if(D.p[id]){
+      Object.assign(D.p[id],d);
+      if(!/^\d{4}$/.test(D.p[id].pin||"")) D.p[id].pin = P0[id].pin;
+      if(!/^\d{6}$/.test(D.p[id].parentPin||"")) D.p[id].parentPin = P0[id].parentPin;
+      normPet(D.p[id]); settle(D.p[id]);
+    }
+  });
+  if(!cache && !hasAdminDoc) CLOUD.save("_admin",{isAdmin:true,pin:getAdminPin()}).catch(console.error);
+  Object.values(P0).forEach(x=>{
+    const found = list.find(([i])=>i===x.id);
+    if(!found) CLOUD.save(x.id,{name:x.name,nick:x.nick,grade:x.grade,pin:x.pin,parentPin:x.parentPin},{stars:0}).catch(console.error);
+    else if(!cache && (!found[1] || !/^\d{6}$/.test(found[1].parentPin||""))) CLOUD.save(x.id,{parentPin:getParentPin(x.id)}).catch(console.error);
+  });
   syncTxt=cache?"ngoại tuyến (dùng dữ liệu trên máy)":"đã đồng bộ";save();
   if(S.view==="gate"){
     const sp=document.getElementById("syncPill");

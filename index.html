@@ -1305,6 +1305,547 @@ body.has-nav #app {
   color: var(--ok);
 }
 
+/* ===== LỚP MẦM: HUB 2 NHÓM + MÀU SẮC & HÌNH KHỐI ===== */
+.mam-sec-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--tx);
+  margin: 4px 2px -2px;
+}
+.mam-sec-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--brand);
+  flex-shrink: 0;
+}
+.mam-sec-dot.is-num {
+  background: #4DA6FF;
+}
+.mam-card-wrap.span-2 {
+  grid-column: 1 / -1;
+}
+.mam-game-card.is-wide {
+  min-height: 82px;
+  padding: 14px 48px 14px 16px;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+}
+.mam-game-card.mc-world-color {
+  background: #FFF7F0;
+  border-color: #FFD2B5;
+  border-bottom-color: #F4A57B;
+}
+.mam-game-card.mc-world-shape {
+  background: #F2F8FF;
+  border-color: #BDDFFF;
+  border-bottom-color: #82C1FF;
+}
+.mam-game-card.mc-world-vehicle {
+  background: #F4FBF4;
+  border-color: #BFE8C2;
+  border-bottom-color: #8AD490;
+}
+:root[data-theme="dark"] .mam-game-card.mc-world-color {
+  background: #362520;
+  border-color: #784836;
+  border-bottom-color: #522E21;
+}
+:root[data-theme="dark"] .mam-game-card.mc-world-shape {
+  background: #202E44;
+  border-color: #395C8A;
+  border-bottom-color: #243D60;
+}
+:root[data-theme="dark"] .mam-game-card.mc-world-vehicle {
+  background: #213429;
+  border-color: #36684C;
+  border-bottom-color: #234733;
+}
+.mam-swatch-quad {
+  width: 54px;
+  height: 54px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 5px;
+  padding: 4px;
+  border-radius: 16px;
+  background: var(--card);
+  border: 1.5px solid var(--bd);
+  flex-shrink: 0;
+}
+.mam-swatch-quad span {
+  display: block;
+  border-radius: 6px;
+}
+.mam-shape-trio {
+  height: 54px;
+  padding: 0 10px;
+  border-radius: 16px;
+  background: var(--card);
+  border: 1.5px solid var(--bd);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.mam-vehicle-badge {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: #43A047;
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.mam-soon-pill {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  background: var(--brand-soft);
+  color: var(--brand-dark);
+  vertical-align: middle;
+}
+:root[data-theme="dark"] .mam-soon-pill {
+  color: var(--brand);
+}
+
+/* Segmented Control (Học / Chơi đố) */
+.mam-seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 5px;
+  margin: 8px 0 10px;
+  border-radius: 18px;
+  background: var(--card-soft);
+  border: 1.5px solid var(--bd);
+}
+.mam-seg-btn {
+  min-height: 42px;
+  padding: 6px 10px;
+  border-radius: 13px;
+  border: none;
+  border-bottom: none;
+  background: transparent;
+  color: var(--mut);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 800;
+  box-shadow: none;
+}
+.mam-seg-btn.active {
+  background: var(--brand);
+  color: #FFFFFF;
+  box-shadow: 0 3px 0 var(--brand-dark);
+}
+.mam-seg-btn:active {
+  transform: none;
+}
+
+/* Game: Nhận diện 10 Màu sắc (Mảng màu thuần, không icon) */
+.mam-color-hero {
+  position: relative;
+  width: 100%;
+  height: 142px;
+  border-radius: 22px;
+  margin: 0 0 12px;
+  border: 2.5px solid rgba(0, 0, 0, 0.1);
+  border-bottom-width: 6px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: transform 0.14s ease, background-color 0.2s ease;
+}
+.mam-color-hero:active {
+  transform: scale(0.985);
+}
+.mam-color-hero.is-white {
+  border-color: #CBD5E1 !important;
+  border-bottom-color: #94A3B8 !important;
+}
+:root[data-theme="dark"] .mam-color-hero.is-black {
+  border-color: #635985 !important;
+  border-bottom-color: #463E63 !important;
+}
+.mam-color-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(24, 20, 30, 0.72);
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+.mam-color-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 9px;
+  margin-bottom: 12px;
+}
+.mam-color-tile {
+  position: relative;
+  min-width: 0;
+  min-height: 66px;
+  padding: 0;
+  border-radius: 18px;
+  border: 2.5px solid rgba(0, 0, 0, 0.08);
+  border-bottom-width: 5px;
+  transition: transform 0.12s ease, box-shadow 0.15s ease;
+}
+.mam-color-tile.is-white {
+  border-color: #CBD5E1 !important;
+  border-bottom-color: #94A3B8 !important;
+}
+:root[data-theme="dark"] .mam-color-tile.is-black {
+  border-color: #635985 !important;
+  border-bottom-color: #463E63 !important;
+}
+.mam-color-tile.active {
+  box-shadow: 0 0 0 3px var(--card), 0 0 0 6px var(--brand);
+  transform: translateY(-2px);
+}
+.mam-color-opt {
+  position: relative;
+  min-width: 0;
+  min-height: 98px;
+  padding: 0;
+  border-radius: 22px;
+  border: 2.5px solid rgba(0, 0, 0, 0.1);
+  border-bottom-width: 6px;
+  transition: transform 0.12s ease, opacity 0.18s ease, box-shadow 0.18s ease;
+}
+.mam-color-opt.is-white {
+  border-color: #CBD5E1 !important;
+  border-bottom-color: #94A3B8 !important;
+}
+:root[data-theme="dark"] .mam-color-opt.is-black {
+  border-color: #635985 !important;
+  border-bottom-color: #463E63 !important;
+}
+.mam-color-opt.is-wrong {
+  opacity: 0.4;
+}
+.mam-color-opt.is-right {
+  box-shadow: 0 0 0 3px var(--card), 0 0 0 7px var(--mint);
+  transform: scale(1.03);
+}
+.mam-opt-chk {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--mint);
+  color: #FFFFFF;
+  border: 2.5px solid #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* Game: Nhận diện 8 Hình khối (SVG hình học tự vẽ) */
+.mam-shape-hero {
+  margin: 0 0 12px;
+  padding: 14px 14px 16px;
+  text-align: center;
+  cursor: pointer;
+}
+.mam-shape-hero-svg {
+  height: 126px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.mam-shape-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 9px;
+  margin-bottom: 12px;
+}
+.mam-shape-tile {
+  position: relative;
+  min-width: 0;
+  min-height: 76px;
+  padding: 8px 4px;
+  border-radius: 18px;
+  background: var(--card);
+  border: 2px solid var(--bd);
+  border-bottom-width: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.mam-shape-tile.active {
+  border-color: var(--brand);
+  border-bottom-color: var(--brand-dark);
+  background: var(--brand-soft);
+}
+.mam-shape-opt {
+  position: relative;
+  min-width: 0;
+  min-height: 108px;
+  padding: 10px 6px;
+  border-radius: 22px;
+  background: var(--card);
+  border: 2px solid var(--bd);
+  border-bottom-width: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.mam-shape-opt.is-wrong {
+  opacity: 0.4;
+}
+.mam-shape-opt.is-right {
+  background: var(--mint-soft);
+  border-color: var(--mint);
+  border-bottom-color: var(--mint-sh);
+  box-shadow: 0 0 0 3px rgba(54, 194, 117, 0.25);
+}
+
+/* Game: Đoán xe (20 loại xe, 5 nhóm) */
+.mam-veh-thumb-wrap {
+  width: 62px;
+  height: 48px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #43A047;
+  border: 1.5px solid rgba(0, 0, 0, 0.08);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.mam-veh-thumb-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.mam-veh-cats-wrap {
+  position: relative;
+  margin: 0 -2px 10px;
+}
+.mam-veh-cats-wrap::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 28px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--bg));
+}
+.mam-veh-cats {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  overflow-x: auto;
+  padding: 2px 24px 2px 2px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+}
+.mam-veh-cats::-webkit-scrollbar {
+  display: none;
+}
+.mam-veh-cat {
+  flex: 0 0 auto;
+  min-height: 36px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1.5px solid var(--bd);
+  border-bottom-width: 3px;
+  background: var(--card);
+  color: var(--tx);
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.mam-veh-cat.active {
+  background: var(--brand);
+  border-color: var(--brand);
+  border-bottom-color: var(--brand-dark);
+  color: #FFFFFF;
+}
+.mam-veh-hero {
+  margin: 0 0 12px;
+  padding: 12px 12px 14px;
+  text-align: center;
+  cursor: pointer;
+}
+.mam-veh-imgbox {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--card-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.mam-veh-imgbox.is-hero {
+  aspect-ratio: 16 / 10;
+  border-radius: 20px;
+}
+.mam-veh-imgbox img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.mam-veh-miss {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px;
+  text-align: center;
+  color: var(--mut);
+  font-size: 12px;
+  font-weight: 700;
+  word-break: break-all;
+}
+.mam-veh-imgbox.is-miss .mam-veh-miss {
+  display: flex;
+}
+.mam-veh-hero-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.mam-veh-hero-name {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--tx);
+  line-height: 1.2;
+}
+.mam-veh-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.mam-veh-tile {
+  position: relative;
+  min-width: 0;
+  padding: 7px 7px 9px;
+  border-radius: 18px;
+  background: var(--card);
+  border: 2px solid var(--bd);
+  border-bottom-width: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  text-align: center;
+}
+.mam-veh-tile.active {
+  border-color: var(--brand);
+  border-bottom-color: var(--brand-dark);
+  background: var(--brand-soft);
+}
+.mam-veh-tile-name {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--tx);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mam-veh-quiz-hdr {
+  text-align: center;
+  padding: 12px 12px 10px;
+  margin: 0 0 10px;
+}
+.mam-veh-quiz-hdr .mam-big-speaker {
+  width: 74px;
+  height: 74px;
+  min-width: 74px;
+  min-height: 74px;
+  margin: 6px auto 4px;
+}
+.mam-veh-choices {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+.mam-veh-opt {
+  position: relative;
+  width: calc(50% - 5px);
+  min-width: 0;
+  padding: 5px;
+  border-radius: 20px;
+  background: var(--card);
+  border: 2.5px solid var(--bd);
+  border-bottom-width: 6px;
+  overflow: hidden;
+  transition: transform 0.12s ease, opacity 0.18s ease, box-shadow 0.18s ease;
+}
+.mam-veh-opt .mam-veh-imgbox {
+  border-radius: 14px;
+}
+.mam-veh-opt.is-wrong {
+  opacity: 0.42;
+}
+.mam-veh-opt.is-right {
+  background: var(--mint-soft);
+  border-color: var(--mint);
+  border-bottom-color: var(--mint-sh);
+  box-shadow: 0 0 0 3px rgba(54, 194, 117, 0.3);
+}
+.mam-veh-opt-lbl {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  padding: 4px 8px;
+  border-radius: 10px;
+  background: rgba(24, 20, 30, 0.78);
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 800;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  backdrop-filter: blur(4px);
+}
+
 .bnav-btn {
   min-height: 54px;
   min-width: 0;
@@ -3449,7 +3990,7 @@ function toggleSfx(){ SFX_ON = !SFX_ON; localStorage.setItem("mtg_sfx", SFX_ON ?
 /* ===== VIETNAMESE VOICE ENGINE (WEB AUDIO API - voice.js) ===== */
 let VOICE_ON = localStorage.getItem("mtg_voice") !== "0";
 const NUM_WORDS = ["không","một","hai","ba","bốn","năm","sáu","bảy","tám","chín","mười"];
-const MAM_PRELOAD_KEYS = ["0","1","2","3","4","5","6","7","8","9","10","correct","wrong","find","bubble","this_is","zero_empty"];
+const MAM_PRELOAD_KEYS = ["0","1","2","3","4","5","6","7","8","9","10","correct","wrong","find","bubble","this_is","zero_empty","find_item","this_is_item"];
 let mamVoicePreloaded = false;
 function mamPreloadVoice(){
   if(mamVoicePreloaded || !window.VOICE) return;
@@ -4053,6 +4594,118 @@ V.gate=()=>{
   </div>`;
 };
 
+const MAM_COLORS = [
+  { id: "red",    name: "Màu đỏ",         hex: "#E53935", sh: "#B71C1C" },
+  { id: "yellow", name: "Màu vàng",       hex: "#FDD835", sh: "#E6A100" },
+  { id: "blue",   name: "Màu xanh dương", hex: "#1E88E5", sh: "#1565C0" },
+  { id: "green",  name: "Màu xanh lá",    hex: "#43A047", sh: "#2E7D32" },
+  { id: "orange", name: "Màu cam",        hex: "#FB8C00", sh: "#D86600" },
+  { id: "purple", name: "Màu tím",        hex: "#8E24AA", sh: "#6A1B9A" },
+  { id: "pink",   name: "Màu hồng",       hex: "#F06292", sh: "#C2185B" },
+  { id: "brown",  name: "Màu nâu",        hex: "#8D5524", sh: "#5D3716" },
+  { id: "black",  name: "Màu đen",        hex: "#1E1E24", sh: "#000000" },
+  { id: "white",  name: "Màu trắng",      hex: "#FFFFFF", sh: "#CBD5E1" }
+];
+const MAM_SHAPES = [
+  { id: "circle",   name: "Hình tròn",     fill: "#FF7648", stroke: "#C9481E" },
+  { id: "square",   name: "Hình vuông",    fill: "#4DA6FF", stroke: "#1D6EC2" },
+  { id: "rect",     name: "Hình chữ nhật", fill: "#46B84C", stroke: "#247A29" },
+  { id: "triangle", name: "Hình tam giác", fill: "#F5A623", stroke: "#B87209" },
+  { id: "star",     name: "Hình ngôi sao", fill: "#FFB800", stroke: "#B87D00" },
+  { id: "heart",    name: "Hình trái tim", fill: "#FF6392", stroke: "#C73262" },
+  { id: "oval",     name: "Hình bầu dục",  fill: "#9B78FF", stroke: "#6441C9" },
+  { id: "diamond",  name: "Hình thoi",     fill: "#26A69A", stroke: "#0E6F66" }
+];
+const SHAPE_QUIZ_PALETTE = [
+  { fill: "#FF7648", stroke: "#C9481E" },
+  { fill: "#4DA6FF", stroke: "#1D6EC2" },
+  { fill: "#46B84C", stroke: "#247A29" },
+  { fill: "#9B78FF", stroke: "#6441C9" },
+  { fill: "#FF6392", stroke: "#C73262" },
+  { fill: "#F5A623", stroke: "#B87209" }
+];
+function renderShapeSvg(id, fillColor, strokeColor, size = 92){
+  const f = fillColor || "#4DA6FF";
+  const st = strokeColor || "#1D6EC2";
+  let body = "";
+  if(id === "circle"){
+    body = `<circle cx="60" cy="60" r="44"/>`;
+  } else if(id === "square"){
+    body = `<rect x="20" y="20" width="80" height="80" rx="6"/>`;
+  } else if(id === "rect"){
+    body = `<rect x="8" y="32" width="104" height="56" rx="6"/>`;
+  } else if(id === "triangle"){
+    body = `<polygon points="60,16 108,100 12,100"/>`;
+  } else if(id === "star"){
+    body = `<polygon points="60,14 71.8,43.8 103.8,45.8 79,66.2 87,97.2 60,80.2 33,97.2 41,66.2 16.2,45.8 48.2,43.8"/>`;
+  } else if(id === "heart"){
+    body = `<path d="M60 102 C60 102 16 74 16 44 C16 27 29 16 43 16 C51.5 16 57.5 21 60 27 C62.5 21 68.5 16 77 16 C91 16 104 27 104 44 C104 74 60 102 60 102 Z"/>`;
+  } else if(id === "oval"){
+    body = `<ellipse cx="60" cy="60" rx="52" ry="33"/>`;
+  } else if(id === "diamond"){
+    body = `<polygon points="60,12 104,60 60,108 16,60"/>`;
+  }
+  return `<svg viewBox="0 0 120 120" width="${size}" height="${size}" fill="${f}" stroke="${st}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${body}</svg>`;
+}
+const VEHICLE_CARD_SVG = `<svg viewBox="0 0 64 44" width="32" height="22" fill="none" aria-hidden="true"><path d="M10 26 L16 12 C17.5 9 20 8 23 8 H41 C44 8 46.5 9 48 12 L54 26 H10 Z" fill="#FFFFFF" opacity="0.95"/><rect x="6" y="23" width="52" height="12" rx="5" fill="#FFFFFF"/><circle cx="18" cy="35" r="6" fill="#2E7D32" stroke="#FFFFFF" stroke-width="2.5"/><circle cx="46" cy="35" r="6" fill="#2E7D32" stroke="#FFFFFF" stroke-width="2.5"/></svg>`;
+
+const MAM_VEHICLE_GROUPS = [
+  { id: "all",       name: "Tất cả" },
+  { id: "emergency", name: "Khẩn cấp" },
+  { id: "work",      name: "Công trình" },
+  { id: "city",      name: "Đô thị" },
+  { id: "small",     name: "Xe 2 bánh" },
+  { id: "road",      name: "Ô tô & Tải" }
+];
+const MAM_VEHICLES = [
+  // Khẩn cấp (3)
+  { id: "cuu_thuong",   name: "Xe cứu thương",  group: "emergency" },
+  { id: "cuu_hoa",      name: "Xe cứu hỏa",     group: "emergency" },
+  { id: "canh_sat",     name: "Xe cảnh sát",    group: "emergency" },
+  // Công trình (6)
+  { id: "xe_cau",       name: "Xe cẩu",         group: "work" },
+  { id: "xe_ui",        name: "Xe ủi",          group: "work" },
+  { id: "xe_xuc",       name: "Xe xúc",         group: "work" },
+  { id: "xe_lu",        name: "Xe lu",          group: "work" },
+  { id: "tron_be_tong", name: "Xe trộn bê tông",group: "work" },
+  { id: "xe_ben",       name: "Xe ben",         group: "work" },
+  // Đô thị (3)
+  { id: "xe_rac",       name: "Xe rác",         group: "city" },
+  { id: "tec_nuoc",     name: "Xe téc nước",    group: "city" },
+  { id: "cuu_ho",       name: "Xe cứu hộ",      group: "city" },
+  // Xe 2 bánh (2)
+  { id: "xe_dap",       name: "Xe đạp",         group: "small" },
+  { id: "xe_may",       name: "Xe máy",         group: "small" },
+  // Ô tô & Tải (6)
+  { id: "taxi",         name: "Taxi",           group: "road" },
+  { id: "xe_buyt",      name: "Xe buýt",        group: "road" },
+  { id: "xe_tai",       name: "Xe tải",         group: "road" },
+  { id: "container",    name: "Xe container",   group: "road" },
+  { id: "xe_khach",     name: "Xe khách",       group: "road" },
+  { id: "ban_tai",      name: "Xe bán tải",     group: "road" }
+].map(v => Object.assign(v, { img: "img/vehicles/" + v.id + ".png" }));
+
+function mamVehGroupName(gid){
+  const g = MAM_VEHICLE_GROUPS.find(x => x.id === gid);
+  return g ? g.name : "";
+}
+function mamVehPool(cat){
+  return (!cat || cat === "all") ? MAM_VEHICLES.slice() : MAM_VEHICLES.filter(v => v.group === cat);
+}
+function mamVehImgErr(img){
+  if(!img) return;
+  img.style.display = "none";
+  const box = img.parentElement;
+  if(box) box.classList.add("is-miss");
+}
+function renderVehImgBox(v, isHero = false, hideAltName = false){
+  const fname = v.id + ".png";
+  return `<div class="mam-veh-imgbox ${isHero ? "is-hero" : ""}">
+    <img src="${v.img}" alt="${hideAltName ? "Hình xe" : esc(v.name)}" loading="lazy" decoding="async" onerror="mamVehImgErr(this)">
+    <div class="mam-veh-miss"><span>Thiếu ảnh</span><code>${esc(fname)}</code></div>
+  </div>`;
+}
+
 const MAM_GAMES = [
   { id: "learn",  name: "Bảng số 0–10",  sub: "Chạm số để nghe đọc",    badge: "0–10", icon: "mathSeq",   cls: "mc-orange", speak: "Bảng số từ không đến mười" },
   { id: "listen", name: "Nghe tìm số",   sub: "Nghe loa chọn số đúng",  badge: "",     icon: "volOn",     cls: "mc-sky",    speak: "Nghe tìm số" },
@@ -4098,6 +4751,55 @@ V.home=()=>{
           </div>
         </div>
 
+        <div class="mam-sec-title"><span class="mam-sec-dot"></span><span>Khám phá Thế giới</span></div>
+        <div class="mam-grid">
+          <div class="mam-card-wrap">
+            <button type="button" class="mam-game-card mc-world-color" onclick="openMamGame('color')">
+              <span class="mam-swatch-quad" aria-hidden="true">
+                <span style="background:#E53935"></span>
+                <span style="background:#FDD835"></span>
+                <span style="background:#1E88E5"></span>
+                <span style="background:#43A047"></span>
+              </span>
+              <span class="mam-card-title">Màu sắc</span>
+              <span class="mam-card-sub">Nhận diện 10 màu</span>
+            </button>
+            <button type="button" class="mam-say-btn" title="Nghe tên trò chơi" aria-label="Nghe tên Màu sắc" onclick="event.stopPropagation();playSfx('tap');voicePlay('game_color')">
+              ${ico("volOn", 15)}
+            </button>
+          </div>
+          <div class="mam-card-wrap">
+            <button type="button" class="mam-game-card mc-world-shape" onclick="openMamGame('shape')">
+              <span class="mam-shape-trio" aria-hidden="true">
+                ${renderShapeSvg("circle", "#FF7648", "#C9481E", 24)}
+                ${renderShapeSvg("square", "#4DA6FF", "#1D6EC2", 24)}
+                ${renderShapeSvg("triangle", "#46B84C", "#247A29", 24)}
+              </span>
+              <span class="mam-card-title">Hình khối</span>
+              <span class="mam-card-sub">Nhận diện 8 hình</span>
+            </button>
+            <button type="button" class="mam-say-btn" title="Nghe tên trò chơi" aria-label="Nghe tên Hình khối" onclick="event.stopPropagation();playSfx('tap');voicePlay('game_shape')">
+              ${ico("volOn", 15)}
+            </button>
+          </div>
+          <div class="mam-card-wrap span-2">
+            <button type="button" class="mam-game-card mc-world-vehicle is-wide" onclick="openMamGame('vehicle')">
+              <span class="mam-veh-thumb-wrap" aria-hidden="true">
+                <img src="img/vehicles/cuu_hoa.png" alt="" loading="lazy" decoding="async" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='inline-flex'">
+                <span style="display:none;align-items:center;justify-content:center">${VEHICLE_CARD_SVG}</span>
+              </span>
+              <span style="display:flex;flex-direction:column;gap:2px;min-width:0">
+                <span class="mam-card-title">Đoán xe</span>
+                <span class="mam-card-sub">20 loại xe quen thuộc quanh bé</span>
+              </span>
+            </button>
+            <button type="button" class="mam-say-btn" title="Nghe tên trò chơi" aria-label="Nghe tên Đoán xe" onclick="event.stopPropagation();playSfx('tap');voicePlay('game_vehicle')">
+              ${ico("volOn", 15)}
+            </button>
+          </div>
+        </div>
+
+        <div class="mam-sec-title"><span class="mam-sec-dot is-num"></span><span>Làm quen Số 0–10</span></div>
         <div class="mam-grid">
           ${MAM_GAMES.map(g => `
             <div class="mam-card-wrap">
@@ -4460,13 +5162,24 @@ V.mam=()=>{
   const x = P0[S.pid], p = prof(), m = S.mam;
   if(!m) return V.home();
   const d = m.data || {};
+  const isLearnLike = m.id === "learn" || ((m.id === "color" || m.id === "shape" || m.id === "vehicle") && d.subMode !== "quiz");
   const pct = m.done
     ? 100
-    : (m.id === "learn"
-        ? Math.min(100, Math.round(((d.heard ? d.heard.length : 0) / 11) * 100))
+    : (isLearnLike
+        ? Math.min(100, Math.round(((d.heard ? d.heard.length : 0) / Math.max(1, m.total)) * 100))
         : Math.min(100, Math.round((m.step / Math.max(1, m.total)) * 100)));
 
   if(m.done){
+    const doneUnit = m.id === "learn"
+      ? "số đã nghe"
+      : (m.id === "color" && d.subMode !== "quiz"
+          ? "màu đã nghe"
+          : (m.id === "shape" && d.subMode !== "quiz"
+              ? "hình đã nghe"
+              : (m.id === "vehicle" && d.subMode !== "quiz" ? "xe đã nghe" : "lượt đúng lần đầu")));
+    const replayArg = m.id === "vehicle"
+      ? `'vehicle','${d.subMode || "learn"}',false,'${d.cat || "all"}'`
+      : ((m.id === "color" || m.id === "shape") ? `'${m.id}','${d.subMode || "learn"}'` : `'${m.id}'`);
     return `
     <div class="topbar">
       <button type="button" class="icon-btn" onclick="exitMamGame()">${ico("close", 17)} Thoát</button>
@@ -4476,12 +5189,12 @@ V.mam=()=>{
     <div class="card card-sun pop-in" style="text-align:center;padding:24px 18px">
       <div style="width:118px;height:118px;margin:0 auto 4px;position:relative">${renderPetGraphic(p,"mini")}</div>
       <h1 style="margin:6px 0 4px">Hoan hô ${esc(x.nick)} giỏi quá!</h1>
-      <p class="mut" style="margin:0 0 6px">${esc(m.title)} · ${m.score}/${m.total} ${m.id==="learn"?"số đã nghe":"lượt đúng lần đầu"}</p>
+      <p class="mut" style="margin:0 0 6px">${esc(m.title)} · ${m.score}/${m.total} ${doneUnit}</p>
       <div class="result-stars">+${m.stars} ${ico("star", 28, "ico-sun")}</div>
       ${m.earn ? "" : `<p class="mut" style="margin:4px 0">Hôm nay đã nhận đủ 3 lượt có sao. Bé vẫn có thể chơi tiếp cho vui nha!</p>`}
       <p class="mut" style="margin:6px 0 0">${ico("fire", 15, "ico-pink")} Chuỗi: <b>${p.streak} ngày</b> · ${ico("star", 15, "ico-sun")} Tổng: <b>${p.stars} sao</b></p>
     </div>
-    <button type="button" class="btn-orange w" style="margin-top:10px;font-size:19px" onclick="openMamGame('${m.id}')">${ico("refresh", 19)} Chơi lại</button>
+    <button type="button" class="btn-orange w" style="margin-top:10px;font-size:19px" onclick="openMamGame(${replayArg})">${ico("refresh", 19)} Chơi lại</button>
     <button type="button" class="btn-mint w" style="margin-top:10px;font-size:19px" onclick="exitMamGame()">${ico("home", 19)} Trò chơi khác</button>`;
   }
 
@@ -4640,6 +5353,195 @@ V.mam=()=>{
           return `<button type="button" class="mam-num-opt ${cls}" data-val="${v}" onclick="mamTrainPick(${v},this)">${v}</button>`;
         }).join("")}
       </div>`;
+  } else if(m.id === "color"){
+    const subMode = d.subMode || "learn";
+    const segHtml = `
+      <div class="mam-seg" role="tablist" aria-label="Chế độ học màu sắc">
+        <button type="button" role="tab" aria-selected="${subMode==="learn"}" class="mam-seg-btn ${subMode==="learn"?"active":""}" onclick="mamSwitchSubMode('learn')">Học màu</button>
+        <button type="button" role="tab" aria-selected="${subMode==="quiz"}" class="mam-seg-btn ${subMode==="quiz"?"active":""}" onclick="mamSwitchSubMode('quiz')">Chơi đố (5 lượt)</button>
+      </div>`;
+    if(subMode === "learn"){
+      const cur = MAM_COLORS.find(c => c.id === d.cur) || MAM_COLORS[0];
+      const heard = Array.isArray(d.heard) ? d.heard : [];
+      const curEdgeCls = cur.id === "white" ? "is-white" : (cur.id === "black" ? "is-black" : "");
+      bodyHtml = `
+        ${segHtml}
+        <div class="mam-color-hero pop-in ${curEdgeCls}" id="mamColorHero"
+          style="background:${cur.hex};border-bottom-color:${cur.sh}"
+          role="button" tabindex="0" aria-label="${esc(cur.name)}"
+          onclick="mamColorTap('${cur.id}')">
+          <span class="mam-color-pill" id="mamColorPill">${esc(cur.name)}</span>
+        </div>
+        <div class="mam-color-grid" id="mamColorGrid">
+          ${MAM_COLORS.map(c => {
+            const isHeard = heard.includes(c.id);
+            const edgeCls = c.id === "white" ? "is-white" : (c.id === "black" ? "is-black" : "");
+            return `<button type="button" class="mam-color-tile ${edgeCls} ${cur.id===c.id?"active":""}"
+              data-cid="${c.id}" aria-label="${esc(c.name)}"
+              style="background:${c.hex};border-bottom-color:${c.sh}"
+              onclick="mamColorTap('${c.id}')">
+              ${isHeard ? `<span class="mam-heard-dot">${ico("check", 11)}</span>` : ""}
+            </button>`;
+          }).join("")}
+        </div>
+        <button type="button" id="mamColorDoneBtn" class="btn-mint w" style="font-size:17px;${heard.length<5?"opacity:0.52":""}" ${heard.length<5?"disabled":""} onclick="mamColorLearnFinish()">
+          ${ico("star", 18)} Xong rồi! Nhận sao (${heard.length}/10)
+        </button>
+        <p class="mut" id="mamColorProg" style="text-align:center;font-size:13px;margin:8px 0 0">
+          Đã nghe <b>${heard.length}/10</b> màu ${heard.length<5?"(chạm ít nhất 5 màu để nhận sao nha!)":"— Bấm Xong rồi để nhận sao nào!"}
+        </p>`;
+    } else {
+      const wrong = d.wrongPicks || [];
+      bodyHtml = `
+        ${segHtml}
+        <div class="card mam-stage-card pop-in">
+          <div class="mut" style="font-size:13.5px">Lượt ${m.step + 1}/${m.total} · Đố màu sắc</div>
+          <button type="button" class="mam-big-speaker" aria-label="Nghe màu cần tìm" onclick="replayMamPrompt()">
+            ${ico("volOn", 38)}
+          </button>
+          <div class="big" style="font-size:21px">Chạm loa để nghe màu nhé!</div>
+        </div>
+        <div class="mam-opt-row">
+          ${(d.opts || []).map(c => {
+            const edgeCls = c.id === "white" ? "is-white" : (c.id === "black" ? "is-black" : "");
+            const stCls = d.rightPick === c.id ? "is-right" : (wrong.includes(c.id) ? "is-wrong" : "");
+            return `<button type="button" class="mam-color-opt ${edgeCls} ${stCls}"
+              data-cid="${c.id}" aria-label="Lựa chọn màu"
+              style="background:${c.hex};border-bottom-color:${c.sh}"
+              onclick="mamColorPick('${c.id}',this)">
+              ${d.rightPick === c.id ? `<span class="mam-opt-chk">${ico("check", 15)}</span>` : ""}
+            </button>`;
+          }).join("")}
+        </div>`;
+    }
+  } else if(m.id === "shape"){
+    const subMode = d.subMode || "learn";
+    const segHtml = `
+      <div class="mam-seg" role="tablist" aria-label="Chế độ học hình khối">
+        <button type="button" role="tab" aria-selected="${subMode==="learn"}" class="mam-seg-btn ${subMode==="learn"?"active":""}" onclick="mamSwitchSubMode('learn')">Học hình</button>
+        <button type="button" role="tab" aria-selected="${subMode==="quiz"}" class="mam-seg-btn ${subMode==="quiz"?"active":""}" onclick="mamSwitchSubMode('quiz')">Chơi đố (5 lượt)</button>
+      </div>`;
+    if(subMode === "learn"){
+      const cur = MAM_SHAPES.find(s => s.id === d.cur) || MAM_SHAPES[0];
+      const heard = Array.isArray(d.heard) ? d.heard : [];
+      bodyHtml = `
+        ${segHtml}
+        <div class="card mam-shape-hero pop-in" id="mamShapeHero" role="button" tabindex="0" aria-label="${esc(cur.name)}" onclick="mamShapeTap('${cur.id}')">
+          <div class="mam-shape-hero-svg" id="mamShapeHeroSvg">${renderShapeSvg(cur.id, cur.fill, cur.stroke, 120)}</div>
+          <div class="mam-learn-word" id="mamShapeWord" style="margin:6px 0 0">${ico("volOn", 16)} ${esc(cur.name)}</div>
+        </div>
+        <div class="mam-shape-grid" id="mamShapeGrid">
+          ${MAM_SHAPES.map(s => {
+            const isHeard = heard.includes(s.id);
+            return `<button type="button" class="mam-shape-tile ${cur.id===s.id?"active":""}"
+              data-sid="${s.id}" aria-label="${esc(s.name)}"
+              onclick="mamShapeTap('${s.id}')">
+              ${renderShapeSvg(s.id, s.fill, s.stroke, 50)}
+              ${isHeard ? `<span class="mam-heard-dot">${ico("check", 11)}</span>` : ""}
+            </button>`;
+          }).join("")}
+        </div>
+        <button type="button" id="mamShapeDoneBtn" class="btn-mint w" style="font-size:17px;${heard.length<5?"opacity:0.52":""}" ${heard.length<5?"disabled":""} onclick="mamShapeLearnFinish()">
+          ${ico("star", 18)} Xong rồi! Nhận sao (${heard.length}/8)
+        </button>
+        <p class="mut" id="mamShapeProg" style="text-align:center;font-size:13px;margin:8px 0 0">
+          Đã nghe <b>${heard.length}/8</b> hình ${heard.length<5?"(chạm ít nhất 5 hình để nhận sao nha!)":"— Bấm Xong rồi để nhận sao nào!"}
+        </p>`;
+    } else {
+      const wrong = d.wrongPicks || [];
+      const rc = d.roundCol || SHAPE_QUIZ_PALETTE[0];
+      bodyHtml = `
+        ${segHtml}
+        <div class="card mam-stage-card pop-in">
+          <div class="mut" style="font-size:13.5px">Lượt ${m.step + 1}/${m.total} · Đố hình khối</div>
+          <button type="button" class="mam-big-speaker" aria-label="Nghe hình cần tìm" onclick="replayMamPrompt()">
+            ${ico("volOn", 38)}
+          </button>
+          <div class="big" style="font-size:21px">Chạm loa để nghe hình nhé!</div>
+        </div>
+        <div class="mam-opt-row">
+          ${(d.opts || []).map(s => {
+            const stCls = d.rightPick === s.id ? "is-right" : (wrong.includes(s.id) ? "is-wrong" : "");
+            return `<button type="button" class="mam-shape-opt ${stCls}"
+              data-sid="${s.id}" aria-label="Lựa chọn hình khối"
+              onclick="mamShapePick('${s.id}',this)">
+              ${renderShapeSvg(s.id, rc.fill, rc.stroke, 84)}
+              ${d.rightPick === s.id ? `<span class="mam-opt-chk">${ico("check", 15)}</span>` : ""}
+            </button>`;
+          }).join("")}
+        </div>`;
+    }
+  } else if(m.id === "vehicle"){
+    const subMode = d.subMode || "learn";
+    const cat = d.cat || "all";
+    const pool = mamVehPool(cat);
+    const segHtml = `
+      <div class="mam-seg" role="tablist" aria-label="Chế độ chơi Đoán xe">
+        <button type="button" role="tab" aria-selected="${subMode==="learn"}" class="mam-seg-btn ${subMode==="learn"?"active":""}" onclick="mamSwitchSubMode('learn')">Khám phá xe</button>
+        <button type="button" role="tab" aria-selected="${subMode==="quiz"}" class="mam-seg-btn ${subMode==="quiz"?"active":""}" onclick="mamSwitchSubMode('quiz')">Chơi đố</button>
+      </div>`;
+    const catsHtml = `
+      <div class="mam-veh-cats-wrap">
+        <div class="mam-veh-cats" role="tablist" aria-label="Nhóm phương tiện">
+          ${MAM_VEHICLE_GROUPS.map(g => `
+            <button type="button" role="tab" aria-selected="${cat===g.id}" class="mam-veh-cat ${cat===g.id?"active":""}" onclick="mamVehSetCat('${g.id}')">
+              ${esc(g.id === "all" ? g.name + " (" + MAM_VEHICLES.length + ")" : g.name)}
+            </button>
+          `).join("")}
+        </div>
+      </div>`;
+    if(subMode === "learn"){
+      const cur = pool.find(v => v.id === d.cur) || pool[0] || MAM_VEHICLES[0];
+      const heard = Array.isArray(d.heard) ? d.heard : [];
+      const need = Math.min(5, pool.length);
+      bodyHtml = `
+        ${segHtml}
+        ${catsHtml}
+        <div class="card mam-veh-hero pop-in" id="mamVehHero" role="button" tabindex="0" aria-label="${esc(cur.name)}" onclick="mamVehTap('${cur.id}')">
+          <div id="mamVehHeroImg">${renderVehImgBox(cur, true, false)}</div>
+          <div class="mam-veh-hero-meta">
+            <span class="mam-veh-hero-name" id="mamVehHeroName">${esc(cur.name)}</span>
+            <span class="pill" id="mamVehHeroGrp">${esc(mamVehGroupName(cur.group))}</span>
+          </div>
+        </div>
+        <div class="mam-veh-grid" id="mamVehGrid">
+          ${pool.map(v => {
+            const isHeard = heard.includes(v.id);
+            return `<button type="button" class="mam-veh-tile ${cur.id===v.id?"active":""}" data-vid="${v.id}" aria-label="${esc(v.name)}" onclick="mamVehTap('${v.id}')">
+              ${renderVehImgBox(v, false, false)}
+              <span class="mam-veh-tile-name">${esc(v.name)}</span>
+              ${isHeard ? `<span class="mam-heard-dot">${ico("check", 11)}</span>` : ""}
+            </button>`;
+          }).join("")}
+        </div>
+        <button type="button" id="mamVehDoneBtn" class="btn-mint w" style="font-size:17px;${heard.length<need?"opacity:0.52":""}" ${heard.length<need?"disabled":""} onclick="mamVehLearnFinish()">
+          ${ico("star", 18)} Xong rồi! Nhận sao (${heard.length}/${pool.length})
+        </button>
+        <p class="mut" id="mamVehProg" style="text-align:center;font-size:13px;margin:8px 0 0">
+          Đã nghe <b>${heard.length}/${pool.length}</b> xe ${heard.length<need?`(chạm ít nhất ${need} xe để nhận sao nha!)`:"— Bấm Xong rồi để nhận sao nào!"}
+        </p>`;
+    } else {
+      const wrong = d.wrongPicks || [];
+      bodyHtml = `
+        ${segHtml}
+        ${catsHtml}
+        <div class="card mam-veh-quiz-hdr pop-in">
+          <div class="mut" style="font-size:13px">Lượt ${m.step + 1}/${m.total} · Nghe loa tìm đúng xe nhé!</div>
+          <button type="button" class="mam-big-speaker" aria-label="Nghe tên xe cần tìm" onclick="replayMamPrompt()">
+            ${ico("volOn", 34)}
+          </button>
+        </div>
+        <div class="mam-veh-choices">
+          ${(d.opts || []).map(v => {
+            const isRight = d.rightPick === v.id;
+            const stCls = isRight ? "is-right" : (wrong.includes(v.id) ? "is-wrong" : "");
+            return `<button type="button" class="mam-veh-opt ${stCls}" data-vid="${v.id}" aria-label="Lựa chọn xe" onclick="mamVehPick('${v.id}',this)">
+              ${renderVehImgBox(v, false, true)}
+              ${isRight ? `<span class="mam-opt-chk">${ico("check", 15)}</span><span class="mam-veh-opt-lbl">${esc(v.name)}</span>` : ""}
+            </button>`;
+          }).join("")}
+        </div>`;
+    }
   }
 
   return `
@@ -6096,14 +6998,140 @@ function mamSetupRound(m){
     d.solved = false;
     d.roundWrong = false;
     d.promptKeys = "train_prompt";
+  } else if(m.id === "color"){
+    if(d.subMode === "quiz"){
+      const target = d.queue[m.step];
+      const dists = shuf(MAM_COLORS.filter(c => c.id !== target.id)).slice(0, 2);
+      d.target = target;
+      d.opts = shuf([target, ...dists]);
+      d.wrongPicks = [];
+      d.rightPick = null;
+      d.roundWrong = false;
+      d.promptKeys = ["find_item", "col_" + target.id];
+    } else {
+      d.cur = d.cur || MAM_COLORS[0].id;
+      d.heard = Array.isArray(d.heard) ? d.heard : [];
+      d.promptKeys = "col_" + d.cur;
+    }
+  } else if(m.id === "shape"){
+    if(d.subMode === "quiz"){
+      const target = d.queue[m.step];
+      const dists = shuf(MAM_SHAPES.filter(s => s.id !== target.id)).slice(0, 2);
+      d.target = target;
+      d.opts = shuf([target, ...dists]);
+      d.roundCol = d.roundCols[m.step % d.roundCols.length];
+      d.wrongPicks = [];
+      d.rightPick = null;
+      d.roundWrong = false;
+      d.promptKeys = ["find_item", "shp_" + target.id];
+    } else {
+      d.cur = d.cur || MAM_SHAPES[0].id;
+      d.heard = Array.isArray(d.heard) ? d.heard : [];
+      d.promptKeys = "shp_" + d.cur;
+    }
+  } else if(m.id === "vehicle"){
+    const pool = mamVehPool(d.cat);
+    if(d.subMode === "quiz"){
+      const target = d.queue[m.step];
+      const samePool = shuf(pool.filter(v => v.id !== target.id));
+      const dists = samePool.slice(0, 2);
+      if(dists.length < 2){
+        const used = new Set([target.id, ...dists.map(v => v.id)]);
+        const extra = shuf(MAM_VEHICLES.filter(v => !used.has(v.id))).slice(0, 2 - dists.length);
+        dists.push(...extra);
+      }
+      d.target = target;
+      d.opts = shuf([target, ...dists]);
+      d.wrongPicks = [];
+      d.rightPick = null;
+      d.roundWrong = false;
+      d.promptKeys = ["find_item", "veh_" + target.id];
+    } else {
+      d.cur = (pool.some(v => v.id === d.cur) ? d.cur : (pool[0] ? pool[0].id : MAM_VEHICLES[0].id));
+      d.heard = Array.isArray(d.heard) ? d.heard : [];
+      d.promptKeys = "veh_" + d.cur;
+    }
   }
 }
 
-function openMamGame(id){
+function openMamGame(id, subMode = "learn", skipIntro = false, cat = "all"){
   clearMamTimers();
   mamPreloadVoice();
-  const meta = MAM_GAMES.find(g => g.id === id) || MAM_GAMES[0];
   playSfx("tap");
+  if(id === "vehicle"){
+    const mode = subMode === "quiz" ? "quiz" : "learn";
+    const validCat = MAM_VEHICLE_GROUPS.some(g => g.id === cat) ? cat : "all";
+    const pool = mamVehPool(validCat);
+    if(window.VOICE) VOICE.preload(["find_item","this_is_item"].concat(pool.map(v => "veh_" + v.id)));
+    const total = mode === "quiz" ? Math.min(5, pool.length) : pool.length;
+    const data = {
+      subMode: mode,
+      cat: validCat,
+      firstTry: 0,
+      cur: pool[0] ? pool[0].id : MAM_VEHICLES[0].id,
+      heard: [],
+      queue: shuf(pool.slice()).slice(0, Math.min(5, pool.length))
+    };
+    S.mam = { id: "vehicle", title: mode === "quiz" ? "Đoán các loại xe" : "Khám phá các loại xe", subMode: mode, speak: "Đoán xe", step: 0, total, score: 0, done: false, busy: false, stars: 0, earn: false, t0: Date.now(), data };
+    mamSetupRound(S.mam);
+    S.view = "mam";
+    render();
+    if(mode === "learn"){
+      voicePlay(skipIntro ? "veh_" + data.cur : "game_vehicle");
+    } else {
+      const pKeys = S.mam.data.promptKeys;
+      voicePlay(skipIntro ? pKeys : ["game_vehicle"].concat(pKeys));
+    }
+    return;
+  }
+  if(id === "color"){
+    const mode = subMode === "quiz" ? "quiz" : "learn";
+    if(window.VOICE) VOICE.preload(["find_item","this_is_item"].concat(MAM_COLORS.map(c => "col_" + c.id)));
+    const total = mode === "quiz" ? 5 : 10;
+    const data = {
+      subMode: mode,
+      firstTry: 0,
+      cur: MAM_COLORS[0].id,
+      heard: [],
+      queue: shuf(MAM_COLORS.slice()).slice(0, 5)
+    };
+    S.mam = { id: "color", title: mode === "quiz" ? "Đố màu sắc" : "Học màu sắc", subMode: mode, speak: "Màu sắc", step: 0, total, score: 0, done: false, busy: false, stars: 0, earn: false, t0: Date.now(), data };
+    mamSetupRound(S.mam);
+    S.view = "mam";
+    render();
+    if(mode === "learn"){
+      voicePlay(skipIntro ? "col_" + data.cur : "game_color");
+    } else {
+      const pKeys = S.mam.data.promptKeys;
+      voicePlay(skipIntro ? pKeys : ["game_color"].concat(pKeys));
+    }
+    return;
+  }
+  if(id === "shape"){
+    const mode = subMode === "quiz" ? "quiz" : "learn";
+    if(window.VOICE) VOICE.preload(["find_item","this_is_item"].concat(MAM_SHAPES.map(s => "shp_" + s.id)));
+    const total = mode === "quiz" ? 5 : 8;
+    const data = {
+      subMode: mode,
+      firstTry: 0,
+      cur: MAM_SHAPES[0].id,
+      heard: [],
+      queue: shuf(MAM_SHAPES.slice()).slice(0, 5),
+      roundCols: shuf(SHAPE_QUIZ_PALETTE.slice()).slice(0, 5)
+    };
+    S.mam = { id: "shape", title: mode === "quiz" ? "Đố hình khối" : "Học hình khối", subMode: mode, speak: "Hình khối", step: 0, total, score: 0, done: false, busy: false, stars: 0, earn: false, t0: Date.now(), data };
+    mamSetupRound(S.mam);
+    S.view = "mam";
+    render();
+    if(mode === "learn"){
+      voicePlay(skipIntro ? "shp_" + data.cur : "game_shape");
+    } else {
+      const pKeys = S.mam.data.promptKeys;
+      voicePlay(skipIntro ? pKeys : ["game_shape"].concat(pKeys));
+    }
+    return;
+  }
+  const meta = MAM_GAMES.find(g => g.id === id) || MAM_GAMES[0];
   const total = meta.id === "learn" ? 11 : (meta.id === "match" ? 4 : 5);
   const data = { firstTry: 0 };
   if(meta.id === "listen" || meta.id === "bubble"){
@@ -6127,6 +7155,246 @@ function openMamGame(id){
   } else {
     const seq = [gameKey].concat(Array.isArray(pKeys) ? pKeys : [pKeys]);
     voicePlay(seq);
+  }
+}
+function mamSwitchSubMode(mode){
+  const m = S.mam;
+  if(!m || (m.id !== "color" && m.id !== "shape" && m.id !== "vehicle")) return;
+  if((m.data && m.data.subMode) === mode) return;
+  if(m.id === "vehicle"){
+    openMamGame("vehicle", mode, true, (m.data && m.data.cat) || "all");
+  } else {
+    openMamGame(m.id, mode, true);
+  }
+}
+
+/* --- Game: Đoán xe (20 loại xe, 5 nhóm) --- */
+function mamVehSetCat(cat){
+  const m = S.mam; if(!m || m.id !== "vehicle") return;
+  if((m.data && m.data.cat) === cat) return;
+  openMamGame("vehicle", (m.data && m.data.subMode) || "learn", true, cat);
+}
+function mamVehTap(vid){
+  const m = S.mam; if(!m || m.id !== "vehicle" || m.data.subMode !== "learn") return;
+  const v = MAM_VEHICLES.find(x => x.id === vid); if(!v) return;
+  const d = m.data;
+  const pool = mamVehPool(d.cat);
+  const need = Math.min(5, pool.length);
+  d.cur = vid;
+  if(!d.heard.includes(vid)) d.heard.push(vid);
+  d.promptKeys = "veh_" + vid;
+  playSfx("tap");
+  voicePlay("veh_" + vid);
+  const hero = document.getElementById("mamVehHero");
+  if(hero){
+    hero.setAttribute("aria-label", v.name);
+    hero.setAttribute("onclick", `mamVehTap('${v.id}')`);
+  }
+  const imgWrap = document.getElementById("mamVehHeroImg");
+  if(imgWrap) imgWrap.innerHTML = renderVehImgBox(v, true, false);
+  const nameEl = document.getElementById("mamVehHeroName");
+  if(nameEl) nameEl.textContent = v.name;
+  const grpEl = document.getElementById("mamVehHeroGrp");
+  if(grpEl) grpEl.textContent = mamVehGroupName(v.group);
+  const grid = document.getElementById("mamVehGrid");
+  if(grid){
+    grid.querySelectorAll(".mam-veh-tile").forEach(b => {
+      const id = b.dataset.vid;
+      b.classList.toggle("active", id === vid);
+      if(d.heard.includes(id) && !b.querySelector(".mam-heard-dot")){
+        b.insertAdjacentHTML("beforeend", `<span class="mam-heard-dot">${ico("check", 11)}</span>`);
+      }
+    });
+  }
+  const doneBtn = document.getElementById("mamVehDoneBtn");
+  if(doneBtn){
+    doneBtn.disabled = d.heard.length < need;
+    doneBtn.style.opacity = d.heard.length < need ? "0.52" : "";
+    doneBtn.innerHTML = `${ico("star", 18)} Xong rồi! Nhận sao (${d.heard.length}/${pool.length})`;
+  }
+  const prog = document.getElementById("mamVehProg");
+  if(prog) prog.innerHTML = `Đã nghe <b>${d.heard.length}/${pool.length}</b> xe ${d.heard.length<need?`(chạm ít nhất ${need} xe để nhận sao nha!)`:"— Bấm Xong rồi để nhận sao nào!"}`;
+  const bar = document.querySelector("#app .bar i");
+  if(bar) bar.style.width = Math.min(100, Math.round((d.heard.length / Math.max(1, pool.length)) * 100)) + "%";
+}
+function mamVehLearnFinish(){
+  const m = S.mam; if(!m || m.id !== "vehicle" || m.busy) return;
+  const pool = mamVehPool(m.data.cat);
+  const need = Math.min(5, pool.length);
+  const cnt = m.data.heard.length;
+  if(cnt < need) return;
+  m.busy = true;
+  finishMamGame("Khám phá các loại xe", cnt, pool.length);
+}
+function mamVehPick(vid, el){
+  const m = S.mam; if(!m || m.id !== "vehicle" || m.data.subMode !== "quiz" || m.busy) return;
+  const d = m.data;
+  if(vid === d.target.id){
+    m.busy = true;
+    if(!d.roundWrong) d.firstTry++;
+    d.rightPick = vid;
+    if(el){
+      el.classList.remove("is-wrong");
+      el.classList.add("is-right");
+      if(!el.querySelector(".mam-opt-chk")) el.insertAdjacentHTML("beforeend", `<span class="mam-opt-chk">${ico("check", 15)}</span>`);
+      if(!el.querySelector(".mam-veh-opt-lbl")) el.insertAdjacentHTML("beforeend", `<span class="mam-veh-opt-lbl">${esc(d.target.name)}</span>`);
+    }
+    playSfx("ok");
+    burstConfetti(22);
+    const vp = voicePlay(["correct", "veh_" + d.target.id]);
+    mamAdvanceOrFinish("Đoán các loại xe", 1050, vp);
+  } else {
+    d.roundWrong = true;
+    if(!d.wrongPicks.includes(vid)) d.wrongPicks.push(vid);
+    if(el){ el.classList.add("is-wrong"); el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake"); }
+    playSfx("bad");
+    voicePlay(["this_is_item", "veh_" + vid, "find_item", "veh_" + d.target.id]);
+  }
+}
+
+/* --- Game: Nhận diện 10 Màu sắc --- */
+function mamColorTap(cid){
+  const m = S.mam; if(!m || m.id !== "color" || m.data.subMode !== "learn") return;
+  const c = MAM_COLORS.find(x => x.id === cid); if(!c) return;
+  const d = m.data;
+  d.cur = cid;
+  if(!d.heard.includes(cid)) d.heard.push(cid);
+  d.promptKeys = "col_" + cid;
+  playSfx("tap");
+  voicePlay("col_" + cid);
+  const hero = document.getElementById("mamColorHero");
+  if(hero){
+    hero.style.background = c.hex;
+    hero.style.borderBottomColor = c.sh;
+    hero.classList.toggle("is-white", c.id === "white");
+    hero.classList.toggle("is-black", c.id === "black");
+    hero.setAttribute("aria-label", c.name);
+    hero.setAttribute("onclick", `mamColorTap('${c.id}')`);
+  }
+  const pill = document.getElementById("mamColorPill");
+  if(pill) pill.textContent = c.name;
+  const grid = document.getElementById("mamColorGrid");
+  if(grid){
+    grid.querySelectorAll(".mam-color-tile").forEach(b => {
+      const id = b.dataset.cid;
+      b.classList.toggle("active", id === cid);
+      if(d.heard.includes(id) && !b.querySelector(".mam-heard-dot")){
+        b.insertAdjacentHTML("beforeend", `<span class="mam-heard-dot">${ico("check", 11)}</span>`);
+      }
+    });
+  }
+  const doneBtn = document.getElementById("mamColorDoneBtn");
+  if(doneBtn){
+    doneBtn.disabled = d.heard.length < 5;
+    doneBtn.style.opacity = d.heard.length < 5 ? "0.52" : "";
+    doneBtn.innerHTML = `${ico("star", 18)} Xong rồi! Nhận sao (${d.heard.length}/10)`;
+  }
+  const prog = document.getElementById("mamColorProg");
+  if(prog) prog.innerHTML = `Đã nghe <b>${d.heard.length}/10</b> màu ${d.heard.length<5?"(chạm ít nhất 5 màu để nhận sao nha!)":"— Bấm Xong rồi để nhận sao nào!"}`;
+  const bar = document.querySelector("#app .bar i");
+  if(bar) bar.style.width = Math.min(100, Math.round((d.heard.length / 10) * 100)) + "%";
+}
+function mamColorLearnFinish(){
+  const m = S.mam; if(!m || m.id !== "color" || m.busy) return;
+  const cnt = m.data.heard.length;
+  if(cnt < 5) return;
+  m.busy = true;
+  finishMamGame("Học màu sắc", cnt, 10);
+}
+function mamColorPick(cid, el){
+  const m = S.mam; if(!m || m.id !== "color" || m.data.subMode !== "quiz" || m.busy) return;
+  const d = m.data;
+  if(cid === d.target.id){
+    m.busy = true;
+    if(!d.roundWrong) d.firstTry++;
+    d.rightPick = cid;
+    if(el){
+      el.classList.remove("is-wrong");
+      el.classList.add("is-right");
+      if(!el.querySelector(".mam-opt-chk")) el.insertAdjacentHTML("beforeend", `<span class="mam-opt-chk">${ico("check", 15)}</span>`);
+    }
+    playSfx("ok");
+    burstConfetti(22);
+    const vp = voicePlay(["correct", "col_" + d.target.id]);
+    mamAdvanceOrFinish("Đố màu sắc", 950, vp);
+  } else {
+    d.roundWrong = true;
+    if(!d.wrongPicks.includes(cid)) d.wrongPicks.push(cid);
+    if(el){ el.classList.add("is-wrong"); el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake"); }
+    playSfx("bad");
+    voicePlay(["this_is_item", "col_" + cid, "find_item", "col_" + d.target.id]);
+  }
+}
+
+/* --- Game: Nhận diện 8 Hình khối --- */
+function mamShapeTap(sid){
+  const m = S.mam; if(!m || m.id !== "shape" || m.data.subMode !== "learn") return;
+  const s = MAM_SHAPES.find(x => x.id === sid); if(!s) return;
+  const d = m.data;
+  d.cur = sid;
+  if(!d.heard.includes(sid)) d.heard.push(sid);
+  d.promptKeys = "shp_" + sid;
+  playSfx("tap");
+  voicePlay("shp_" + sid);
+  const hero = document.getElementById("mamShapeHero");
+  if(hero){
+    hero.setAttribute("aria-label", s.name);
+    hero.setAttribute("onclick", `mamShapeTap('${s.id}')`);
+  }
+  const svgBox = document.getElementById("mamShapeHeroSvg");
+  if(svgBox) svgBox.innerHTML = renderShapeSvg(s.id, s.fill, s.stroke, 120);
+  const wEl = document.getElementById("mamShapeWord");
+  if(wEl) wEl.innerHTML = `${ico("volOn", 16)} ${esc(s.name)}`;
+  const grid = document.getElementById("mamShapeGrid");
+  if(grid){
+    grid.querySelectorAll(".mam-shape-tile").forEach(b => {
+      const id = b.dataset.sid;
+      b.classList.toggle("active", id === sid);
+      if(d.heard.includes(id) && !b.querySelector(".mam-heard-dot")){
+        b.insertAdjacentHTML("beforeend", `<span class="mam-heard-dot">${ico("check", 11)}</span>`);
+      }
+    });
+  }
+  const doneBtn = document.getElementById("mamShapeDoneBtn");
+  if(doneBtn){
+    doneBtn.disabled = d.heard.length < 5;
+    doneBtn.style.opacity = d.heard.length < 5 ? "0.52" : "";
+    doneBtn.innerHTML = `${ico("star", 18)} Xong rồi! Nhận sao (${d.heard.length}/8)`;
+  }
+  const prog = document.getElementById("mamShapeProg");
+  if(prog) prog.innerHTML = `Đã nghe <b>${d.heard.length}/8</b> hình ${d.heard.length<5?"(chạm ít nhất 5 hình để nhận sao nha!)":"— Bấm Xong rồi để nhận sao nào!"}`;
+  const bar = document.querySelector("#app .bar i");
+  if(bar) bar.style.width = Math.min(100, Math.round((d.heard.length / 8) * 100)) + "%";
+}
+function mamShapeLearnFinish(){
+  const m = S.mam; if(!m || m.id !== "shape" || m.busy) return;
+  const cnt = m.data.heard.length;
+  if(cnt < 5) return;
+  m.busy = true;
+  finishMamGame("Học hình khối", cnt, 8);
+}
+function mamShapePick(sid, el){
+  const m = S.mam; if(!m || m.id !== "shape" || m.data.subMode !== "quiz" || m.busy) return;
+  const d = m.data;
+  if(sid === d.target.id){
+    m.busy = true;
+    if(!d.roundWrong) d.firstTry++;
+    d.rightPick = sid;
+    if(el){
+      el.classList.remove("is-wrong");
+      el.classList.add("is-right");
+      if(!el.querySelector(".mam-opt-chk")) el.insertAdjacentHTML("beforeend", `<span class="mam-opt-chk">${ico("check", 15)}</span>`);
+    }
+    playSfx("ok");
+    burstConfetti(22);
+    const vp = voicePlay(["correct", "shp_" + d.target.id]);
+    mamAdvanceOrFinish("Đố hình khối", 950, vp);
+  } else {
+    d.roundWrong = true;
+    if(!d.wrongPicks.includes(sid)) d.wrongPicks.push(sid);
+    if(el){ el.classList.add("is-wrong"); el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake"); }
+    playSfx("bad");
+    voicePlay(["this_is_item", "shp_" + sid, "find_item", "shp_" + d.target.id]);
   }
 }
 function exitMamGame(){

@@ -1,5 +1,5 @@
 /* ===== MATOGETHER PWA SERVICE WORKER ===== */
-const CACHE_NAME = "matogether-v15";
+const CACHE_NAME = "matogether-v16";
 
 const CORE_ASSETS = [
   "./",
@@ -45,6 +45,10 @@ self.addEventListener("activate", (event) => {
 
 function isAudioAsset(pathname) {
   return /\/audio\/[^/]+\.mp3$/i.test(pathname);
+}
+
+function isVehicleImageAsset(pathname) {
+  return /\/img\/vehicles\/[^/]+$/i.test(pathname);
 }
 
 function isNetworkFirstAsset(req, pathname) {
@@ -103,8 +107,8 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // 1. Cache-First for ./audio/*.mp3 (cached dynamically on first play for instant & offline replay)
-  if (isAudioAsset(url.pathname)) {
+  // 1. Cache-First for ./audio/*.mp3 and ./img/vehicles/* (cached on first load when response.ok)
+  if (isAudioAsset(url.pathname) || isVehicleImageAsset(url.pathname)) {
     event.respondWith(cacheFirst(req));
     return;
   }

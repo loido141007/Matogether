@@ -1,5 +1,5 @@
 /* ===== MATOGETHER PWA SERVICE WORKER ===== */
-const CACHE_NAME = "matogether-v16";
+const CACHE_NAME = "matogether-v17";
 
 const CORE_ASSETS = [
   "./",

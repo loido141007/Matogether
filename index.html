@@ -4683,7 +4683,7 @@ const MAM_VEHICLES = [
   { id: "container",    name: "Xe container",   group: "road" },
   { id: "xe_khach",     name: "Xe khách",       group: "road" },
   { id: "ban_tai",      name: "Xe bán tải",     group: "road" }
-].map(v => Object.assign(v, { img: "img/vehicles/" + v.id + ".png" }));
+].map(v => Object.assign(v, { img: "img/vehicles/" + v.id + ".jpg" }));
 
 function mamVehGroupName(gid){
   const g = MAM_VEHICLE_GROUPS.find(x => x.id === gid);
@@ -4699,7 +4699,7 @@ function mamVehImgErr(img){
   if(box) box.classList.add("is-miss");
 }
 function renderVehImgBox(v, isHero = false, hideAltName = false){
-  const fname = v.id + ".png";
+  const fname = v.id + ".jpg";
   return `<div class="mam-veh-imgbox ${isHero ? "is-hero" : ""}">
     <img src="${v.img}" alt="${hideAltName ? "Hình xe" : esc(v.name)}" loading="lazy" decoding="async" onerror="mamVehImgErr(this)">
     <div class="mam-veh-miss"><span>Thiếu ảnh</span><code>${esc(fname)}</code></div>
@@ -4785,7 +4785,7 @@ V.home=()=>{
           <div class="mam-card-wrap span-2">
             <button type="button" class="mam-game-card mc-world-vehicle is-wide" onclick="openMamGame('vehicle')">
               <span class="mam-veh-thumb-wrap" aria-hidden="true">
-                <img src="img/vehicles/cuu_hoa.png" alt="" loading="lazy" decoding="async" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='inline-flex'">
+                <img src="img/vehicles/cuu_hoa.jpg" alt="" loading="lazy" decoding="async" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='inline-flex'">
                 <span style="display:none;align-items:center;justify-content:center">${VEHICLE_CARD_SVG}</span>
               </span>
               <span style="display:flex;flex-direction:column;gap:2px;min-width:0">

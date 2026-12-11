@@ -1218,91 +1218,344 @@ body.has-nav #app {
   justify-content: center;
 }
 
-/* Game 6: Đoàn tàu số */
-.mam-train-wrap {
-  overflow: hidden;
-  padding: 18px 8px 14px;
-  border-radius: 18px;
-  background: var(--card-soft);
-  border: 1.5px solid var(--bd);
-  margin: 10px 0 6px;
+/* Game 6: Đoàn tàu số (5-6 toa + sân khấu đường ray + 4 pha 60fps) */
+.mam-train-card {
+  padding: 14px 10px 14px;
 }
-.mam-train-track {
+.mam-train-stage {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  border: 1.5px solid var(--bd);
+  margin: 10px 0 4px;
+  padding: 26px 8px 22px;
+  background: linear-gradient(180deg, #DCF2FF 0%, #F2FAFF 62%, #E5F6E4 100%);
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.04);
+}
+:root[data-theme="dark"] .mam-train-stage {
+  background: linear-gradient(180deg, #1B2440 0%, #242F52 62%, #1E3538 100%);
+  box-shadow: inset 0 -2px 0 rgba(255, 255, 255, 0.05);
+}
+.mam-train-cloud {
+  position: absolute;
+  top: 10px;
+  width: 44px;
+  height: 15px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  pointer-events: none;
+}
+.mam-train-cloud::before,
+.mam-train-cloud::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: inherit;
+}
+.mam-train-cloud::before {
+  width: 18px;
+  height: 18px;
+  top: -7px;
+  left: 7px;
+}
+.mam-train-cloud::after {
+  width: 14px;
+  height: 14px;
+  top: -5px;
+  right: 8px;
+}
+.mam-train-cloud.c1 { left: 10%; opacity: 0.85; }
+.mam-train-cloud.c2 { right: 12%; top: 14px; transform: scale(0.82); opacity: 0.7; }
+:root[data-theme="dark"] .mam-train-cloud {
+  background: rgba(164, 182, 232, 0.16);
+}
+.mam-train-rails {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 8px;
+  height: 12px;
+  pointer-events: none;
+}
+.mam-train-rails::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 1px;
+  height: 3.5px;
+  background: #8B7D74;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.mam-train-rails::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 4.5px;
+  height: 7px;
+  background: repeating-linear-gradient(
+    90deg,
+    #A67B5B 0 9px,
+    transparent 9px 19px
+  );
+}
+:root[data-theme="dark"] .mam-train-rails::before {
+  background: #9B90B8;
+  box-shadow: none;
+}
+:root[data-theme="dark"] .mam-train-rails::after {
+  background: repeating-linear-gradient(
+    90deg,
+    #6B5A78 0 9px,
+    transparent 9px 19px
+  );
+}
+
+.mam-train-consist {
+  position: relative;
+  z-index: 2;
   display: flex;
   align-items: flex-end;
   justify-content: center;
   gap: 5px;
-  padding-bottom: 10px;
-  border-bottom: 3px dashed var(--bd-strong);
-  transition: transform 0.6s ease-in;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
 }
-@keyframes mamTrainChug {
-  0% { transform: translateX(0); }
-  20% { transform: translateX(-4px) translateY(-2px); }
-  100% { transform: translateX(36px); }
+.mam-train-consist.cars-6 {
+  gap: 4px;
 }
-.mam-train-track.train-go {
-  animation: mamTrainChug 0.85s ease-in-out forwards;
+
+/* 4-Phase 60fps GPU-only Animations (transform & opacity only) */
+@keyframes mamTrainEnter {
+  0%   { transform: translate3d(118%, 0, 0); }
+  100% { transform: translate3d(0, 0, 0); }
 }
+@keyframes mamTrainIdle {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50%      { transform: translate3d(0, -1.5px, 0); }
+}
+@keyframes mamTrainDepart {
+  0%   { transform: translate3d(0, 0, 0); }
+  14%  { transform: translate3d(3%, 0, 0); }
+  100% { transform: translate3d(-125%, 0, 0); }
+}
+@keyframes mamWheelSpin {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(-360deg); }
+}
+@keyframes mamSmokePuff {
+  0%   { transform: translate3d(0, 0, 0) scale(0.45); opacity: 0; }
+  22%  { opacity: 0.85; }
+  100% { transform: translate3d(16px, -24px, 0) scale(1.35); opacity: 0; }
+}
+@keyframes mamCarPop {
+  0%   { transform: scale(0.75); }
+  50%  { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+@keyframes mamMissGlow {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%      { transform: scale(1.04); opacity: 0.86; }
+}
+
+.mam-train-consist.train-enter {
+  animation: mamTrainEnter 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.mam-train-consist.train-idle {
+  animation: mamTrainIdle 1.15s ease-in-out infinite;
+}
+.mam-train-consist.train-depart {
+  animation: mamTrainDepart 0.85s cubic-bezier(0.55, 0.05, 0.85, 0.25) forwards;
+}
+
 .mam-train-loco {
-  width: 46px;
+  width: 48px;
   height: 54px;
-  flex-shrink: 0;
+  flex: 0 0 48px;
   position: relative;
   display: flex;
   align-items: flex-end;
   justify-content: center;
 }
+.mam-train-consist.cars-6 .mam-train-loco {
+  width: 44px;
+  height: 50px;
+  flex: 0 0 44px;
+}
+.mam-train-loco svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+.train-smoke {
+  position: absolute;
+  top: -6px;
+  left: 8px;
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+}
+.train-smoke span {
+  position: absolute;
+  left: 2px;
+  top: 6px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(180, 196, 214, 0.45);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: mamSmokePuff 1.5s ease-out infinite;
+}
+.train-smoke span:nth-child(2) {
+  width: 8px;
+  height: 8px;
+  animation-delay: 0.5s;
+}
+.train-smoke span:nth-child(3) {
+  width: 11px;
+  height: 11px;
+  animation-delay: 1s;
+}
+:root[data-theme="dark"] .train-smoke span {
+  background: rgba(226, 232, 255, 0.72);
+  border-color: rgba(148, 163, 210, 0.35);
+}
+.mam-train-consist.train-enter .train-smoke span {
+  animation-duration: 0.95s;
+}
+.mam-train-consist.train-depart .train-smoke span {
+  animation-duration: 0.52s;
+}
+.mam-train-consist.train-depart .train-smoke span:nth-child(2) {
+  animation-delay: 0.16s;
+}
+.mam-train-consist.train-depart .train-smoke span:nth-child(3) {
+  animation-delay: 0.32s;
+}
+
 .mam-train-car {
   flex: 1 1 0;
   min-width: 0;
-  max-width: 66px;
-  height: 54px;
-  border-radius: 14px;
+  max-width: 56px;
+  height: 48px;
+  border-radius: 12px;
   background: var(--card);
   border: 2px solid var(--bd-strong);
+  border-top: 5px solid #4DA6FF;
   color: var(--tx);
   font-family: var(--font-display);
-  font-size: 26px;
+  font-size: 22px;
   font-weight: 800;
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
+  margin-bottom: 3px;
+}
+.mam-train-car:nth-child(even) {
+  border-top-color: #FFB800;
+}
+.mam-train-car:nth-child(3n) {
+  border-top-color: #9B78FF;
+}
+.mam-train-consist.cars-6 .mam-train-car {
+  max-width: 48px;
+  height: 44px;
+  border-radius: 10px;
+  font-size: 19px;
 }
 .mam-train-car::before {
   content: "";
   position: absolute;
   left: -6px;
-  top: 52%;
+  top: 54%;
   width: 6px;
   height: 4px;
   background: var(--bd-strong);
   border-radius: 2px;
 }
-.mam-train-car::after {
+.mam-train-consist.cars-6 .mam-train-car::before {
+  left: -5px;
+  width: 5px;
+}
+.car-num {
+  display: inline-block;
+  line-height: 1;
+}
+.car-wheels {
+  position: absolute;
+  left: 5px;
+  right: 5px;
+  bottom: -8px;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.mam-train-consist.cars-6 .car-wheels {
+  left: 3px;
+  right: 3px;
+}
+.train-wheel {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #4A3B32;
+  border: 2px solid #2C221D;
+  position: relative;
+  will-change: transform;
+}
+.train-wheel::after {
   content: "";
   position: absolute;
-  bottom: -7px;
-  left: 10px;
-  right: 10px;
-  height: 8px;
-  background: radial-gradient(circle at 6px 4px, #5A4B42 4px, transparent 4.5px),
-              radial-gradient(circle at calc(100% - 6px) 4px, #5A4B42 4px, transparent 4.5px);
+  inset: 2px;
+  border-radius: 50%;
+  border: 1.5px dashed #FFE066;
 }
-:root[data-theme="dark"] .mam-train-car::after {
-  background: radial-gradient(circle at 6px 4px, #9B8EB5 4px, transparent 4.5px),
-              radial-gradient(circle at calc(100% - 6px) 4px, #9B8EB5 4px, transparent 4.5px);
+.mam-train-consist.cars-6 .train-wheel {
+  width: 10px;
+  height: 10px;
 }
+:root[data-theme="dark"] .train-wheel {
+  background: #8B7FA8;
+  border-color: #D8D0EC;
+}
+.mam-train-loco .loco-wheel {
+  transform-box: fill-box;
+  transform-origin: center;
+  will-change: transform;
+}
+.mam-train-consist.train-enter .train-wheel,
+.mam-train-consist.train-enter .loco-wheel {
+  animation: mamWheelSpin 0.52s linear infinite;
+}
+.mam-train-consist.train-depart .train-wheel,
+.mam-train-consist.train-depart .loco-wheel {
+  animation: mamWheelSpin 0.22s linear infinite;
+}
+
 .mam-train-car.missing {
   background: var(--brand-soft);
   border: 2px dashed var(--brand);
+  border-top: 5px dashed var(--brand);
   color: var(--brand);
+  animation: mamMissGlow 1.3s ease-in-out infinite;
+}
+.mam-train-car.missing.shake {
+  animation: shake 0.35s ease;
 }
 .mam-train-car.solved {
   background: var(--mint-soft);
   border: 2px solid var(--mint);
+  border-top: 5px solid var(--mint);
   color: var(--ok);
+  animation: none;
+}
+.mam-train-car.train-snap .car-num {
+  animation: mamCarPop 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 /* ===== LỚP MẦM: HUB 2 NHÓM + MÀU SẮC & HÌNH KHỐI ===== */
@@ -4719,7 +4972,7 @@ V.home=()=>{
   const x=P0[S.pid], p=prof();
   const hasCheerToday = p.cheer && p.cheer.date === today() && S.cheerSeenDate !== today();
 
-  if(x.grade === 0) mamPreloadVoice();
+  if(x.grade === 0){ mamPreloadVoice(); loadMamBank(); }
   if(x.grade === 0 && !S.mamCustomList){
     const customMamQs = Q.filter(q => q.grade === 0 && q.mode !== "kiemtra");
     const isSleepy = hungry(p);
@@ -5298,13 +5551,17 @@ V.mam=()=>{
       <p class="mut" style="text-align:center;font-size:13px;margin:4px 0 0">Lượt ${m.step + 1}/${m.total} · Chạm đúng 2 quả bong bóng mang số <b>${d.target}</b>!</p>`;
   } else if(m.id === "match"){
     const item = d.item || MAM_ITEMS[0];
+    const emojiMap = d.emojiMap || {};
     const matched = d.matched || [];
-    const renderVis = v => v === 0
-      ? `<span style="font-size:20px">🧺</span><span class="mut" style="font-size:12px">0 (trống)</span>`
-      : `<div class="mam-match-emojis">${Array.from({length: v}, () => `<span>${item.e}</span>`).join("")}</div>`;
+    const renderVis = v => {
+      const em = emojiMap[v] || item.e;
+      return v === 0
+        ? `<span style="font-size:20px">🧺</span><span class="mut" style="font-size:12px">0 (trống)</span>`
+        : `<div class="mam-match-emojis">${Array.from({length: v}, () => `<span>${em}</span>`).join("")}</div>`;
+    };
     bodyHtml = `
       <div class="card" style="padding:10px 14px;margin:8px 0 6px;text-align:center">
-        <div style="font-weight:800;font-size:15px">Lượt ${m.step + 1}/${m.total} · Nối số với nhóm ${esc(item.name)}</div>
+        <div style="font-weight:800;font-size:15px">Lượt ${m.step + 1}/${m.total} · Nối số với nhóm hình đúng</div>
         <div class="mut" style="font-size:12.5px">Chạm 1 ô bên trái rồi chạm ô đúng bên phải (hoặc ngược lại)</div>
       </div>
       <div class="mam-match-grid pop-in">
@@ -5330,27 +5587,38 @@ V.mam=()=>{
         </div>
       </div>`;
   } else if(m.id === "train"){
-    const seq = d.seq || [1,2,3,4];
+    const seq = d.seq || [1,2,3,4,5];
     const wrong = d.wrongPicks || [];
+    const carLenCls = seq.length >= 6 ? "cars-6" : "cars-5";
+    const phaseCls = d.trainPhase || "train-enter";
     bodyHtml = `
-      <div class="card mam-stage-card pop-in">
-        <div class="mut" style="font-size:13.5px">Lượt ${m.step + 1}/${m.total} · Tìm toa số còn thiếu</div>
-        <div class="mam-train-wrap">
-          <div class="mam-train-track ${d.solved?"train-go":""}" id="mamTrainTrack">
-            <div class="mam-train-loco">${TRAIN_LOCO_SVG}</div>
+      <div class="card mam-stage-card mam-train-card pop-in">
+        <div class="mut" style="font-size:13.5px">Lượt ${m.step + 1}/${m.total} · Tìm toa số còn thiếu (${seq.length} toa)</div>
+        <div class="mam-train-stage">
+          <div class="mam-train-cloud c1" aria-hidden="true"></div>
+          <div class="mam-train-cloud c2" aria-hidden="true"></div>
+          <div class="mam-train-consist ${carLenCls} ${phaseCls}" id="mamTrainConsist">
+            <div class="mam-train-loco">
+              <div class="train-smoke" aria-hidden="true"><span></span><span></span><span></span></div>
+              ${TRAIN_LOCO_SVG}
+            </div>
             ${seq.map((v, i) => {
               const isMiss = i === d.missIdx;
-              const cls = isMiss ? (d.solved ? "solved" : "missing") : "";
+              const cls = isMiss ? (d.solved ? "solved train-snap" : "missing") : "";
               const txt = isMiss ? (d.solved ? v : "?") : v;
-              return `<div class="mam-train-car ${cls}" ${isMiss?'id="mamTrainMissCar"':""}>${txt}</div>`;
+              return `<div class="mam-train-car ${cls}" ${isMiss?'id="mamTrainMissCar"':""}>
+                <span class="car-num">${txt}</span>
+                <span class="car-wheels" aria-hidden="true"><span class="train-wheel"></span><span class="train-wheel"></span></span>
+              </div>`;
             }).join("")}
           </div>
+          <div class="mam-train-rails" aria-hidden="true"></div>
         </div>
       </div>
       <div class="mam-opt-row">
         ${(d.opts || []).map(v => {
           const cls = (d.solved && v === d.ans) ? "is-right" : (wrong.includes(v) ? "is-wrong" : "");
-          return `<button type="button" class="mam-num-opt ${cls}" data-val="${v}" onclick="mamTrainPick(${v},this)">${v}</button>`;
+          return `<button type="button" class="mam-num-opt ${cls}" style="min-height:78px" data-val="${v}" onclick="mamTrainPick(${v},this)">${v}</button>`;
         }).join("")}
       </div>`;
   } else if(m.id === "color"){
@@ -6886,16 +7154,87 @@ const MAM_ITEMS = [
   { e: "🦆", name: "chú vịt" },
   { e: "🍪", name: "chiếc bánh quy" }
 ];
-const TRAIN_LOCO_SVG = `<svg viewBox="0 0 56 60" width="46" height="54" aria-hidden="true">
-  <rect x="8" y="14" width="12" height="16" rx="4" fill="#FF7648" stroke="#4A3B32" stroke-width="3.2"/>
-  <path d="M22 10 H48 C51 10 53 12 53 15 V46 H6 V30 C6 26 9 24 13 24 H22 Z" fill="#FF7648" stroke="#4A3B32" stroke-width="3.2" stroke-linejoin="round"/>
-  <rect x="28" y="16" width="17" height="13" rx="4" fill="#E3F5FF" stroke="#4A3B32" stroke-width="2.8"/>
-  <circle cx="11" cy="36" r="3.5" fill="#FFE066"/>
-  <circle cx="18" cy="50" r="6.5" fill="#5A4B42" stroke="#4A3B32" stroke-width="2.5"/>
-  <circle cx="18" cy="50" r="2.2" fill="#FFF"/>
-  <circle cx="40" cy="50" r="6.5" fill="#5A4B42" stroke="#4A3B32" stroke-width="2.5"/>
-  <circle cx="40" cy="50" r="2.2" fill="#FFF"/>
+const MAM_EMOJI_NAMES = {
+  "🍎": "quả táo", "🍓": "quả dâu", "🐟": "chú cá", "🐥": "chú gà con",
+  "🦆": "chú vịt", "⭐": "ngôi sao", "🎈": "quả bóng bay", "🍪": "chiếc bánh quy",
+  "🍌": "quả chuối", "🦋": "chú bướm", "🌸": "bông hoa", "🍦": "que kem",
+  "🐻": "chú gấu", "⚽": "quả bóng", "🍬": "viên kẹo"
+};
+const TRAIN_LOCO_SVG = `<svg viewBox="0 0 60 62" aria-hidden="true">
+  <rect x="9" y="10" width="11" height="16" rx="3.5" fill="#FF7648" stroke="#4A3B32" stroke-width="3"/>
+  <rect x="7" y="8" width="15" height="5" rx="2.5" fill="#FFE066" stroke="#4A3B32" stroke-width="2.4"/>
+  <path d="M22 12 H50 C53 12 55 14 55 17 V47 H7 V31 C7 27 10 25 14 25 H22 Z" fill="#FF7648" stroke="#4A3B32" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="28" y="18" width="18" height="13" rx="4" fill="#E3F5FF" stroke="#4A3B32" stroke-width="2.6"/>
+  <circle cx="9.5" cy="35" r="3.6" fill="#FFE066" stroke="#4A3B32" stroke-width="1.8"/>
+  <polygon points="7,47 2,47 7,41" fill="#4A3B32"/>
+  <g class="loco-wheel">
+    <circle cx="19" cy="51" r="7" fill="#4A3B32" stroke="#2C221D" stroke-width="2.2"/>
+    <circle cx="19" cy="51" r="2.8" fill="#FFE066"/>
+    <line x1="19" y1="45" x2="19" y2="57" stroke="#FFE066" stroke-width="1.4"/>
+  </g>
+  <g class="loco-wheel">
+    <circle cx="42" cy="51" r="7" fill="#4A3B32" stroke="#2C221D" stroke-width="2.2"/>
+    <circle cx="42" cy="51" r="2.8" fill="#FFE066"/>
+    <line x1="42" y1="45" x2="42" y2="57" stroke="#FFE066" stroke-width="1.4"/>
+  </g>
 </svg>`;
+
+/* ===== MAM QUESTION BANK LOADER & NON-REPEATING DECK ===== */
+let MAM_BANK = null;
+let MAM_BANK_PROMISE = null;
+const MAM_DECK = { listen: [], count: [], bubble: [], match: [], train: [] };
+const MAM_BANK_GAMES = ["listen", "count", "bubble", "match", "train"];
+let mamOpenSeq = 0;
+
+function isValidMamBank(obj){
+  if(!obj || typeof obj !== "object") return false;
+  return MAM_BANK_GAMES.every(k => Array.isArray(obj[k]) && obj[k].length > 0);
+}
+function loadMamBank(){
+  if(MAM_BANK) return Promise.resolve(MAM_BANK);
+  if(MAM_BANK_PROMISE) return MAM_BANK_PROMISE;
+  MAM_BANK_PROMISE = fetch("mam_bank.json")
+    .then(res => {
+      if(!res.ok) throw new Error("HTTP " + res.status);
+      return res.json();
+    })
+    .then(json => {
+      if(!isValidMamBank(json)) throw new Error("Invalid mam_bank.json structure");
+      MAM_BANK = json;
+      return MAM_BANK;
+    })
+    .catch(err => {
+      console.warn("[MAM_BANK] Không tải được mam_bank.json, dùng bộ sinh dự phòng:", err && err.message ? err.message : err);
+      MAM_BANK_PROMISE = null;
+      return null;
+    });
+  return MAM_BANK_PROMISE;
+}
+function mamDrawFromBank(gameId, count){
+  if(!MAM_BANK || !Array.isArray(MAM_BANK[gameId]) || !MAM_BANK[gameId].length) return null;
+  const src = MAM_BANK[gameId];
+  const n = src.length;
+  let deck = MAM_DECK[gameId] || [];
+  if(deck.length < count){
+    const remainSet = new Set(deck);
+    const rest = [];
+    for(let i = 0; i < n; i++){ if(!remainSet.has(i)) rest.push(i); }
+    deck = deck.concat(shuf(rest));
+  }
+  const pickedIdx = deck.splice(0, Math.min(count, deck.length));
+  MAM_DECK[gameId] = deck;
+  return pickedIdx.map(i => src[i]);
+}
+function mamScheduleTrainIdle(){
+  const stepSnap = S.mam ? S.mam.step : -1;
+  mamLater(() => {
+    const m = S.mam;
+    if(!m || m.id !== "train" || m.step !== stepSnap || m.data.solved) return;
+    m.data.trainPhase = "train-idle";
+    const c = document.getElementById("mamTrainConsist");
+    if(c){ c.classList.remove("train-enter"); c.classList.add("train-idle"); }
+  }, 700);
+}
 
 let mamTimers = [];
 function mamLater(fn, ms){
@@ -6932,33 +7271,53 @@ function mamSetupRound(m){
     d.auto = false;
     d.promptKeys = "game_learn";
   } else if(m.id === "listen"){
-    const target = d.queue[m.step];
-    d.target = target;
-    d.opts = mamChoices(target, 0, 10, false);
+    const q = d.bankItems && d.bankItems[m.step];
+    if(q && typeof q.target === "number" && Array.isArray(q.choices) && q.choices.length === 3){
+      d.target = q.target;
+      d.opts = shuf(q.choices.slice());
+    } else {
+      const target = d.queue[m.step];
+      d.target = target;
+      d.opts = mamChoices(target, 0, 10, false);
+    }
     d.wrongPicks = [];
     d.rightPick = null;
     d.roundWrong = false;
-    d.promptKeys = ["find", String(target)];
+    d.promptKeys = ["find", String(d.target)];
   } else if(m.id === "count"){
-    const target = d.queue[m.step];
-    const item = d.items[m.step % d.items.length];
-    d.target = target;
-    d.item = item;
-    d.counted = Array(target).fill(0);
+    const q = d.bankItems && d.bankItems[m.step];
+    if(q && typeof q.n === "number" && q.emoji && Array.isArray(q.choices) && q.choices.length === 3){
+      d.target = q.n;
+      d.item = { e: q.emoji, name: MAM_EMOJI_NAMES[q.emoji] || "hình" };
+      d.opts = shuf(q.choices.slice());
+    } else {
+      const target = d.queue[m.step];
+      const item = d.items[m.step % d.items.length];
+      d.target = target;
+      d.item = item;
+      d.opts = mamChoices(target, 0, 10, true);
+    }
+    d.counted = Array(d.target).fill(0);
     d.countNum = 0;
-    d.opts = mamChoices(target, 0, 10, true);
     d.wrongPicks = [];
     d.rightPick = null;
     d.roundWrong = false;
     d.promptKeys = "count_prompt";
   } else if(m.id === "bubble"){
-    const target = d.queue[m.step];
+    const q = d.bankItems && d.bankItems[m.step];
+    let target, vals;
+    if(q && typeof q.target === "number" && Array.isArray(q.bubbles) && q.bubbles.length === 6){
+      target = q.target;
+      vals = shuf(q.bubbles.slice());
+    } else {
+      target = d.queue[m.step];
+      const pool = [];
+      for(let v = 0; v <= 10; v++){ if(v !== target) pool.push(v); }
+      vals = shuf([target, target, ...shuf(pool).slice(0, 4)]);
+    }
     d.target = target;
     d.found = 0;
     d.roundWrong = false;
-    const pool = [];
-    for(let v = 0; v <= 10; v++){ if(v !== target) pool.push(v); }
-    const vals = shuf([target, target, ...shuf(pool).slice(0, 4)]);
     const slots = [
       { x: 6,  y: 18 }, { x: 39, y: 28 }, { x: 72, y: 16 },
       { x: 10, y: 174 }, { x: 42, y: 192 }, { x: 70, y: 170 }
@@ -6975,28 +7334,52 @@ function mamSetupRound(m){
     }));
     d.promptKeys = ["bubble", String(target)];
   } else if(m.id === "match"){
-    const item = d.items[m.step % d.items.length];
-    const pairs = shuf([0,1,2,3,4,5,6,7,8,9,10]).slice(0, 3);
-    d.item = item;
-    d.left = shuf(pairs.slice());
-    d.right = shuf(pairs.slice());
+    const q = d.bankItems && d.bankItems[m.step];
+    if(q && Array.isArray(q.pairs) && q.pairs.length === 3){
+      const nums = q.pairs.map(p => p.n);
+      const emap = {};
+      q.pairs.forEach(p => { emap[p.n] = p.emoji; });
+      d.item = { e: q.pairs[0].emoji, name: "hình" };
+      d.emojiMap = emap;
+      d.left = shuf(nums.slice());
+      d.right = shuf(nums.slice());
+    } else {
+      const item = d.items[m.step % d.items.length];
+      const pairs = shuf([0,1,2,3,4,5,6,7,8,9,10]).slice(0, 3);
+      const emap = {};
+      pairs.forEach(n => { emap[n] = item.e; });
+      d.item = item;
+      d.emojiMap = emap;
+      d.left = shuf(pairs.slice());
+      d.right = shuf(pairs.slice());
+    }
     d.matched = [];
     d.selSide = null;
     d.selVal = null;
     d.roundWrong = false;
     d.promptKeys = "match_prompt";
   } else if(m.id === "train"){
-    const s = d.starts[m.step];
-    const seq = [s, s + 1, s + 2, s + 3];
-    const missIdx = Math.floor(Math.random() * 4);
-    const ans = seq[missIdx];
-    d.seq = seq;
-    d.missIdx = missIdx;
-    d.ans = ans;
-    d.opts = mamChoices(ans, 0, 10, true);
+    const q = d.bankItems && d.bankItems[m.step];
+    if(q && Array.isArray(q.seq) && q.seq.length >= 5 && q.seq.length <= 6 && Array.isArray(q.choices) && q.choices.length === 3){
+      d.seq = q.seq.slice();
+      d.missIdx = Math.max(0, Math.min(d.seq.length - 1, q.hideIndex));
+      d.ans = d.seq[d.missIdx];
+      d.opts = shuf(q.choices.slice());
+    } else {
+      const len = (m.step % 2 === 0) ? 5 : 6;
+      const maxStart = 11 - len;
+      const s = Math.floor(Math.random() * (maxStart + 1));
+      const seq = Array.from({length: len}, (_, k) => s + k);
+      const missIdx = Math.floor(Math.random() * len);
+      d.seq = seq;
+      d.missIdx = missIdx;
+      d.ans = seq[missIdx];
+      d.opts = mamChoices(d.ans, 0, 10, true);
+    }
     d.wrongPicks = [];
     d.solved = false;
     d.roundWrong = false;
+    d.trainPhase = "train-enter";
     d.promptKeys = "train_prompt";
   } else if(m.id === "color"){
     if(d.subMode === "quiz"){
@@ -7132,29 +7515,41 @@ function openMamGame(id, subMode = "learn", skipIntro = false, cat = "all"){
     return;
   }
   const meta = MAM_GAMES.find(g => g.id === id) || MAM_GAMES[0];
-  const total = meta.id === "learn" ? 11 : (meta.id === "match" ? 4 : 5);
-  const data = { firstTry: 0 };
-  if(meta.id === "listen" || meta.id === "bubble"){
-    data.queue = shuf([0,1,2,3,4,5,6,7,8,9,10]).slice(0, total);
-  } else if(meta.id === "count"){
-    data.queue = shuf([1,2,3,4,5,6,7,8,9,10]).slice(0, total);
-    data.items = shuf(MAM_ITEMS.slice());
-  } else if(meta.id === "match"){
-    data.items = shuf(MAM_ITEMS.slice());
-  } else if(meta.id === "train"){
-    data.starts = shuf([0,1,2,3,4,5,6,7]).slice(0, total);
-  }
-  S.mam = { id: meta.id, title: meta.name, speak: meta.speak, step: 0, total, score: 0, done: false, busy: false, stars: 0, earn: false, t0: Date.now(), data };
-  mamSetupRound(S.mam);
-  S.view = "mam";
-  render();
-  const gameKey = "game_" + meta.id;
-  const pKeys = S.mam.data.promptKeys;
-  if(meta.id === "learn"){
-    voicePlay(gameKey);
+  const openTok = ++mamOpenSeq;
+  const startNumberGame = () => {
+    if(openTok !== mamOpenSeq) return;
+    const total = meta.id === "learn" ? 11 : (meta.id === "match" ? 4 : 5);
+    const data = { firstTry: 0 };
+    if(MAM_BANK_GAMES.includes(meta.id)){
+      const drawn = mamDrawFromBank(meta.id, total);
+      if(drawn && drawn.length === total) data.bankItems = drawn;
+    }
+    if(meta.id === "listen" || meta.id === "bubble"){
+      data.queue = shuf([0,1,2,3,4,5,6,7,8,9,10]).slice(0, total);
+    } else if(meta.id === "count"){
+      data.queue = shuf([1,2,3,4,5,6,7,8,9,10]).slice(0, total);
+      data.items = shuf(MAM_ITEMS.slice());
+    } else if(meta.id === "match"){
+      data.items = shuf(MAM_ITEMS.slice());
+    }
+    S.mam = { id: meta.id, title: meta.name, speak: meta.speak, step: 0, total, score: 0, done: false, busy: false, stars: 0, earn: false, t0: Date.now(), data };
+    mamSetupRound(S.mam);
+    S.view = "mam";
+    render();
+    if(meta.id === "train") mamScheduleTrainIdle();
+    const gameKey = "game_" + meta.id;
+    const pKeys = S.mam.data.promptKeys;
+    if(meta.id === "learn"){
+      voicePlay(gameKey);
+    } else {
+      const seq = [gameKey].concat(Array.isArray(pKeys) ? pKeys : [pKeys]);
+      voicePlay(seq);
+    }
+  };
+  if(MAM_BANK_GAMES.includes(meta.id) && !MAM_BANK){
+    loadMamBank().then(startNumberGame);
   } else {
-    const seq = [gameKey].concat(Array.isArray(pKeys) ? pKeys : [pKeys]);
-    voicePlay(seq);
+    startNumberGame();
   }
 }
 function mamSwitchSubMode(mode){
@@ -7398,6 +7793,7 @@ function mamShapePick(sid, el){
   }
 }
 function exitMamGame(){
+  mamOpenSeq++;
   playSfx("tap");
   clearMamTimers();
   S.mam = null;
@@ -7511,6 +7907,7 @@ function mamAdvanceOrFinish(title, delayMs = 950, voicePromise = null){
       m.step++;
       mamSetupRound(m);
       render(true);
+      if(m.id === "train") mamScheduleTrainIdle();
       voicePlay(m.data.promptKeys);
     } else {
       finishMamGame(title, m.data.firstTry || 0, m.total);
@@ -7696,7 +8093,7 @@ function mamMatchTap(side, val){
   else voicePlay("match_hint");
 }
 
-/* --- Game 6: Đoàn tàu số --- */
+/* --- Game 6: Đoàn tàu số (5-6 toa + 4 pha mượt 60fps) --- */
 function mamTrainPick(val, el){
   const m = S.mam; if(!m || m.id !== "train" || m.busy) return;
   const d = m.data;
@@ -7705,18 +8102,39 @@ function mamTrainPick(val, el){
     d.solved = true;
     if(!d.roundWrong) d.firstTry++;
     if(el){ el.classList.remove("is-wrong"); el.classList.add("is-right"); }
+    // Pha 3: Lắp toa đúng (.train-snap)
     const car = document.getElementById("mamTrainMissCar");
-    if(car){ car.textContent = val; car.classList.remove("missing"); car.classList.add("solved"); }
-    const track = document.getElementById("mamTrainTrack");
-    if(track) track.classList.add("train-go");
+    if(car){
+      const numEl = car.querySelector(".car-num");
+      if(numEl) numEl.textContent = val;
+      car.classList.remove("missing", "shake");
+      car.classList.add("solved", "train-snap");
+    }
     playSfx("ok");
-    burstConfetti(24);
+    burstConfetti(26);
     const vp = voicePlay(["train_go", String(d.ans)]);
-    mamAdvanceOrFinish("Đoàn tàu số", 960, vp);
+    // Pha 4: Sau 250ms, tàu tăng tốc chạy khuất sang mép trái (~850ms)
+    const snapStep = m.step;
+    mamLater(() => {
+      if(!S.mam || S.mam.id !== "train" || S.mam.step !== snapStep) return;
+      S.mam.data.trainPhase = "train-depart";
+      const c = document.getElementById("mamTrainConsist");
+      if(c){
+        c.classList.remove("train-enter", "train-idle");
+        void c.offsetWidth;
+        c.classList.add("train-depart");
+      }
+    }, 250);
+    mamAdvanceOrFinish("Đoàn tàu số", 1180, vp);
   } else {
     d.roundWrong = true;
     if(!d.wrongPicks.includes(val)) d.wrongPicks.push(val);
     if(el){ el.classList.add("is-wrong"); el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake"); }
+    const car = document.getElementById("mamTrainMissCar");
+    if(car){
+      car.classList.remove("shake"); void car.offsetWidth; car.classList.add("shake");
+      mamLater(() => { const c2 = document.getElementById("mamTrainMissCar"); if(c2) c2.classList.remove("shake"); }, 380);
+    }
     playSfx("bad");
     voicePlay("train_wrong");
   }

@@ -1148,12 +1148,12 @@ body.has-nav #app {
   animation: shake 0.35s ease;
 }
 
-/* Game 5: Ghép số & hình */
+/* Game 5: Ghép số & hình (5 cặp thẳng hàng, tối đa 2 hàng emoji) */
 .mam-match-grid {
   display: grid;
-  grid-template-columns: 1fr 1.25fr;
+  grid-template-columns: 0.78fr 1.45fr;
   gap: 10px;
-  margin-top: 10px;
+  margin-top: 8px;
 }
 .mam-match-col {
   display: flex;
@@ -1162,31 +1162,85 @@ body.has-nav #app {
 }
 .mam-match-card {
   width: 100%;
+  height: 82px;
   min-height: 82px;
-  padding: 8px 10px;
+  padding: 6px 10px;
   border-radius: 18px;
   background: var(--card);
   color: var(--tx);
   position: relative;
+  display: flex;
   flex-direction: column;
+  align-items: center;
+  justify-content: center;
   gap: 2px;
+  box-sizing: border-box;
+  overflow: hidden;
 }
 .mam-match-card.m-num {
   font-family: var(--font-display);
-  font-size: 38px;
+  font-size: 36px;
   font-weight: 800;
+  line-height: 1;
 }
 .mam-match-card.m-vis {
-  font-size: 22px;
-  line-height: 1.2;
+  font-size: 24px;
+  line-height: 1.15;
 }
 .mam-match-emojis {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: center;
-  gap: 2px 4px;
-  max-width: 146px;
+  gap: 3px;
+  font-size: 24px;
+  line-height: 1.15;
+}
+.mam-match-emojis.two-rows {
+  display: grid;
+  grid-template-columns: repeat(5, auto);
+  justify-content: center;
+  align-content: center;
+  gap: 3px;
+}
+.mam-match-zero {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.mam-match-zero .z-ico {
+  font-size: 24px;
+  line-height: 1;
+}
+.mam-match-zero .mut {
+  font-size: 13px;
+}
+@media (max-width: 480px) {
+  .mam-match-grid {
+    gap: 8px;
+    margin-top: 6px;
+  }
+  .mam-match-col {
+    gap: 8px;
+  }
+  .mam-match-card {
+    height: 74px;
+    min-height: 74px;
+    padding: 5px 8px;
+    border-radius: 16px;
+  }
+  .mam-match-card.m-num {
+    font-size: 32px;
+  }
+  .mam-match-card.m-vis,
+  .mam-match-emojis {
+    font-size: 21px;
+    line-height: 1.15;
+  }
+  .mam-match-zero .z-ico {
+    font-size: 22px;
+  }
 }
 .mam-match-card.selected {
   background: var(--brand-soft);
@@ -5555,14 +5609,13 @@ V.mam=()=>{
     const matched = d.matched || [];
     const renderVis = v => {
       const em = emojiMap[v] || item.e;
-      return v === 0
-        ? `<span style="font-size:20px">🧺</span><span class="mut" style="font-size:12px">0 (trống)</span>`
-        : `<div class="mam-match-emojis">${Array.from({length: v}, () => `<span>${em}</span>`).join("")}</div>`;
+      if(v === 0) return `<div class="mam-match-zero"><span class="z-ico">🧺</span><span class="mut">0 (trống)</span></div>`;
+      return `<div class="mam-match-emojis ${v > 5 ? "two-rows" : ""}">${Array.from({length: v}, () => `<span>${em}</span>`).join("")}</div>`;
     };
     bodyHtml = `
-      <div class="card" style="padding:10px 14px;margin:8px 0 6px;text-align:center">
-        <div style="font-weight:800;font-size:15px">Lượt ${m.step + 1}/${m.total} · Nối số với nhóm hình đúng</div>
-        <div class="mut" style="font-size:12.5px">Chạm 1 ô bên trái rồi chạm ô đúng bên phải (hoặc ngược lại)</div>
+      <div class="card" style="padding:8px 12px;margin:6px 0 6px;text-align:center">
+        <div style="font-weight:800;font-size:15px">Lượt ${m.step + 1}/${m.total} · Nối ${d.pairCount || 5} cặp số & hình</div>
+        <div class="mut" style="font-size:12px">Chạm 1 ô bên trái rồi chạm ô đúng bên phải (hoặc ngược lại)</div>
       </div>
       <div class="mam-match-grid pop-in">
         <div class="mam-match-col">
@@ -5626,7 +5679,7 @@ V.mam=()=>{
     const segHtml = `
       <div class="mam-seg" role="tablist" aria-label="Chế độ học màu sắc">
         <button type="button" role="tab" aria-selected="${subMode==="learn"}" class="mam-seg-btn ${subMode==="learn"?"active":""}" onclick="mamSwitchSubMode('learn')">Học màu</button>
-        <button type="button" role="tab" aria-selected="${subMode==="quiz"}" class="mam-seg-btn ${subMode==="quiz"?"active":""}" onclick="mamSwitchSubMode('quiz')">Chơi đố (5 lượt)</button>
+        <button type="button" role="tab" aria-selected="${subMode==="quiz"}" class="mam-seg-btn ${subMode==="quiz"?"active":""}" onclick="mamSwitchSubMode('quiz')">Chơi đố (${MAM_ROUNDS.color} lượt)</button>
       </div>`;
     if(subMode === "learn"){
       const cur = MAM_COLORS.find(c => c.id === d.cur) || MAM_COLORS[0];
@@ -5687,7 +5740,7 @@ V.mam=()=>{
     const segHtml = `
       <div class="mam-seg" role="tablist" aria-label="Chế độ học hình khối">
         <button type="button" role="tab" aria-selected="${subMode==="learn"}" class="mam-seg-btn ${subMode==="learn"?"active":""}" onclick="mamSwitchSubMode('learn')">Học hình</button>
-        <button type="button" role="tab" aria-selected="${subMode==="quiz"}" class="mam-seg-btn ${subMode==="quiz"?"active":""}" onclick="mamSwitchSubMode('quiz')">Chơi đố (5 lượt)</button>
+        <button type="button" role="tab" aria-selected="${subMode==="quiz"}" class="mam-seg-btn ${subMode==="quiz"?"active":""}" onclick="mamSwitchSubMode('quiz')">Chơi đố (${MAM_ROUNDS.shape} lượt)</button>
       </div>`;
     if(subMode === "learn"){
       const cur = MAM_SHAPES.find(s => s.id === d.cur) || MAM_SHAPES[0];
@@ -7143,7 +7196,17 @@ function setPet(t){
   showToast(`Chào mừng ${PET[t].n} về nhà! 🎉`);
 }
 
-/* ===== PRESCHOOL (LỚP MẦM) 6 MINI-GAMES ENGINE & REWARD SYSTEM ===== */
+/* ===== PRESCHOOL (LỚP MẦM) MINI-GAMES CONFIG, ENGINE & REWARD SYSTEM ===== */
+const MAM_ROUNDS = {
+  listen: 10,
+  count: 10,
+  bubble: 10,
+  match: 10,
+  train: 10,
+  color: 10,
+  shape: 10,
+  vehicle: 10
+};
 const MAM_ITEMS = [
   { e: "🍎", name: "quả táo" },
   { e: "🐥", name: "chú gà con" },
@@ -7183,8 +7246,33 @@ const TRAIN_LOCO_SVG = `<svg viewBox="0 0 60 62" aria-hidden="true">
 let MAM_BANK = null;
 let MAM_BANK_PROMISE = null;
 const MAM_DECK = { listen: [], count: [], bubble: [], match: [], train: [] };
+const MAM_LAST_PICK = {};
 const MAM_BANK_GAMES = ["listen", "count", "bubble", "match", "train"];
 let mamOpenSeq = 0;
+
+function buildShapeQuizQueue(rounds){
+  const out = [];
+  while(out.length < rounds){
+    const chunk = shuf(MAM_SHAPES.slice());
+    if(out.length && chunk.length > 1 && chunk[0].id === out[out.length - 1].id){
+      const swapIdx = 1 + Math.floor(Math.random() * (chunk.length - 1));
+      [chunk[0], chunk[swapIdx]] = [chunk[swapIdx], chunk[0]];
+    }
+    for(let i = 0; i < chunk.length && out.length < rounds; i++) out.push(chunk[i]);
+  }
+  return out;
+}
+function buildShapeRoundCols(rounds){
+  const out = [];
+  while(out.length < rounds){
+    const chunk = shuf(SHAPE_QUIZ_PALETTE.slice());
+    if(out.length && chunk.length > 1 && chunk[0].fill === out[out.length - 1].fill){
+      [chunk[0], chunk[1]] = [chunk[1], chunk[0]];
+    }
+    for(let i = 0; i < chunk.length && out.length < rounds; i++) out.push(chunk[i]);
+  }
+  return out;
+}
 
 function isValidMamBank(obj){
   if(!obj || typeof obj !== "object") return false;
@@ -7219,10 +7307,17 @@ function mamDrawFromBank(gameId, count){
     const remainSet = new Set(deck);
     const rest = [];
     for(let i = 0; i < n; i++){ if(!remainSet.has(i)) rest.push(i); }
-    deck = deck.concat(shuf(rest));
+    const fresh = shuf(rest);
+    const lastIdx = MAM_LAST_PICK[gameId];
+    if(!deck.length && fresh.length > 1 && fresh[0] === lastIdx){
+      const swapIdx = 1 + Math.floor(Math.random() * (fresh.length - 1));
+      [fresh[0], fresh[swapIdx]] = [fresh[swapIdx], fresh[0]];
+    }
+    deck = deck.concat(fresh);
   }
   const pickedIdx = deck.splice(0, Math.min(count, deck.length));
   MAM_DECK[gameId] = deck;
+  if(pickedIdx.length) MAM_LAST_PICK[gameId] = pickedIdx[pickedIdx.length - 1];
   return pickedIdx.map(i => src[i]);
 }
 function mamScheduleTrainIdle(){
@@ -7335,21 +7430,26 @@ function mamSetupRound(m){
     d.promptKeys = ["bubble", String(target)];
   } else if(m.id === "match"){
     const q = d.bankItems && d.bankItems[m.step];
-    if(q && Array.isArray(q.pairs) && q.pairs.length === 3){
+    if(q && Array.isArray(q.pairs) && q.pairs.length >= 3){
       const nums = q.pairs.map(p => p.n);
       const emap = {};
       q.pairs.forEach(p => { emap[p.n] = p.emoji; });
       d.item = { e: q.pairs[0].emoji, name: "hình" };
       d.emojiMap = emap;
+      d.pairCount = nums.length;
       d.left = shuf(nums.slice());
       d.right = shuf(nums.slice());
     } else {
-      const item = d.items[m.step % d.items.length];
-      const pairs = shuf([0,1,2,3,4,5,6,7,8,9,10]).slice(0, 3);
+      const small = shuf([0, 1, 2, 3]).slice(0, 2);
+      const med = shuf([4, 5, 6, 7]).slice(0, 2);
+      const large = shuf([8, 9, 10]).slice(0, 1);
+      const pairs = shuf(small.concat(med, large));
+      const ems = shuf(Object.keys(MAM_EMOJI_NAMES)).slice(0, 5);
       const emap = {};
-      pairs.forEach(n => { emap[n] = item.e; });
-      d.item = item;
+      pairs.forEach((n, idx) => { emap[n] = ems[idx] || MAM_ITEMS[idx % MAM_ITEMS.length].e; });
+      d.item = { e: ems[0] || "🍎", name: "hình" };
       d.emojiMap = emap;
+      d.pairCount = pairs.length;
       d.left = shuf(pairs.slice());
       d.right = shuf(pairs.slice());
     }
@@ -7446,14 +7546,15 @@ function openMamGame(id, subMode = "learn", skipIntro = false, cat = "all"){
     const validCat = MAM_VEHICLE_GROUPS.some(g => g.id === cat) ? cat : "all";
     const pool = mamVehPool(validCat);
     if(window.VOICE) VOICE.preload(["find_item","this_is_item"].concat(pool.map(v => "veh_" + v.id)));
-    const total = mode === "quiz" ? Math.min(5, pool.length) : pool.length;
+    const quizRounds = Math.min(MAM_ROUNDS.vehicle, pool.length);
+    const total = mode === "quiz" ? quizRounds : pool.length;
     const data = {
       subMode: mode,
       cat: validCat,
       firstTry: 0,
       cur: pool[0] ? pool[0].id : MAM_VEHICLES[0].id,
       heard: [],
-      queue: shuf(pool.slice()).slice(0, Math.min(5, pool.length))
+      queue: shuf(pool.slice()).slice(0, quizRounds)
     };
     S.mam = { id: "vehicle", title: mode === "quiz" ? "Đoán các loại xe" : "Khám phá các loại xe", subMode: mode, speak: "Đoán xe", step: 0, total, score: 0, done: false, busy: false, stars: 0, earn: false, t0: Date.now(), data };
     mamSetupRound(S.mam);
@@ -7470,13 +7571,14 @@ function openMamGame(id, subMode = "learn", skipIntro = false, cat = "all"){
   if(id === "color"){
     const mode = subMode === "quiz" ? "quiz" : "learn";
     if(window.VOICE) VOICE.preload(["find_item","this_is_item"].concat(MAM_COLORS.map(c => "col_" + c.id)));
-    const total = mode === "quiz" ? 5 : 10;
+    const quizRounds = Math.min(MAM_ROUNDS.color, MAM_COLORS.length);
+    const total = mode === "quiz" ? quizRounds : MAM_COLORS.length;
     const data = {
       subMode: mode,
       firstTry: 0,
       cur: MAM_COLORS[0].id,
       heard: [],
-      queue: shuf(MAM_COLORS.slice()).slice(0, 5)
+      queue: shuf(MAM_COLORS.slice()).slice(0, quizRounds)
     };
     S.mam = { id: "color", title: mode === "quiz" ? "Đố màu sắc" : "Học màu sắc", subMode: mode, speak: "Màu sắc", step: 0, total, score: 0, done: false, busy: false, stars: 0, earn: false, t0: Date.now(), data };
     mamSetupRound(S.mam);
@@ -7493,14 +7595,15 @@ function openMamGame(id, subMode = "learn", skipIntro = false, cat = "all"){
   if(id === "shape"){
     const mode = subMode === "quiz" ? "quiz" : "learn";
     if(window.VOICE) VOICE.preload(["find_item","this_is_item"].concat(MAM_SHAPES.map(s => "shp_" + s.id)));
-    const total = mode === "quiz" ? 5 : 8;
+    const quizRounds = MAM_ROUNDS.shape;
+    const total = mode === "quiz" ? quizRounds : MAM_SHAPES.length;
     const data = {
       subMode: mode,
       firstTry: 0,
       cur: MAM_SHAPES[0].id,
       heard: [],
-      queue: shuf(MAM_SHAPES.slice()).slice(0, 5),
-      roundCols: shuf(SHAPE_QUIZ_PALETTE.slice()).slice(0, 5)
+      queue: buildShapeQuizQueue(quizRounds),
+      roundCols: buildShapeRoundCols(quizRounds)
     };
     S.mam = { id: "shape", title: mode === "quiz" ? "Đố hình khối" : "Học hình khối", subMode: mode, speak: "Hình khối", step: 0, total, score: 0, done: false, busy: false, stars: 0, earn: false, t0: Date.now(), data };
     mamSetupRound(S.mam);
@@ -7518,7 +7621,7 @@ function openMamGame(id, subMode = "learn", skipIntro = false, cat = "all"){
   const openTok = ++mamOpenSeq;
   const startNumberGame = () => {
     if(openTok !== mamOpenSeq) return;
-    const total = meta.id === "learn" ? 11 : (meta.id === "match" ? 4 : 5);
+    const total = meta.id === "learn" ? 11 : (MAM_ROUNDS[meta.id] || 10);
     const data = { firstTry: 0 };
     if(MAM_BANK_GAMES.includes(meta.id)){
       const drawn = mamDrawFromBank(meta.id, total);
@@ -8060,7 +8163,7 @@ function mamMatchTap(side, val){
       });
       playSfx("ok");
       const vp = voicePlay(["correct", String(lVal)]);
-      if(d.matched.length >= 3){
+      if(d.matched.length >= (d.pairCount || 5)){
         m.busy = true;
         if(!d.roundWrong) d.firstTry++;
         burstConfetti(24);

@@ -505,6 +505,7 @@ body.has-nav #app {
 }
 
 .node-ring {
+  position: relative;
   padding: 6px;
   border-radius: 50%;
   border: 4px solid transparent;
@@ -548,8 +549,9 @@ body.has-nav #app {
 }
 .node-check {
   position: absolute;
-  top: -4px;
-  right: -4px;
+  top: 2px;
+  right: 2px;
+  z-index: 3;
   width: 26px;
   height: 26px;
   border-radius: 50%;
@@ -562,6 +564,36 @@ body.has-nav #app {
   align-items: center;
   justify-content: center;
   box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+  pointer-events: none;
+}
+.admin-done-box {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--card-soft);
+  border: 1.5px solid var(--bd);
+}
+.admin-done-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  margin-top: 6px;
+  border-radius: 10px;
+  background: var(--card);
+  border: 1px solid var(--bd);
+  font-size: 13.5px;
+}
+.admin-done-item button {
+  min-height: 30px;
+  min-width: 0;
+  padding: 3px 10px;
+  border-radius: 99px;
+  font-size: 12px;
+  flex-shrink: 0;
+  border-width: 1.5px;
+  border-bottom-width: 2px;
 }
 .node-lbl {
   margin-top: 6px;
@@ -579,6 +611,20 @@ body.has-nav #app {
 }
 :root[data-theme="dark"] .node-lbl {
   box-shadow: 0 2px 8px rgba(0,0,0,0.22);
+}
+.node-cnt {
+  display: inline-block;
+  margin-top: 3px;
+  padding: 1px 7px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 800;
+  background: var(--pri-soft, rgba(70,184,76,0.14));
+  color: var(--pri-sh, #2F8E35);
+}
+:root[data-theme="dark"] .node-cnt {
+  background: rgba(111,214,117,0.18);
+  color: #8BE490;
 }
 
 /* Draggable Pet + Stone Pedestal on the Learning Path */
@@ -2845,6 +2891,74 @@ button.btn-sm {
   margin-bottom: 10px;
   letter-spacing: 4px;
   word-break: break-word;
+}
+
+/* Grade 1 Interactive Inline SVG Visual Box */
+:root {
+  --svg-ink: #342B26;
+  --svg-stroke: #3A302B;
+  --svg-panel: #FFFFFF;
+  --svg-panel-bd: #E4DAC8;
+  --svg-mut: #7C6E63;
+  --svg-outline-fill: #FFFFFF;
+}
+:root[data-theme="dark"] {
+  --svg-ink: #F2EEE7;
+  --svg-stroke: #DCE3F2;
+  --svg-panel: #272D3E;
+  --svg-panel-bd: #454F69;
+  --svg-mut: #B6C0D6;
+  --svg-outline-fill: #242A3A;
+}
+.q-visual-box {
+  width: 100%;
+  max-height: 230px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #FCF9F2 0%, #F4EEE2 100%);
+  border: 1.5px solid var(--bd);
+  padding: 10px 12px;
+  margin: 0 auto 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+:root[data-theme="dark"] .q-visual-box {
+  background: linear-gradient(180deg, #212635 0%, #1B1F2C 100%);
+  border-color: #394258;
+}
+.q-visual-box svg {
+  width: 100%;
+  height: auto;
+  max-height: 208px;
+  display: block;
+}
+.q-card.has-svg-visual {
+  padding: 14px 14px 16px;
+  margin: 8px 0 10px;
+}
+.g1 .q-card.has-svg-visual .q {
+  font-size: 22px;
+  line-height: 1.32;
+}
+@media (max-width: 480px) {
+  .q-visual-box {
+    max-height: 200px;
+    padding: 8px 8px;
+    margin-bottom: 9px;
+  }
+  .q-visual-box svg {
+    max-height: 182px;
+  }
+  .q-card.has-svg-visual {
+    padding: 11px 11px 13px;
+    margin: 6px 0 8px;
+  }
+  .g1 .q-card.has-svg-visual .q {
+    font-size: 19px;
+    line-height: 1.3;
+  }
 }
 
 .img-prev-box {
@@ -5144,7 +5258,7 @@ const SEC_COLORS = [
 const DEFAULT_SECTIONS = () => ({
   "0": [],
   "1": [
-    { id: "sgk", name: "Toán SGK", sub: "Bám sát sách giáo khoa · Mở khóa tự do", icon: "📘", color: "brand", children: [] },
+    { id: "sgk", name: "Chủ Đề 2 SGK", sub: "Bám sát sách giáo khoa · Mở khóa tự do", icon: "📘", color: "brand", children: [] },
     { id: "tuduy", name: "Toán Tư Duy", sub: "Quy luật, logic & thử thách nâng cao", icon: "🧠", color: "lav", children: [] }
   ],
   "4": [
@@ -5159,7 +5273,7 @@ function normSections(s){
     if(s && Array.isArray(s[g])){
       out[g] = s[g].filter(x => x && x.id && x.name).map(x => ({
         id: String(x.id).replace(/\|/g,"").trim(),
-        name: String(x.name).trim(),
+        name: (g === "1" && String(x.id).replace(/\|/g,"").trim() === "sgk" && String(x.name).trim() === "Toán SGK") ? "Chủ Đề 2 SGK" : String(x.name).trim(),
         sub: String(x.sub || "").trim(),
         icon: String(x.icon || "📘").trim() || "📘",
         color: SEC_COLORS.some(c => c[0] === x.color) ? x.color : "brand",
@@ -5261,7 +5375,7 @@ function modeDisplay(grade, modeId){
   if(modeId === "kiemtra") return { id: "kiemtra", name: "Bài thi cuối kì", icon: "🏆", color: "sun", sub: "", children: [] };
   const s = findSection(grade, modeId);
   if(s) return s;
-  if(modeId === "sgk") return { id: "sgk", name: "Toán SGK", icon: "📘", color: "brand", sub: "", children: [] };
+  if(modeId === "sgk") return { id: "sgk", name: String(grade) === "1" ? "Chủ Đề 2 SGK" : "Toán SGK", icon: "📘", color: "brand", sub: "", children: [] };
   if(modeId === "tuduy") return { id: "tuduy", name: "Toán Tư Duy", icon: "🧠", color: "lav", sub: "", children: [] };
   return { id: modeId, name: modeId, icon: "📁", color: "sky", sub: "", children: [] };
 }
@@ -5332,7 +5446,7 @@ function resolveOrCreateMode(grade, rawMode){
   const newSec = {
     id: "sec_" + Date.now() + "_" + Math.floor(Math.random()*1000),
     name: m,
-    sub: "Mở khóa tự do · 5 câu/lượt",
+    sub: "Mở khóa tự do · Làm trọn bộ câu hỏi",
     icon: "📘",
     color: colCycle[secs.length % colCycle.length],
     children: []
@@ -5445,6 +5559,637 @@ function topicIcon(t, m, size = 20){
   if(s.includes("dãy số") || s.includes("quy luật") || s.includes("số 0") || s.includes("số 6") || s.includes("nhiều chữ số")) return ico("mathSeq", size);
   if(m==="tuduy") return ico("mathBrain", size);
   return ico("mathBook", size);
+}
+
+/* ===== GRADE 1 INTERACTIVE INLINE SVG VISUAL MODULE ===== */
+let LOP1_VISUAL_BANK = [];
+let _lop1VisualLoaded = false;
+let _lop1VisualPromise = null;
+
+function mergeLop1VisualIntoQ(){
+  if(!LOP1_VISUAL_BANK.length) return false;
+  const seen = new Set(Q.map(q => q.id));
+  let added = 0;
+  for(const item of LOP1_VISUAL_BANK){
+    if(item && item.id && !seen.has(item.id)){
+      Q.push(item);
+      seen.add(item.id);
+      added++;
+    }
+  }
+  return added > 0;
+}
+
+function loadLop1VisualBank(){
+  if(_lop1VisualLoaded) { mergeLop1VisualIntoQ(); return Promise.resolve(LOP1_VISUAL_BANK); }
+  if(_lop1VisualPromise) return _lop1VisualPromise;
+  _lop1VisualPromise = fetch("lop1_visual_bank.json")
+    .then(r => { if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(arr => {
+      if(Array.isArray(arr)){
+        LOP1_VISUAL_BANK = arr.filter(q => q && q.id && q.grade === 1 && q.visual && typeof q.visual === "object")
+          .map(q => Object.assign({ active: true, subMode: "", hint: "", image: "", exact: false }, q));
+        _lop1VisualLoaded = true;
+        const added = mergeLop1VisualIntoQ();
+        if(added){
+          try {
+            if(S && (S.view === "home" || S.view === "review") && S.pid && P0[S.pid] && P0[S.pid].grade === 1 && !draggingPet){
+              render(true);
+            }
+          } catch(e){}
+        }
+      }
+      return LOP1_VISUAL_BANK;
+    })
+    .catch(err => {
+      console.warn("Could not load lop1_visual_bank.json:", err);
+      _lop1VisualPromise = null;
+      return [];
+    });
+  return _lop1VisualPromise;
+}
+
+function _svgShade(hex, pct){
+  const m = /^#?([0-9a-f]{6})$/i.exec(String(hex||"#4DA6FF"));
+  if(!m) return hex || "#4DA6FF";
+  const n = parseInt(m[1], 16);
+  const clamp = v => Math.max(0, Math.min(255, Math.round(v)));
+  const r = clamp(((n >> 16) & 255) + 255 * pct);
+  const g = clamp(((n >> 8) & 255) + 255 * pct);
+  const b = clamp((n & 255) + 255 * pct);
+  return "#" + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+}
+
+function _svgItem(name, cx, cy, scale = 1, outline = false){
+  const st = "var(--svg-stroke)";
+  const of = "var(--svg-outline-fill)";
+  const sw = outline ? "2.1" : "1.8";
+  let g = "";
+  switch(name){
+    case "carrot":
+      g = outline
+        ? `<path d="M-3,-10 C-7,-18 -11,-17 -9,-11 C-13,-14 -14,-9 -7,-8 L-3,-8 Z M3,-10 C7,-18 11,-17 9,-11 C13,-14 14,-9 7,-8 L3,-8 Z M0,-10 C-2,-19 2,-19 0,-10 Z" fill="${of}" stroke="${st}" stroke-width="1.6" stroke-linejoin="round"/>
+           <path d="M-9,-9 C-10,-1 -4,15 0,18 C4,15 10,-1 9,-9 C5,-11 -5,-11 -9,-9 Z" fill="${of}" stroke="${st}" stroke-width="${sw}" stroke-linejoin="round"/>
+           <line x1="-5" y1="-3" x2="1" y2="-3" stroke="${st}" stroke-width="1.3" stroke-linecap="round"/>
+           <line x1="-2" y1="3" x2="4" y2="3" stroke="${st}" stroke-width="1.3" stroke-linecap="round"/>`
+        : `<path d="M-2,-9 C-7,-18 -12,-16 -8,-10 C-13,-13 -14,-8 -6,-7 Z" fill="#46B84C" stroke="${st}" stroke-width="1.4" stroke-linejoin="round"/>
+           <path d="M2,-9 C7,-18 12,-16 8,-10 C13,-13 14,-8 6,-7 Z" fill="#58CC62" stroke="${st}" stroke-width="1.4" stroke-linejoin="round"/>
+           <path d="M0,-9 C-3,-19 3,-19 0,-9 Z" fill="#3AA346" stroke="${st}" stroke-width="1.4" stroke-linejoin="round"/>
+           <path d="M-9,-8 C-10,0 -4,15 0,18 C4,15 10,0 9,-8 C5,-10 -5,-10 -9,-8 Z" fill="#FF8429" stroke="${st}" stroke-width="${sw}" stroke-linejoin="round"/>
+           <line x1="-5" y1="-2" x2="1" y2="-2" stroke="#D15A0A" stroke-width="1.6" stroke-linecap="round"/>
+           <line x1="-2" y1="4" x2="4" y2="4" stroke="#D15A0A" stroke-width="1.6" stroke-linecap="round"/>`;
+      break;
+    case "apple":
+      g = outline
+        ? `<path d="M0,-10 C0,-15 3,-18 6,-17" fill="none" stroke="${st}" stroke-width="2" stroke-linecap="round"/>
+           <path d="M1,-13 C6,-18 12,-15 9,-10 C6,-8 2,-10 1,-13 Z" fill="${of}" stroke="${st}" stroke-width="1.5"/>
+           <path d="M0,-10 C-9,-13 -15,-5 -14,4 C-13,13 -6,17 -1,15 C0,14 0,14 1,15 C6,17 13,13 14,4 C15,-5 9,-13 0,-10 Z" fill="${of}" stroke="${st}" stroke-width="${sw}"/>`
+        : `<path d="M0,-10 C0,-15 3,-18 6,-17" fill="none" stroke="#7A4E2D" stroke-width="2.4" stroke-linecap="round"/>
+           <path d="M1,-13 C6,-18 12,-15 9,-10 C6,-8 2,-10 1,-13 Z" fill="#58CC62" stroke="${st}" stroke-width="1.4"/>
+           <path d="M0,-10 C-9,-13 -15,-5 -14,4 C-13,13 -6,17 -1,15 C0,14 0,14 1,15 C6,17 13,13 14,4 C15,-5 9,-13 0,-10 Z" fill="#F24C4C" stroke="${st}" stroke-width="${sw}"/>
+           <ellipse cx="-6" cy="-2" rx="2.6" ry="4.5" transform="rotate(-18 -6 -2)" fill="#FFA8A8" opacity="0.75"/>`;
+      break;
+    case "fish":
+      g = outline
+        ? `<polygon points="8,0 17,-9 17,9" fill="${of}" stroke="${st}" stroke-width="${sw}" stroke-linejoin="round"/>
+           <ellipse cx="-2" cy="0" rx="13" ry="9.5" fill="${of}" stroke="${st}" stroke-width="${sw}"/>
+           <circle cx="-8" cy="-2" r="2" fill="${st}"/>
+           <path d="M-4,-9 C-1,-14 4,-13 5,-8" fill="${of}" stroke="${st}" stroke-width="1.5"/>`
+        : `<polygon points="8,0 17,-9 17,9" fill="#FF9642" stroke="${st}" stroke-width="${sw}" stroke-linejoin="round"/>
+           <path d="M-4,-8 C-1,-14 5,-13 6,-7" fill="#FF9642" stroke="${st}" stroke-width="1.5"/>
+           <ellipse cx="-2" cy="0" rx="13" ry="9.5" fill="#3BA7FF" stroke="${st}" stroke-width="${sw}"/>
+           <path d="M0,-8 Q4,0 0,8" fill="none" stroke="#1E74C9" stroke-width="1.8"/>
+           <circle cx="-8.5" cy="-2" r="2.8" fill="#FFF" stroke="${st}" stroke-width="1.1"/>
+           <circle cx="-9" cy="-2" r="1.4" fill="#1F242D"/>
+           <path d="M-12,3 Q-9,5.5 -6.5,3.5" fill="none" stroke="${st}" stroke-width="1.3" stroke-linecap="round"/>`;
+      break;
+    case "star":
+      g = `<polygon points="0,-16 4.7,-5.5 16,-4.2 7.6,3.4 9.9,14.6 0,9 -9.9,14.6 -7.6,3.4 -16,-4.2 -4.7,-5.5" fill="${outline ? of : "#FFC832"}" stroke="${st}" stroke-width="${sw}" stroke-linejoin="round"/>`
+        + (outline ? "" : `<circle cx="-3" cy="-3" r="2" fill="#FFF2B2" opacity="0.85"/>`);
+      break;
+    case "egg":
+      g = `<path d="M0,-16 C9,-16 13,-4 13,4 C13,12 7.5,16 0,16 C-7.5,16 -13,12 -13,4 C-13,-4 -9,-16 0,-16 Z" fill="${outline ? of : "#FFE6B8"}" stroke="${st}" stroke-width="${sw}"/>`
+        + (outline ? "" : `<ellipse cx="-4.5" cy="-4" rx="2.5" ry="5" transform="rotate(-15 -4.5 -4)" fill="#FFFFFF" opacity="0.7"/><circle cx="4" cy="5" r="1.5" fill="#E3B577"/><circle cx="-2" cy="9" r="1.2" fill="#E3B577"/>`);
+      break;
+    case "cookie":
+      g = `<circle cx="0" cy="0" r="15" fill="${outline ? of : "#E4A45B"}" stroke="${st}" stroke-width="${sw}"/>`
+        + (outline
+          ? `<circle cx="-5" cy="-4" r="1.8" fill="${st}"/><circle cx="5" cy="-5" r="1.8" fill="${st}"/><circle cx="1" cy="2" r="1.8" fill="${st}"/><circle cx="-5" cy="6" r="1.8" fill="${st}"/><circle cx="6" cy="5" r="1.8" fill="${st}"/>`
+          : `<circle cx="-5.5" cy="-4.5" r="2.2" fill="#5E361B"/><circle cx="5" cy="-5" r="2" fill="#5E361B"/><circle cx="0.5" cy="1.5" r="2.2" fill="#5E361B"/><circle cx="-5" cy="6.5" r="2" fill="#5E361B"/><circle cx="6.5" cy="5.5" r="2" fill="#5E361B"/>`);
+      break;
+    case "flower": {
+      const pc = outline ? of : "#FF73A8";
+      const cc = outline ? of : "#FFD43B";
+      let pet = "";
+      for(let k = 0; k < 5; k++){
+        const ang = (k * 72 - 90) * Math.PI / 180;
+        const px = (Math.cos(ang) * 9).toFixed(1), py = (Math.sin(ang) * 9).toFixed(1);
+        pet += `<circle cx="${px}" cy="${py}" r="6.4" fill="${pc}" stroke="${st}" stroke-width="1.6"/>`;
+      }
+      g = pet + `<circle cx="0" cy="0" r="6" fill="${cc}" stroke="${st}" stroke-width="1.6"/>`;
+      break;
+    }
+    case "balloon":
+      g = `<path d="M0,10 Q-4,15 1,18 Q5,21 0,24" fill="none" stroke="${st}" stroke-width="1.5" stroke-linecap="round"/>
+           <polygon points="-2.5,10 2.5,10 0,6" fill="${outline ? of : "#FF5E78"}" stroke="${st}" stroke-width="1.4"/>
+           <ellipse cx="0" cy="-4" rx="11.5" ry="13.5" fill="${outline ? of : "#FF5E78"}" stroke="${st}" stroke-width="${sw}"/>`
+        + (outline ? "" : `<ellipse cx="-4.5" cy="-8" rx="2.6" ry="4.5" transform="rotate(-22 -4.5 -8)" fill="#FFC2CD" opacity="0.8"/>`);
+      break;
+    case "chick":
+      g = `<line x1="-4" y1="12" x2="-5" y2="17" stroke="${outline ? st : "#E67E22"}" stroke-width="2" stroke-linecap="round"/>
+           <line x1="4" y1="12" x2="5" y2="17" stroke="${outline ? st : "#E67E22"}" stroke-width="2" stroke-linecap="round"/>
+           <circle cx="0" cy="1" r="12.5" fill="${outline ? of : "#FFD84D"}" stroke="${st}" stroke-width="${sw}"/>
+           <path d="M-2,-11 Q0,-16 3,-11" fill="none" stroke="${st}" stroke-width="1.6" stroke-linecap="round"/>
+           <polygon points="0,1 4.5,3.5 0,6 -4.5,3.5" fill="${outline ? of : "#FF8822"}" stroke="${st}" stroke-width="1.3"/>
+           <circle cx="-4.5" cy="-2" r="1.8" fill="${st}"/>
+           <circle cx="4.5" cy="-2" r="1.8" fill="${st}"/>
+           <path d="M-11,2 Q-16,5 -11,8" fill="${outline ? of : "#F7C427"}" stroke="${st}" stroke-width="1.5"/>
+           <path d="M11,2 Q16,5 11,8" fill="${outline ? of : "#F7C427"}" stroke="${st}" stroke-width="1.5"/>`;
+      break;
+    case "duck":
+      g = `<path d="M-13,4 C-13,12 -5,14 4,14 C12,14 16,9 15,3 C13,5 9,5 6,3 C4,1 4,-3 4,-3 L-8,-1 C-11,0 -13,2 -13,4 Z" fill="${outline ? of : "#FFD43B"}" stroke="${st}" stroke-width="${sw}" stroke-linejoin="round"/>
+           <circle cx="-6" cy="-6" r="7.5" fill="${outline ? of : "#FFD43B"}" stroke="${st}" stroke-width="${sw}"/>
+           <path d="M-12.5,-6 L-18,-4.5 L-12.5,-2.5 Z" fill="${outline ? of : "#FF8822"}" stroke="${st}" stroke-width="1.4" stroke-linejoin="round"/>
+           <circle cx="-8" cy="-7.5" r="1.7" fill="${st}"/>
+           <path d="M-1,5 C3,3 8,4 9,8 C5,10 0,9 -1,5 Z" fill="${outline ? of : "#F4B922"}" stroke="${st}" stroke-width="1.3"/>`;
+      break;
+    case "book":
+      g = `<rect x="-12" y="-14" width="24" height="28" rx="3.5" fill="${outline ? of : "#4DA6FF"}" stroke="${st}" stroke-width="${sw}"/>
+           <rect x="-12" y="-14" width="6" height="28" rx="2" fill="${outline ? of : "#297FD9"}" stroke="${st}" stroke-width="1.4"/>
+           <rect x="-3" y="-8" width="11" height="6" rx="1.5" fill="${outline ? of : "#FFFDF7"}" stroke="${st}" stroke-width="1.2"/>
+           <line x1="-2" y1="4" x2="8" y2="4" stroke="${outline ? st : "#DCEEFF"}" stroke-width="1.8" stroke-linecap="round"/>`;
+      break;
+    case "ball":
+      g = `<circle cx="0" cy="0" r="14" fill="${outline ? of : "#FFFFFF"}" stroke="${st}" stroke-width="${sw}"/>
+           <path d="M-6,-12.5 Q0,0 -6,12.5" fill="none" stroke="${outline ? st : "#FF5E6C"}" stroke-width="3.2"/>
+           <path d="M6,-12.5 Q0,0 6,12.5" fill="none" stroke="${outline ? st : "#4DA6FF"}" stroke-width="3.2"/>
+           <circle cx="0" cy="0" r="4.5" fill="${outline ? of : "#FFD43B"}" stroke="${st}" stroke-width="1.4"/>
+           <circle cx="0" cy="0" r="14" fill="none" stroke="${st}" stroke-width="${sw}"/>`;
+      break;
+    case "cup":
+      g = `<path d="M9,-6 C16,-6 16,6 9,6" fill="none" stroke="${st}" stroke-width="2.6" stroke-linecap="round"/>
+           <path d="M-11,-11 L9,-11 L7,12 C6.5,14 -8.5,14 -9,12 Z" fill="${outline ? of : "#54C7EC"}" stroke="${st}" stroke-width="${sw}" stroke-linejoin="round"/>
+           <ellipse cx="-1" cy="-11" rx="10" ry="2.8" fill="${outline ? of : "#AEE8FA"}" stroke="${st}" stroke-width="1.6"/>`;
+      break;
+    default:
+      g = `<circle cx="0" cy="0" r="13" fill="${outline ? of : "#FF8C42"}" stroke="${st}" stroke-width="${sw}"/>`;
+  }
+  return `<g transform="translate(${cx.toFixed(1)},${cy.toFixed(1)}) scale(${scale.toFixed(2)})">${g}</g>`;
+}
+
+function _svgFlatShape(shape, cx, cy, sz, color, rotate = 0){
+  const st = "var(--svg-stroke)";
+  const tr = rotate ? ` transform="rotate(${rotate} ${cx} ${cy})"` : "";
+  const sw = 2.6;
+  if(shape === "circle"){
+    return `<g${tr}><circle cx="${cx}" cy="${cy}" r="${(sz*0.5).toFixed(1)}" fill="${color}" stroke="${st}" stroke-width="${sw}"/></g>`;
+  }
+  if(shape === "square"){
+    const s = sz * 0.92;
+    return `<g${tr}><rect x="${(cx-s/2).toFixed(1)}" y="${(cy-s/2).toFixed(1)}" width="${s.toFixed(1)}" height="${s.toFixed(1)}" rx="3" fill="${color}" stroke="${st}" stroke-width="${sw}"/></g>`;
+  }
+  if(shape === "rectangle"){
+    const w = sz * 1.32, h = sz * 0.72;
+    return `<g${tr}><rect x="${(cx-w/2).toFixed(1)}" y="${(cy-h/2).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="3" fill="${color}" stroke="${st}" stroke-width="${sw}"/></g>`;
+  }
+  const h = sz * 0.94, w = sz * 1.08;
+  const p1 = `${cx.toFixed(1)},${(cy - h*0.54).toFixed(1)}`;
+  const p2 = `${(cx + w/2).toFixed(1)},${(cy + h*0.46).toFixed(1)}`;
+  const p3 = `${(cx - w/2).toFixed(1)},${(cy + h*0.46).toFixed(1)}`;
+  return `<g${tr}><polygon points="${p1} ${p2} ${p3}" fill="${color}" stroke="${st}" stroke-width="${sw}" stroke-linejoin="round"/></g>`;
+}
+
+function _svgIsoBox(cx, cy, wx, wy, h, hex){
+  const cTop = _svgShade(hex, 0.22);
+  const cLeft = hex;
+  const cRight = _svgShade(hex, -0.22);
+  const st = "var(--svg-stroke)";
+  const ax = 0.866, ay = 0.5;
+  const tx = wx * ax, ty = wx * ay;
+  const bx = wy * ax, by = wy * ay;
+  const topY = cy - (ty + by) * 0.5 - h * 0.5;
+  const pTop = [cx, topY];
+  const pR = [cx + tx, topY + ty];
+  const pL = [cx - bx, topY + by];
+  const pMid = [cx + tx - bx, topY + ty + by];
+  const pR2 = [pR[0], pR[1] + h];
+  const pL2 = [pL[0], pL[1] + h];
+  const pMid2 = [pMid[0], pMid[1] + h];
+  const pt = p => `${p[0].toFixed(1)},${p[1].toFixed(1)}`;
+  return `<g stroke="${st}" stroke-width="1.9" stroke-linejoin="round">
+    <polygon points="${pt(pTop)} ${pt(pR)} ${pt(pMid)} ${pt(pL)}" fill="${cTop}"/>
+    <polygon points="${pt(pL)} ${pt(pMid)} ${pt(pMid2)} ${pt(pL2)}" fill="${cLeft}"/>
+    <polygon points="${pt(pR)} ${pt(pR2)} ${pt(pMid2)} ${pt(pMid)}" fill="${cRight}"/>
+  </g>`;
+}
+
+function _svgSolid(solid, cx, cy, u, color, tall = false, gradId = "sp0"){
+  const st = "var(--svg-stroke)";
+  if(solid === "cube") return _svgIsoBox(cx, cy, u, u, u, color);
+  if(solid === "cuboid"){
+    return tall
+      ? _svgIsoBox(cx, cy, u * 0.72, u * 0.72, u * 1.65, color)
+      : _svgIsoBox(cx, cy, u * 1.55, u * 0.72, u * 0.74, color);
+  }
+  if(solid === "cylinder"){
+    const rx = u * 0.74, ry = u * 0.30, h = u * 1.25;
+    const topY = cy - h * 0.45, botY = cy + h * 0.55;
+    const cTop = _svgShade(color, 0.24), cSide = color, cDark = _svgShade(color, -0.18);
+    return `<g>
+      <path d="M${(cx-rx).toFixed(1)},${topY.toFixed(1)} L${(cx-rx).toFixed(1)},${botY.toFixed(1)} A${rx.toFixed(1)},${ry.toFixed(1)} 0 0,0 ${(cx+rx).toFixed(1)},${botY.toFixed(1)} L${(cx+rx).toFixed(1)},${topY.toFixed(1)} Z" fill="${cSide}" stroke="${st}" stroke-width="1.9" stroke-linejoin="round"/>
+      <path d="M${(cx+rx*0.25).toFixed(1)},${topY.toFixed(1)} L${(cx+rx*0.25).toFixed(1)},${(botY+ry*0.95).toFixed(1)} A${rx.toFixed(1)},${ry.toFixed(1)} 0 0,0 ${(cx+rx).toFixed(1)},${botY.toFixed(1)} L${(cx+rx).toFixed(1)},${topY.toFixed(1)} Z" fill="${cDark}" opacity="0.45"/>
+      <ellipse cx="${cx.toFixed(1)}" cy="${topY.toFixed(1)}" rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}" fill="${cTop}" stroke="${st}" stroke-width="1.9"/>
+    </g>`;
+  }
+  const r = u * 0.88;
+  const cLight = _svgShade(color, 0.38), cDark = _svgShade(color, -0.26);
+  return `<defs><radialGradient id="${gradId}" cx="35%" cy="30%" r="65%"><stop offset="0%" stop-color="${cLight}"/><stop offset="55%" stop-color="${color}"/><stop offset="100%" stop-color="${cDark}"/></radialGradient></defs>
+    <ellipse cx="${cx.toFixed(1)}" cy="${(cy+r+3).toFixed(1)}" rx="${(r*0.75).toFixed(1)}" ry="${(r*0.22).toFixed(1)}" fill="rgba(0,0,0,0.14)"/>
+    <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" fill="url(#${gradId})" stroke="${st}" stroke-width="1.9"/>
+    <ellipse cx="${(cx-r*0.32).toFixed(1)}" cy="${(cy-r*0.32).toFixed(1)}" rx="${(r*0.24).toFixed(1)}" ry="${(r*0.14).toFixed(1)}" transform="rotate(-30 ${(cx-r*0.32).toFixed(1)} ${(cy-r*0.32).toFixed(1)})" fill="#FFFFFF" opacity="0.65"/>`;
+}
+
+function renderLop1Visual(spec){
+  if(!spec || typeof spec !== "object" || !spec.kind) return "";
+  const st = "var(--svg-stroke)";
+  const ink = "var(--svg-ink)";
+  const panel = "var(--svg-panel)";
+  const pbd = "var(--svg-panel-bd)";
+  const mut = "var(--svg-mut)";
+  const brand = "var(--brand, #46B84C)";
+
+  if(spec.kind === "count_scene"){
+    const sub = spec.sub || "total";
+    const item = spec.item || "apple";
+    if(sub === "add"){
+      const cur = Number(spec.current || 0);
+      const tgt = Number(spec.target || 0);
+      const rows = tgt > 5 ? 2 : 1;
+      const topN = rows === 2 ? 5 : tgt;
+      const botN = rows === 2 ? tgt - 5 : 0;
+      const H = rows === 2 ? 156 : 114;
+      let inner = `<rect x="16" y="14" width="328" height="${H-28}" rx="22" fill="${panel}" stroke="${pbd}" stroke-width="2.2"/>`;
+      let idx = 0;
+      const drawRow = (n, ry) => {
+        const step = 58;
+        const startX = 180 - ((n - 1) * step) / 2;
+        for(let i = 0; i < n; i++){
+          const x = startX + i * step;
+          if(idx < cur){
+            inner += _svgItem(item, x, ry, 1.02, false);
+          } else {
+            inner += `<circle cx="${x.toFixed(1)}" cy="${ry.toFixed(1)}" r="19" fill="none" stroke="${brand}" stroke-width="2.2" stroke-dasharray="5 4" opacity="0.85"/>`;
+            inner += `<text x="${x.toFixed(1)}" y="${(ry+6).toFixed(1)}" text-anchor="middle" font-size="18" font-weight="900" fill="${brand}" opacity="0.85">+</text>`;
+          }
+          idx++;
+        }
+      };
+      if(rows === 1) drawRow(topN, H / 2);
+      else { drawRow(topN, 50); drawRow(botN, 108); }
+      return `<svg viewBox="0 0 360 ${H}" role="img" aria-label="Khay đồ vật">${inner}</svg>`;
+    }
+
+    const total = Number(spec.total || 0);
+    if(total === 0){
+      return `<svg viewBox="0 0 360 116" role="img" aria-label="Đĩa trống">
+        <ellipse cx="180" cy="64" rx="108" ry="36" fill="${panel}" stroke="${pbd}" stroke-width="2.6"/>
+        <ellipse cx="180" cy="64" rx="74" ry="22" fill="none" stroke="${pbd}" stroke-width="1.8" stroke-dasharray="6 5"/>
+      </svg>`;
+    }
+    const colored = sub === "colored" ? Number(spec.colored || 0) : total;
+    const rows = total > 5 ? 2 : 1;
+    const topN = rows === 2 ? 5 : total;
+    const botN = rows === 2 ? total - 5 : 0;
+    const H = rows === 2 ? 150 : 98;
+    let inner = "";
+    let idx = 0;
+    const drawRow = (n, ry) => {
+      const step = 62;
+      const startX = 180 - ((n - 1) * step) / 2;
+      for(let i = 0; i < n; i++){
+        const x = startX + i * step;
+        const isOutline = idx >= colored;
+        inner += _svgItem(item, x, ry, 1.12, isOutline);
+        idx++;
+      }
+    };
+    if(rows === 1) drawRow(topN, H / 2);
+    else { drawRow(topN, 44); drawRow(botN, 106); }
+    return `<svg viewBox="0 0 360 ${H}" role="img" aria-label="Hình đếm số lượng">${inner}</svg>`;
+  }
+
+  if(spec.kind === "compare_groups"){
+    const a = Number(spec.countA || 0), b = Number(spec.countB || 0);
+    if(spec.layout === "sides"){
+      const drawCard = (x0, count, item, lbl) => {
+        const w = 138, h = 114, y0 = 10;
+        let out = `<rect x="${x0}" y="${y0}" width="${w}" height="${h}" rx="16" fill="${panel}" stroke="${pbd}" stroke-width="2"/>`;
+        const rows = count > 5 ? 2 : 1;
+        const topN = rows === 2 ? 5 : count;
+        const botN = rows === 2 ? count - 5 : 0;
+        const putRow = (n, ry) => {
+          const step = n >= 5 ? 25.5 : 28;
+          const sx = x0 + w / 2 - ((n - 1) * step) / 2;
+          for(let i = 0; i < n; i++) out += _svgItem(item, sx + i * step, ry, 0.66, false);
+        };
+        if(rows === 1) putRow(topN, y0 + h / 2);
+        else { putRow(topN, y0 + 36); putRow(botN, y0 + 78); }
+        if(lbl) out += `<text x="${(x0+w/2).toFixed(1)}" y="143" text-anchor="middle" font-size="13" font-weight="800" fill="${mut}">${esc(lbl)}</text>`;
+        return out;
+      };
+      const inner = drawCard(10, a, spec.itemA, spec.labelA || "")
+        + drawCard(212, b, spec.itemB, spec.labelB || "")
+        + `<circle cx="180" cy="67" r="22" fill="${panel}" stroke="${brand}" stroke-width="2.8" stroke-dasharray="5 3"/>`
+        + `<text x="180" y="75" text-anchor="middle" font-size="24" font-weight="900" fill="${brand}">?</text>`;
+      return `<svg viewBox="0 0 360 154" role="img" aria-label="So sánh hai nhóm">${inner}</svg>`;
+    }
+    const maxN = Math.max(a, b, 1);
+    const minN = Math.min(a, b);
+    const leftX = 78;
+    const availW = 266;
+    const step = Math.min(44, availW / Math.max(maxN, 1));
+    const scale = maxN >= 8 ? 0.66 : (maxN >= 6 ? 0.78 : 0.92);
+    const startX = leftX + step * 0.5;
+    let inner = `<rect x="8" y="10" width="344" height="58" rx="14" fill="${panel}" stroke="${pbd}" stroke-width="1.8"/>
+                 <rect x="8" y="84" width="344" height="58" rx="14" fill="${panel}" stroke="${pbd}" stroke-width="1.8"/>
+                 <text x="18" y="44" font-size="13" font-weight="800" fill="${ink}">${esc(spec.labelA||"Nhóm A")}</text>
+                 <text x="18" y="118" font-size="13" font-weight="800" fill="${ink}">${esc(spec.labelB||"Nhóm B")}</text>`;
+    for(let i = 0; i < minN; i++){
+      const x = startX + i * step;
+      inner += `<line x1="${x.toFixed(1)}" y1="62" x2="${x.toFixed(1)}" y2="90" stroke="${mut}" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.65"/>`;
+    }
+    for(let i = 0; i < a; i++) inner += _svgItem(spec.itemA, startX + i * step, 39, scale, false);
+    for(let i = 0; i < b; i++) inner += _svgItem(spec.itemB, startX + i * step, 113, scale, false);
+    return `<svg viewBox="0 0 360 152" role="img" aria-label="So sánh tương ứng 1-1">${inner}</svg>`;
+  }
+
+  if(spec.kind === "split_merge"){
+    const col = spec.dotColor || "#FF7A59";
+    const drawBondBox = (x, y, w, h, val, hidden) => {
+      if(hidden){
+        return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="15" fill="${panel}" stroke="${brand}" stroke-width="3" stroke-dasharray="6 4"/>
+                <text x="${x + w/2}" y="${y + h/2 + 10}" text-anchor="middle" font-size="30" font-weight="900" fill="${brand}">?</text>`;
+      }
+      let out = `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="15" fill="${panel}" stroke="${pbd}" stroke-width="2.2"/>`;
+      const dotZoneW = w - 38;
+      const rows = val > 5 ? 2 : 1;
+      const topN = rows === 2 ? 5 : val;
+      const botN = rows === 2 ? val - 5 : 0;
+      const r = val > 5 ? 5.8 : 6.8;
+      const putDots = (n, ry) => {
+        const sp = Math.min(18, (dotZoneW - 14) / Math.max(n, 1));
+        const sx = x + 10 + (dotZoneW - (n - 1) * sp) / 2;
+        for(let i = 0; i < n; i++){
+          out += `<circle cx="${(sx + i * sp).toFixed(1)}" cy="${ry.toFixed(1)}" r="${r}" fill="${col}" stroke="${st}" stroke-width="1.3"/>`;
+        }
+      };
+      if(rows === 1) putDots(topN, y + h / 2);
+      else { putDots(topN, y + h * 0.34); putDots(botN, y + h * 0.68); }
+      out += `<line x1="${x + w - 34}" y1="${y + 10}" x2="${x + w - 34}" y2="${y + h - 10}" stroke="${pbd}" stroke-width="1.5"/>`;
+      out += `<text x="${x + w - 17}" y="${y + h/2 + 7}" text-anchor="middle" font-size="20" font-weight="900" fill="${ink}">${val}</text>`;
+      return out;
+    };
+    const inner = `
+      <path d="M180,66 C180,86 92,76 92,98" fill="none" stroke="${st}" stroke-width="2.8" stroke-linecap="round"/>
+      <path d="M180,66 C180,86 268,76 268,98" fill="none" stroke="${st}" stroke-width="2.8" stroke-linecap="round"/>
+      ${drawBondBox(108, 8, 144, 58, spec.total, spec.hide === "total")}
+      ${drawBondBox(18, 98, 148, 58, spec.left, spec.hide === "left")}
+      ${drawBondBox(194, 98, 148, 58, spec.right, spec.hide === "right")}
+    `;
+    return `<svg viewBox="0 0 360 166" role="img" aria-label="Sơ đồ tách gộp số">${inner}</svg>`;
+  }
+
+  if(spec.kind === "flat_shape_id"){
+    if(spec.mode === "single"){
+      const inner = _svgFlatShape(spec.shape, 160, 74, 92, spec.color || "#4DA6FF", spec.rotate || 0);
+      return `<svg viewBox="0 0 320 148" role="img" aria-label="Hình phẳng">${inner}</svg>`;
+    }
+    const items = spec.items || [];
+    const cardW = 80, gap = 8, startX = (360 - (items.length * cardW + (items.length - 1) * gap)) / 2;
+    let inner = "";
+    items.forEach((it, i) => {
+      const x = startX + i * (cardW + gap);
+      const cx = x + cardW / 2;
+      inner += `<rect x="${x.toFixed(1)}" y="8" width="${cardW}" height="122" rx="14" fill="${panel}" stroke="${pbd}" stroke-width="1.8"/>`;
+      inner += _svgFlatShape(it.shape, cx, 56, 46, it.color || "#4DA6FF", it.rotate || 0);
+      inner += `<circle cx="${cx.toFixed(1)}" cy="109" r="13" fill="${brand}" opacity="0.16"/>`;
+      inner += `<text x="${cx.toFixed(1)}" y="114" text-anchor="middle" font-size="15" font-weight="900" fill="${ink}">${esc(it.label)}</text>`;
+    });
+    return `<svg viewBox="0 0 360 138" role="img" aria-label="Bốn hình phẳng A B C D">${inner}</svg>`;
+  }
+
+  if(spec.kind === "composite_shapes"){
+    if(spec.mode === "sticks"){
+      const shapes = spec.shapes || [];
+      const n = shapes.length;
+      const cellW = Math.min(106, 336 / Math.max(n, 1));
+      const startX = 180 - ((n - 1) * cellW) / 2;
+      const drawStick = (x1, y1, x2, y2) =>
+        `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#8C5828" stroke-width="9.5" stroke-linecap="round"/>
+         <line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#E6AE63" stroke-width="6.2" stroke-linecap="round"/>
+         <line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#F7D59C" stroke-width="2" stroke-linecap="round"/>`;
+      const drawPin = (x, y) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.4" fill="#6E411A"/>`;
+      let inner = "";
+      shapes.forEach((sh, i) => {
+        const cx = startX + i * cellW, cy = 72;
+        if(sh === "square"){
+          const r = 34;
+          const x1 = cx - r, x2 = cx + r, y1 = cy - r, y2 = cy + r;
+          inner += drawStick(x1, y1, x2, y1) + drawStick(x2, y1, x2, y2) + drawStick(x2, y2, x1, y2) + drawStick(x1, y2, x1, y1);
+          inner += drawPin(x1, y1) + drawPin(x2, y1) + drawPin(x2, y2) + drawPin(x1, y2);
+        } else {
+          const p1 = [cx, cy - 36], p2 = [cx + 38, cy + 32], p3 = [cx - 38, cy + 32];
+          inner += drawStick(p1[0], p1[1], p2[0], p2[1]) + drawStick(p2[0], p2[1], p3[0], p3[1]) + drawStick(p3[0], p3[1], p1[0], p1[1]);
+          inner += drawPin(p1[0], p1[1]) + drawPin(p2[0], p2[1]) + drawPin(p3[0], p3[1]);
+        }
+      });
+      return `<svg viewBox="0 0 360 142" role="img" aria-label="Hình xếp bằng que tính">${inner}</svg>`;
+    }
+    let inner = "";
+    (spec.pieces || []).forEach(p => {
+      if(p.type === "triangle"){
+        inner += `<polygon points="${esc(p.pts)}" fill="${esc(p.fill)}" stroke="${st}" stroke-width="2.5" stroke-linejoin="round"/>`;
+      } else if(p.type === "circle"){
+        inner += `<circle cx="${p.cx}" cy="${p.cy}" r="${p.r}" fill="${esc(p.fill)}" stroke="${st}" stroke-width="2.5"/>`;
+      } else {
+        inner += `<rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="2" fill="${esc(p.fill)}" stroke="${st}" stroke-width="2.5"/>`;
+      }
+    });
+    return `<svg viewBox="0 0 360 180" role="img" aria-label="Tranh ghép hình phẳng">${inner}</svg>`;
+  }
+
+  if(spec.kind === "shape_pattern"){
+    const seq = spec.seq || [];
+    const n = seq.length;
+    const gap = 6;
+    const tileW = Math.min(48, (344 - gap * (n - 1)) / Math.max(n, 1));
+    const tileH = 62;
+    const startX = (360 - (n * tileW + (n - 1) * gap)) / 2;
+    let inner = "";
+    seq.forEach((it, i) => {
+      const x = startX + i * (tileW + gap), y = 18;
+      const cx = x + tileW / 2, cy = y + tileH / 2;
+      if(!it){
+        inner += `<rect x="${x.toFixed(1)}" y="${y}" width="${tileW.toFixed(1)}" height="${tileH}" rx="12" fill="${panel}" stroke="${brand}" stroke-width="2.8" stroke-dasharray="5 3"/>`;
+        inner += `<text x="${cx.toFixed(1)}" y="${(cy + 8).toFixed(1)}" text-anchor="middle" font-size="24" font-weight="900" fill="${brand}">?</text>`;
+      } else {
+        inner += `<rect x="${x.toFixed(1)}" y="${y}" width="${tileW.toFixed(1)}" height="${tileH}" rx="12" fill="${panel}" stroke="${pbd}" stroke-width="1.8"/>`;
+        inner += _svgFlatShape(it.shape, cx, cy, Math.min(28, tileW * 0.60), it.color || "#4DA6FF", 0);
+      }
+    });
+    return `<svg viewBox="0 0 360 98" role="img" aria-label="Dãy quy luật hình phẳng">${inner}</svg>`;
+  }
+
+  if(spec.kind === "solid_shapes"){
+    if(spec.mode === "quad"){
+      const items = spec.items || [];
+      const cardW = 80, gap = 8, startX = (360 - (items.length * cardW + (items.length - 1) * gap)) / 2;
+      let inner = "";
+      items.forEach((it, i) => {
+        const x = startX + i * (cardW + gap), cx = x + cardW / 2;
+        inner += `<rect x="${x.toFixed(1)}" y="6" width="${cardW}" height="132" rx="14" fill="${panel}" stroke="${pbd}" stroke-width="1.8"/>`;
+        inner += _svgSolid(it.solid, cx, 58, 26, it.color || "#4DA6FF", !!it.tall, `spq_${i}`);
+        inner += `<circle cx="${cx.toFixed(1)}" cy="117" r="13" fill="${brand}" opacity="0.16"/>`;
+        inner += `<text x="${cx.toFixed(1)}" y="122" text-anchor="middle" font-size="15" font-weight="900" fill="${ink}">${esc(it.label)}</text>`;
+      });
+      return `<svg viewBox="0 0 360 144" role="img" aria-label="Bốn hình khối 3D">${inner}</svg>`;
+    }
+    if(spec.mode === "pattern"){
+      const seq = spec.seq || [];
+      const n = seq.length, gap = 6;
+      const tileW = Math.min(54, (344 - gap * (n - 1)) / Math.max(n, 1));
+      const tileH = 74, startX = (360 - (n * tileW + (n - 1) * gap)) / 2;
+      let inner = "";
+      seq.forEach((it, i) => {
+        const x = startX + i * (tileW + gap), y = 16, cx = x + tileW / 2, cy = y + tileH / 2;
+        if(!it){
+          inner += `<rect x="${x.toFixed(1)}" y="${y}" width="${tileW.toFixed(1)}" height="${tileH}" rx="12" fill="${panel}" stroke="${brand}" stroke-width="2.8" stroke-dasharray="5 3"/>`;
+          inner += `<text x="${cx.toFixed(1)}" y="${(cy + 8).toFixed(1)}" text-anchor="middle" font-size="24" font-weight="900" fill="${brand}">?</text>`;
+        } else {
+          inner += `<rect x="${x.toFixed(1)}" y="${y}" width="${tileW.toFixed(1)}" height="${tileH}" rx="12" fill="${panel}" stroke="${pbd}" stroke-width="1.8"/>`;
+          inner += _svgSolid(it.solid, cx, cy, 17, it.color || "#4DA6FF", false, `spp_${i}`);
+        }
+      });
+      return `<svg viewBox="0 0 360 106" role="img" aria-label="Quy luật hình khối">${inner}</svg>`;
+    }
+    const cubes = (spec.cubes || []).slice();
+    cubes.sort((a, b) => (a[0] + a[1]) - (b[0] + b[1]) || a[2] - b[2]);
+    const u = cubes.length >= 9 ? 25 : 29;
+    const dx = u * 0.866, dy = u * 0.5;
+    const pts = cubes.map(([x, y, z]) => [(x - y) * dx, (x + y) * dy - z * u]);
+    const minX = Math.min(...pts.map(p => p[0])) - u;
+    const maxX = Math.max(...pts.map(p => p[0])) + u;
+    const minY = Math.min(...pts.map(p => p[1])) - u;
+    const maxY = Math.max(...pts.map(p => p[1])) + u;
+    const ox = 180 - (minX + maxX) / 2;
+    const oy = 90 - (minY + maxY) / 2;
+    let inner = "";
+    cubes.forEach(([x, y, z]) => {
+      const cx = ox + (x - y) * dx;
+      const cy = oy + (x + y) * dy - z * u;
+      inner += _svgIsoBox(cx, cy, u, u, u, spec.color || "#4DA6FF");
+    });
+    return `<svg viewBox="0 0 360 180" role="img" aria-label="Tổ hợp khối lập phương">${inner}</svg>`;
+  }
+
+  if(spec.kind === "spatial_line"){
+    if(spec.mode === "train"){
+      const cars = spec.cars || [1, 2, 3];
+      const palette = ["#4DA6FF", "#58CC62", "#FFB830", "#9B78FF", "#FF6B9D"];
+      const n = cars.length;
+      const engW = 66, carW = n >= 5 ? 46 : 52, gap = 8;
+      const totalW = engW + n * (carW + gap);
+      const startX = (360 - totalW) / 2;
+      const yBase = 104;
+      let inner = `<line x1="12" y1="${yBase + 16}" x2="348" y2="${yBase + 16}" stroke="${pbd}" stroke-width="4" stroke-linecap="round"/>`;
+      inner += `<text x="${(startX + 4).toFixed(1)}" y="24" font-size="12.5" font-weight="800" fill="${brand}">← Phía trước (Đầu tàu)</text>`;
+      const ex = startX;
+      inner += `<circle cx="${(ex+12).toFixed(1)}" cy="38" r="5" fill="${pbd}" opacity="0.7"/>
+                <circle cx="${(ex+22).toFixed(1)}" cy="31" r="6.5" fill="${pbd}" opacity="0.5"/>
+                <rect x="${(ex+10).toFixed(1)}" y="44" width="12" height="18" rx="3" fill="#525B66" stroke="${st}" stroke-width="1.8"/>
+                <polygon points="${(ex-6).toFixed(1)},${yBase} ${(ex+6).toFixed(1)},${yBase-16} ${(ex+6).toFixed(1)},${yBase}" fill="#FFB830" stroke="${st}" stroke-width="1.8" stroke-linejoin="round"/>
+                <rect x="${(ex+4).toFixed(1)}" y="62" width="34" height="42" rx="6" fill="#FF5E5E" stroke="${st}" stroke-width="2"/>
+                <rect x="${(ex+36).toFixed(1)}" y="48" width="30" height="56" rx="6" fill="#E64848" stroke="${st}" stroke-width="2"/>
+                <rect x="${(ex+42).toFixed(1)}" y="55" width="18" height="16" rx="4" fill="#D8F3FF" stroke="${st}" stroke-width="1.6"/>
+                <circle cx="${(ex+6).toFixed(1)}" cy="72" r="4" fill="#FFE066" stroke="${st}" stroke-width="1.4"/>
+                <circle cx="${(ex+18).toFixed(1)}" cy="${yBase+6}" r="9" fill="#3B424D" stroke="${st}" stroke-width="2"/>
+                <circle cx="${(ex+52).toFixed(1)}" cy="${yBase+6}" r="9" fill="#3B424D" stroke="${st}" stroke-width="2"/>`;
+      cars.forEach((num, i) => {
+        const cx = startX + engW + gap + i * (carW + gap);
+        const col = palette[i % palette.length];
+        const isFocus = spec.focusCar === num;
+        inner += `<line x1="${(cx - gap).toFixed(1)}" y1="${yBase-10}" x2="${cx.toFixed(1)}" y2="${yBase-10}" stroke="${st}" stroke-width="3.2"/>`;
+        inner += `<rect x="${cx.toFixed(1)}" y="60" width="${carW}" height="44" rx="8" fill="${col}" stroke="${isFocus ? brand : st}" stroke-width="${isFocus ? 3.2 : 2}"/>`;
+        inner += `<circle cx="${(cx + carW/2).toFixed(1)}" cy="82" r="13.5" fill="#FFFFFF" stroke="${st}" stroke-width="1.6"/>`;
+        inner += `<text x="${(cx + carW/2).toFixed(1)}" y="88" text-anchor="middle" font-size="16" font-weight="900" fill="#2A2420">${num}</text>`;
+        inner += `<circle cx="${(cx+12).toFixed(1)}" cy="${yBase+6}" r="8" fill="#3B424D" stroke="${st}" stroke-width="1.8"/>`;
+        inner += `<circle cx="${(cx+carW-12).toFixed(1)}" cy="${yBase+6}" r="8" fill="#3B424D" stroke="${st}" stroke-width="1.8"/>`;
+      });
+      return `<svg viewBox="0 0 360 132" role="img" aria-label="Đoàn tàu đánh số toa">${inner}</svg>`;
+    }
+    const items = spec.items || [];
+    const n = items.length;
+    const gap = 8;
+    const boxW = Math.min(72, (340 - gap * (n - 1)) / Math.max(n, 1));
+    const startX = (360 - (n * boxW + (n - 1) * gap)) / 2;
+    const topY = spec.showArrows ? 32 : 16;
+    let inner = "";
+    if(spec.showArrows){
+      inner += `<text x="16" y="21" font-size="13" font-weight="800" fill="${brand}">← Trái</text>
+                <text x="344" y="21" text-anchor="end" font-size="13" font-weight="800" fill="${brand}">Phải →</text>`;
+    }
+    items.forEach((it, i) => {
+      const x = startX + i * (boxW + gap);
+      inner += `<rect x="${x.toFixed(1)}" y="${topY}" width="${boxW.toFixed(1)}" height="78" rx="14" fill="${panel}" stroke="${pbd}" stroke-width="2"/>`;
+      inner += _svgItem(it, x + boxW / 2, topY + 39, n >= 5 ? 0.96 : 1.12, false);
+    });
+    return `<svg viewBox="0 0 360 ${topY + 90}" role="img" aria-label="Hàng ngang đồ vật">${inner}</svg>`;
+  }
+
+  if(spec.kind === "spatial_vertical"){
+    if(spec.mode === "traffic_light"){
+      return `<svg viewBox="0 0 320 170" role="img" aria-label="Đèn giao thông">
+        <line x1="70" y1="162" x2="250" y2="162" stroke="${pbd}" stroke-width="4" stroke-linecap="round"/>
+        <rect x="152" y="128" width="16" height="34" fill="#687382" stroke="${st}" stroke-width="2"/>
+        <rect x="128" y="10" width="64" height="122" rx="16" fill="#2D3442" stroke="${st}" stroke-width="2.4"/>
+        <circle cx="160" cy="36" r="16" fill="#FF4D4F" stroke="#FFFFFF" stroke-width="2.2"/>
+        <circle cx="160" cy="71" r="16" fill="#FFC53D" stroke="#FFFFFF" stroke-width="2.2"/>
+        <circle cx="160" cy="106" r="16" fill="#46C952" stroke="#FFFFFF" stroke-width="2.2"/>
+      </svg>`;
+    }
+    if(spec.mode === "shelf"){
+      const shelves = spec.shelves || [[],[],[]];
+      let inner = `<rect x="48" y="8" width="244" height="162" rx="12" fill="#D9A066" stroke="${st}" stroke-width="2.4"/>`;
+      const rowY = [14, 66, 118];
+      rowY.forEach((ry, rIdx) => {
+        inner += `<rect x="58" y="${ry}" width="224" height="44" rx="6" fill="${panel}" stroke="#A8703E" stroke-width="1.6"/>`;
+        const arr = shelves[rIdx] || [];
+        const step = Math.min(46, 204 / Math.max(arr.length, 1));
+        const sx = 170 - ((arr.length - 1) * step) / 2;
+        arr.forEach((it, i) => {
+          inner += _svgItem(it, sx + i * step, ry + 23, 0.82, false);
+        });
+      });
+      return `<svg viewBox="0 0 340 178" role="img" aria-label="Kệ tủ 3 tầng">${inner}</svg>`;
+    }
+    const rows = spec.rows || [1, 2, 3];
+    const rowCols = ["#FF7A59", "#FFB830", "#4DA6FF"];
+    const bw = 48, bh = 36, bgap = 5;
+    let inner = `<line x1="28" y1="148" x2="312" y2="148" stroke="${pbd}" stroke-width="4" stroke-linecap="round"/>`;
+    rows.forEach((cnt, rIdx) => {
+      const y = 26 + rIdx * (bh + 4);
+      const totalW = cnt * bw + (cnt - 1) * bgap;
+      const sx = 170 - totalW / 2;
+      const col = rowCols[rIdx % rowCols.length];
+      for(let i = 0; i < cnt; i++){
+        const x = sx + i * (bw + bgap);
+        inner += `<rect x="${x.toFixed(1)}" y="${y}" width="${bw}" height="${bh}" rx="6" fill="${col}" stroke="${st}" stroke-width="2.2"/>`;
+        inner += `<line x1="${(x+6).toFixed(1)}" y1="${y+7}" x2="${(x+bw-6).toFixed(1)}" y2="${y+7}" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" opacity="0.45"/>`;
+      }
+    });
+    return `<svg viewBox="0 0 340 160" role="img" aria-label="Chồng gạch 3 hàng">${inner}</svg>`;
+  }
+  return "";
 }
 
 /* ===== VIEWS ===== */
@@ -5683,6 +6428,7 @@ V.home=()=>{
   const hasCheerToday = p.cheer && p.cheer.date === today() && S.cheerSeenDate !== today();
 
   if(x.grade === 0){ mamPreloadVoice(); loadMamBank(); }
+  if(x.grade === 1){ if(_lop1VisualLoaded) mergeLop1VisualIntoQ(); else loadLop1VisualBank(); }
   if(x.grade === 0 && !S.mamCustomList){
     const customMamQs = Q.filter(q => q.grade === 0 && q.mode !== "kiemtra");
     const isSleepy = hungry(p);
@@ -5843,15 +6589,20 @@ V.home=()=>{
       const dx = offsets[localIdx % offsets.length];
       const done = isTopicDone(topic, mode, subMode);
       const isStart = globalIdx === firstUnstarted;
+      const topicQs = (x.grade === 1 || x.grade === 4) ? Q.filter(q => q.grade === x.grade && q.mode === mode && (q.subMode || "") === (subMode || "") && q.topic === topic) : [];
+      const showNodeCount = (x.grade === 1 || x.grade === 4) && topicQs.length > 0;
       return `<div class="path-node-wrap ${isStart?"has-start":""}" data-done="${done?1:0}" style="transform:translateX(${dx}px)">
         ${isStart ? `<div class="path-start-tag">BẮT ĐẦU</div>` : ""}
         <div class="node-ring ${done?"done":""}">
           <button type="button" class="path-node ${colCls}" onclick="bg(${globalIdx})" aria-label="${esc(topic)}">
             ${topicIcon(topic, mode, 30)}
-            ${done ? `<span class="node-check">${ico("check", 13)}</span>` : ""}
           </button>
+          ${done ? `<span class="node-check" aria-hidden="true">${ico("check", 13)}</span>` : ""}
         </div>
-        <div class="node-lbl">${esc(topic)}</div>
+        <div class="node-lbl">
+          <div>${esc(topic)}</div>
+          ${showNodeCount ? `<span class="node-cnt">${topicQs.length} câu</span>` : ""}
+        </div>
       </div>`;
     }).join("");
 
@@ -5906,7 +6657,7 @@ V.home=()=>{
     : `<div class="card" style="text-align:center;min-height:200px;display:flex;align-items:center;justify-content:center"><p class="mut" style="margin:0">Chưa có mục học nào cho ${gradeLabel(x.grade)}. Hãy thêm mục học ở trang Quản lí nhé!</p></div>`;
 
   return `
-  ${kidHeader(`Hành trình ${gradeLabel(x.grade)}`, "Chọn bài bất kỳ để luyện ngay (5 câu/lượt)")}
+  ${kidHeader(`Hành trình ${gradeLabel(x.grade)}`, "Chọn bài bất kỳ để làm trọn bộ câu hỏi trong ô")}
   <div class="kid-body">
     ${hasCheerToday ? `
     <button type="button" class="card card-sun w pop-in" style="padding:10px 14px;margin:0 0 10px;justify-content:flex-start;text-align:left;gap:10px;min-height:0" onclick="goTab('sibling')">
@@ -6536,6 +7287,7 @@ V.mam=()=>{
 V.quiz=()=>{
   const s=S.ses,q=s.qs[s.i],g=P0[S.pid].grade,N=s.qs.length;
   const pct = (s.i+(s.fb?1:0))/N*100;
+  const hasSvgVisual = !!(q.visual && typeof q.visual === "object" && q.visual.kind);
   let h=`
   <div class="topbar">
     <button class="icon-btn" onclick="askExitQuiz()">${ico("close", 16)} Dừng</button>
@@ -6543,9 +7295,9 @@ V.quiz=()=>{
     ${utilBtns()}
   </div>
   <div class="bar"><i style="width:${pct}%"></i></div>
-  <div class="q-card pop-in">
+  <div class="q-card pop-in ${hasSvgVisual?"has-svg-visual":""}">
     ${q.image ? `<img class="q-img" src="${esc(q.image)}" alt="Hình minh họa" onclick="zoomImg(this.src)">` : ""}
-    ${q.visual ? `<div class="q-visual">${esc(q.visual)}</div>` : ""}
+    ${hasSvgVisual ? `<div class="q-visual-box">${renderLop1Visual(q.visual)}</div>` : (q.visual ? `<div class="q-visual">${esc(q.visual)}</div>` : "")}
     <div class="q">${esc(q.prompt)}</div>
   </div>`;
 
@@ -6567,7 +7319,7 @@ V.quiz=()=>{
         <div class="modal-ico-badge ${f.ok?"":"bad"}" style="${f.ok?"color:var(--ok);background:var(--card)":""}">${ico(f.ok?"check":"bulb", 26)}</div>
         <div class="big ${f.ok?"ok":"bad"}">${f.ok?okMsg:"Tiếc quá, chưa đúng rồi!"}</div>
         ${f.ok?"":`<p style="font-size:18px;margin:10px 0 6px">Đáp án đúng là: <b style="font-size:22px;color:var(--ok)">${esc(q.answer)}</b></p>`}
-        ${(!f.ok&&q.explanation&&g===4)?`<div class="card card-sun" style="text-align:left;padding:12px 14px;margin:10px 0 0;font-size:15.5px"><b>${ico("bulb", 16, "ico-sun")} Cách giải nè:</b><br>${esc(q.explanation)}</div>`:""}
+        ${(!f.ok&&q.explanation&&(g===4||hasSvgVisual))?`<div class="card card-sun" style="text-align:left;padding:12px 14px;margin:10px 0 0;font-size:15.5px"><b>${ico("bulb", 16, "ico-sun")} Cách giải nè:</b><br>${esc(q.explanation)}</div>`:""}
       </div>
       <button class="${f.ok?"btn-mint":"p"} w" onclick="nx()">${s.i+1<N?`Câu tiếp theo ${ico("arrowRight", 18)}`:`Xem kết quả ${ico("trophy", 18)}`}</button>`;
     }
@@ -6576,7 +7328,10 @@ V.quiz=()=>{
     if(s.att===1 && !s.exam && q.hint) h+=`<div class="card card-sun pop-in" style="padding:10px 14px;margin:8px 0;font-size:15.5px;text-align:left"><b>${ico("bulb", 16, "ico-sun")} Gợi ý nhỏ cho bé:</b> ${esc(q.hint)}</div>`;
     if(q.options){
       const hasLongOpt = q.options.some(o => [...String(o).trim()].length > 4);
-      const gridCls = hasLongOpt ? "" : (q.options.length > 2 ? "g3" : "g2");
+      const hasVeryLongOpt = q.options.some(o => [...String(o).trim()].length > 18);
+      const gridCls = (hasSvgVisual && q.options.length === 4 && !hasVeryLongOpt)
+        ? "g2"
+        : (hasLongOpt ? "" : (q.options.length > 2 ? "g3" : "g2"));
       const optCls = hasLongOpt ? "opt opt-text" : "opt";
       h+=`<div class="grid ${gridCls}" style="margin-top:12px">`
         +q.options.map((o,i)=>`<button class="${optCls}" onclick="ch(${i})">${esc(o)}</button>`).join("")
@@ -6788,6 +7543,7 @@ AT.report=()=>{
   if(!S.rep)return`<div class="card" style="text-align:center"><p class="mut">${ico("refresh", 16)} Đang tải báo cáo 7 ngày…</p></div>`;
   return managedKids().map(x=>{
     const p=D.p[x.id];
+    const doneTopicsHtml = renderAdminDoneTopics(x, p);
     const h=S.rep.filter(r=>r.profileId===x.id&&r.sessionType!=="exam");
     const sum=k=>h.reduce((a,r)=>a+(r[k]||0),0),tot=sum("totalCount"),by={};
     h.forEach(r=>{const b=by[r.topic]||(by[r.topic]={t:0,c:0});b.t+=r.totalCount;b.c+=r.correctCount});
@@ -6826,6 +7582,7 @@ AT.report=()=>{
       </div>
       <div class="mut" style="margin-top:10px">Chủ đề từ yếu đến mạnh:</div>
       ${tp}
+      ${doneTopicsHtml}
       ${wrongHtml}
     </div>`;
   }).join("");
@@ -7186,6 +7943,7 @@ AT.kid=()=>{
 
   const kidCards = managedKids().map(x=>{
     const p=D.p[x.id];
+    const doneTopicsHtml = renderAdminDoneTopics(x, p);
     const ptType = getKidPetType(x.id) || p.pet.type;
     const petTxt = ptType && PET[ptType] ? `${PET[ptType].t[p.pet.level-1]} (Cấp ${p.pet.level}/4)` : "Chưa chọn";
     return `<div class="card">
@@ -7223,7 +7981,8 @@ AT.kid=()=>{
       })()}
       <button class="${p.examEnabled?"btn-sun":""} w" onclick="tx('${x.id}')">
         ${p.examEnabled?`${ico("trophy", 16)} Đang BẬT bài thi cuối kì (bấm để tắt)`:`${ico("key", 16)} Bật bài thi cuối kì cho bé`}
-      </button>`}
+      </button>
+      ${doneTopicsHtml}`}
       ${isSuper ? "" : `<p class="mut" style="margin:10px 0 0;font-size:13px">Muốn đổi mã PIN hoặc chỉnh số sao, phụ huynh nhắn người quản lí hệ thống nhé!</p>`}
     </div>`;
   }).join("");
@@ -7421,11 +8180,120 @@ function toggleHomeSub(subKey){
   S.closedSubs[subKey] = !S.closedSubs[subKey];
   render(true);
 }
+function _canManageKid(kidId){
+  if(S.view !== "admin" || !S.adminRole) return false;
+  if(!kidId || !D.p[kidId]) return false;
+  if(S.adminRole === "super") return true;
+  return S.adminRole === "parent" && S.adminKidId === kidId;
+}
+
+function renderAdminDoneTopics(x, p){
+  if(!x || x.grade === 0 || !p) return "";
+  settle(p);
+  const doneKeys = Array.isArray(p.todayTopics) ? p.todayTopics : [];
+  if(!doneKeys.length){
+    return `<div class="mut" style="margin-top:10px;font-size:13px">${ico("check", 13)} Hôm nay chưa có ô bài nào được tích hoàn thành.</div>`;
+  }
+  return `<div class="admin-done-box">
+    <div class="row" style="gap:8px;flex-wrap:wrap">
+      <span style="font-size:13.5px;font-weight:800">${ico("check", 14, "ico-sun")} Ô bài đã tích hoàn thành hôm nay (${doneKeys.length})</span>
+      ${doneKeys.length > 1 ? `<button type="button" class="btn-pink" style="min-height:28px;min-width:0;padding:2px 10px;border-radius:99px;font-size:12px;border-width:1.5px;border-bottom-width:2px" onclick="askAdminClearAllDone('${x.id}')">Hủy tất cả</button>` : ""}
+    </div>
+    ${doneKeys.map((rk, idx) => `<div class="admin-done-item">
+      <span style="min-width:0;word-break:break-word"><b>✓</b> ${esc(_fmtDoneTopicLabel(x.grade, rk))}</span>
+      <button type="button" class="btn-pink" onclick="askAdminCancelTopicDone('${x.id}',${idx})">${ico("close", 11)} Hủy</button>
+    </div>`).join("")}
+  </div>`;
+}
+
+function _fmtDoneTopicLabel(grade, rawKey){
+  const parts = String(rawKey || "").split("|");
+  if(parts.length >= 3){
+    const sec = modeDisplay(grade, parts[0]);
+    return `${sec ? sec.name + " · " : ""}${parts.slice(2).join("|")}`;
+  }
+  if(parts.length === 2){
+    const sec = modeDisplay(grade, parts[0]);
+    return `${sec ? sec.name + " · " : ""}${parts[1]}`;
+  }
+  return String(rawKey || "");
+}
+
+function askAdminCancelTopicDone(kidId, idx){
+  if(!_canManageKid(kidId)) return;
+  const x = P0[kidId], p = D.p[kidId];
+  const list = Array.isArray(p.todayTopics) ? p.todayTopics : [];
+  if(idx < 0 || idx >= list.length) return;
+  const label = _fmtDoneTopicLabel(x.grade, list[idx]);
+  playSfx("tap");
+  const root = document.getElementById("modal-root");
+  if(!root) return;
+  root.innerHTML = `<div class="modal-bg" onclick="closeModal()">
+    <div class="modal-box pop-in" onclick="event.stopPropagation()">
+      <div class="modal-ico-badge" style="color:var(--sun-sh)">${ico("refresh", 26)}</div>
+      <div class="big" style="font-size:20px">Hủy đánh dấu hoàn thành?</div>
+      <p class="mut" style="margin:8px 0 14px;font-size:15px;line-height:1.45">Bỏ dấu tích đã hoàn thành của bé <b>${esc(x.nick)}</b> ở bài <b>${esc(label)}</b>?<br><span style="font-size:13.5px">(Sao và lịch sử học đã lưu vẫn được giữ nguyên.)</span></p>
+      <div class="grid g2">
+        <button type="button" onclick="closeModal()">Giữ nguyên</button>
+        <button type="button" class="btn-pink" onclick="confirmAdminCancelTopicDone('${kidId}',${idx})">Hủy hoàn thành</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function confirmAdminCancelTopicDone(kidId, idx){
+  if(!_canManageKid(kidId)){ closeModal(); return; }
+  const x = P0[kidId], p = D.p[kidId];
+  const list = Array.isArray(p.todayTopics) ? p.todayTopics.slice() : [];
+  if(idx < 0 || idx >= list.length){ closeModal(); return; }
+  const removed = list.splice(idx, 1)[0];
+  p.todayTopics = list;
+  save();
+  if(cloudOn) push(kidId, ["todayTopics"]);
+  closeModal();
+  playSfx("tap");
+  render(true);
+  showToast(`↩️ Đã hủy hoàn thành "${_fmtDoneTopicLabel(x.grade, removed)}" của ${x.nick}`);
+}
+
+function askAdminClearAllDone(kidId){
+  if(!_canManageKid(kidId)) return;
+  const x = P0[kidId], p = D.p[kidId];
+  const cnt = Array.isArray(p.todayTopics) ? p.todayTopics.length : 0;
+  if(!cnt) return;
+  playSfx("tap");
+  const root = document.getElementById("modal-root");
+  if(!root) return;
+  root.innerHTML = `<div class="modal-bg" onclick="closeModal()">
+    <div class="modal-box pop-in" onclick="event.stopPropagation()">
+      <div class="modal-ico-badge bad">${ico("refresh", 26)}</div>
+      <div class="big" style="font-size:20px">Hủy tất cả ô hoàn thành?</div>
+      <p class="mut" style="margin:8px 0 14px;font-size:15px;line-height:1.45">Bỏ dấu tích hoàn thành hôm nay của cả <b>${cnt} ô bài</b> của bé <b>${esc(x.nick)}</b>?<br><span style="font-size:13.5px">(Sao và lịch sử học đã lưu vẫn được giữ nguyên.)</span></p>
+      <div class="grid g2">
+        <button type="button" onclick="closeModal()">Giữ nguyên</button>
+        <button type="button" class="btn-pink" onclick="confirmAdminClearAllDone('${kidId}')">Hủy tất cả</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function confirmAdminClearAllDone(kidId){
+  if(!_canManageKid(kidId)){ closeModal(); return; }
+  const x = P0[kidId], p = D.p[kidId];
+  p.todayTopics = [];
+  save();
+  if(cloudOn) push(kidId, ["todayTopics"]);
+  closeModal();
+  playSfx("tap");
+  render(true);
+  showToast(`↩️ Đã hủy tất cả ô hoàn thành hôm nay của ${x.nick}`);
+}
+
 function bg(i){
   playSfx("tap");
   const[topic,mode,subMode=""]=TL[i],g=P0[S.pid].grade,rec=prof().recent;
   const pool=Q.filter(q=>q.grade===g&&q.mode===mode&&(q.subMode||"")===(subMode||"")&&q.topic===topic);
-  const qs=shuf(pool.filter(q=>!rec.includes(q.id))).concat(shuf(pool.filter(q=>rec.includes(q.id)))).slice(0,5);
+  const qs=shuf(pool.filter(q=>!rec.includes(q.id))).concat(shuf(pool.filter(q=>rec.includes(q.id))));
   S.ses={topic,mode,subMode,qs,i:0,att:0,first:0,retry:0,wrong:[],mastered:[],fb:null,msg:"",t0:Date.now()};
   S.ans="";S.pad=false;S.padErase=false;S.view="quiz";render();
 }
@@ -9225,7 +10093,7 @@ function saveSectionModal(grade, encSecId, fromCtx){
     secs.push({
       id: targetId,
       name,
-      sub: sub || "Mở khóa tự do · 5 câu/lượt",
+      sub: sub || "Mở khóa tự do · Làm trọn bộ câu hỏi",
       icon: S.secPickIcon || "📘",
       color: S.secPickColor || "brand",
       children: []
@@ -9689,7 +10557,7 @@ function openEditQModal(id){
       <input id="et" list="etl" value="${esc(q.topic)}" placeholder="Chủ đề">
       <datalist id="etl">${tl.map(t=>`<option value="${esc(t)}">`).join("")}</datalist>
       <textarea id="ep" rows="3" placeholder="Đề bài">${esc(q.prompt)}</textarea>
-      <input id="ev" value="${esc(q.visual||"")}" placeholder="Hình minh họa emoji/icon (tùy chọn)">
+      <input id="ev" value="${esc(typeof q.visual === "string" ? q.visual : "")}" placeholder="Hình minh họa emoji/icon (tùy chọn)">
       <input id="ei" value="${esc((q.image&&!q.image.startsWith("data:"))?q.image:"")}" placeholder="Link ảnh https://... (hoặc chọn ảnh bên dưới)">
       <div style="margin:6px 0">
         <label class="icon-btn w" style="justify-content:center;cursor:pointer;min-height:42px">
@@ -10193,6 +11061,7 @@ async function doWipeAll(){
     if(wipeQuestions){
       Q = Q0.slice();
       QA = Q0.map(q => Object.assign({id: q.id}, qd(q)));
+      mergeLop1VisualIntoQ();
     }
     S.pid = null; S.pin = ""; S.pm = ""; S.pmInfo = false; S.adminRole = null; S.adminKidId = null; S.ans = ""; S.ses = null; S.res = null; S.rep = null; S.am = "";
     wiping = false;
@@ -10292,6 +11161,7 @@ function cloudReady(){if(!window.CLOUD)return;cloudOn=true;syncTxt="đang kết 
   } else {
     Q=Q0.slice();
   }
+  mergeLop1VisualIntoQ();
   if(S.view==="admin"&&S.tab==="manage"){
     const mr=document.getElementById("modal-root");
     if(!mr || !mr.innerHTML){
@@ -10302,6 +11172,7 @@ function cloudReady(){if(!window.CLOUD)return;cloudOn=true;syncTxt="đang kết 
     render(true);
   }})}
 if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+loadLop1VisualBank();
 render();
 </script>
 

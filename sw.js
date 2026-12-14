@@ -1,11 +1,12 @@
 /* ===== MATOGETHER PWA SERVICE WORKER ===== */
-const CACHE_NAME = "matogether-v21";
+const CACHE_NAME = "matogether-v27";
 
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./voice.js",
   "./mam_bank.json",
+  "./lop1_visual_bank.json",
   "./manifest.webmanifest"
 ];
 
@@ -59,7 +60,8 @@ function isNetworkFirstAsset(req, pathname) {
     pathname.endsWith("/index.html") ||
     pathname.endsWith(".html") ||
     pathname.endsWith("/voice.js") ||
-    pathname.endsWith("/mam_bank.json")
+    pathname.endsWith("/mam_bank.json") ||
+    pathname.endsWith("/lop1_visual_bank.json")
   );
 }
 

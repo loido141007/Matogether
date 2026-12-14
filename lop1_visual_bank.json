@@ -1,0 +1,3032 @@
+[
+  {
+    "id": "L1V-C1-01",
+    "grade": 1,
+    "topic": "Chủ đề 1 · Nhìn hình đếm & so sánh (0–10)",
+    "mode": "sgk",
+    "type": "tracnghiem",
+    "prompt": "Có bao nhiêu củ cà rốt đã tô màu?",
+    "visual": {
+      "kind": "count_scene",
+      "sub": "colored",
+      "item": "carrot",
+      "total": 5,
+      "colored": 3
+    },
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "answer": "3",
+    "explanation": "Đếm các củ cà rốt có màu cam: 1, 2, 3. Có 3 củ cà rốt đã tô màu."
+  },
+  {
+    "id": "L1V-C1-02",
+    "grade": 1,
+    "topic": "Chủ đề 1 · Nhìn hình đếm & so sánh (0–10)",
+    "mode": "sgk",
+    "type": "dienso",
+    "prompt": "Đếm xem có tất cả bao nhiêu quả táo?",
+    "visual": {
+      "kind": "count_scene",
+      "sub": "total",
+      "item": "apple",
+      "total": 6
+    },
+    "options": null,
+    "answer": "6",
+    "explanation": "Đếm từng quả táo từ trái sang phải: 1, 2, 3, 4, 5, 6. Có 6 quả táo."
+  },
+  {
+    "id": "L1V-C1-03",
+    "grade": 1,
+    "topic": "Chủ đề 1 · Nhìn hình đếm & so sánh (0–10)",
+    "mode": "sgk",
+    "type": "tracnghiem",
+    "prompt": "Trên đĩa có mấy quả trứng?",
+    "visual": {
+      "kind": "count_scene",
+      "sub": "total",
+      "item": "egg",
+      "total": 0
+    },
+    "options": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "answer": "0",
+    "explanation": "Đĩa trống trơn không có quả trứng nào, nên số quả trứng là 0."
+  },
+  {
+    "id": "L1V-C1-04",
+    "grade": 1,
+    "topic": "Chủ đề 1 · Nhìn hình đếm & so sánh (0–10)",
+    "mode": "sgk",
+    "type": "dienso",
+    "prompt": "Có tất cả mấy con cá trong hình?",
+    "visual": {
+      "kind": "count_scene",
+      "sub": "total",
+      "item": "fish",
+      "total": 9
+    },
+    "options": null,
+    "answer": "9",
+    "explanation": "Hàng trên có 5 con cá, hàng dưới có 4 con cá. Tất cả có 9 con cá."
+  },
+  {
+    "id": "L1V-C1-05",
+    "grade": 1,
+    "topic": "Chủ đề 1 · Nhìn hình đếm & so sánh (0–10)",
+    "mode": "sgk",
+    "type": "tracnghiem",
+    "prompt": "Có mấy ngôi sao đã được tô màu vàng?",
+    "visual": {
+      "kind": "count_scene",
+      "sub": "colored",
+      "item": "star",
+      "total": 8,
+      "colored": 5
+    },
+    "options": [
+      "4",
+      "5",
+      "6",
+      "8"
+    ],
+    "answer": "5",
+    "explanation": "Đếm các ngôi sao có màu vàng: 1, 2, 3, 4, 5. Có 5 ngôi sao đã tô màu."
+  },
+  {
+    "id": "L1V-C1-06",
+    "grade": 1,
+    "topic": "Chủ đề 1 · Nhìn hình đếm & so sánh (0–10)",
+    "mode": "sgk",
+    "type": "dienso",
+    "prompt": "Có bao nhiêu bông hoa đã tô màu?",
+    "visual": {
+      "kind": "count_scene",
+      "sub": "colored",
+      "item": "flower",
+      "total": 7,
+      "colored": 4
+    },
+    "options": null,
+    "answer": "4",
+    "explanation": "Đếm các bông hoa có màu hồng: 1, 2, 3, 4. Có 4 bông hoa đã tô màu."
+  },
+  {
+    "id": "L1V-C1-07",
+    "grade": 1,
+    "topic": "Chủ đề 1 · Nhìn hình đếm & so sánh (0–10)",
+    "mode": "sgk",
+    "type": "tracnghiem",
+    "prompt": "Trong tranh có tất cả mấy chú vịt?",
+    "visual": {
+      "kind": "count_scene",
+      "sub": "total",
+      "item": "duck",
+      "total": 10
+    },
+    "options": [
+      "7",
+      "8",
+      "9",
+      "10"
+    ],
+    "answer": "10",
+    "explanation": "Mỗi hàng có 5 chú vịt, 2 hàng có tất cả 10 chú vịt."
+  },
+  {
+    "id": "L1V-C1-08",
+    "grade": 1,
+    "topic": "Chủ đề 1 · Nhìn hình đếm & so sánh (0–10)",
+    "mode": "sgk",
+    "type": "dienso",
+    "prompt": "Cần thêm mấy chiếc bánh để có đủ 6 chiếc?",
+    "visual": {
+      "kind": "count_scene",
+      "sub": "add",
+      "item": "cookie",
+      "current": 4,
+      "target": 6
+    },
+    "options": null,
+    "answer": "2",
+    "explanation": "Trên khay đang có 4 chiếc bánh, còn 2 ô trống. Cần thêm 2 chiếc để đủ 6."
+  },
+  {
+    "id": "L1V-C1-09",
+    "grade": 1,
+    "topic": "Chủ đề 1 · Nhìn hình đếm & so sánh (0–10)",
+    "mode": "sgk",
+    "type": "tracnghiem",
+    "prompt": "Cần thêm mấy chú gà con để có đủ 8 chú?",
+    "visual": {
+      "kind": "count_scene",
+      "sub": "add",
+      "item": "chick",
+      "current": 5,
+      "target": 8
+    },
+    "options": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "answer": "3",
+    "explanation": "Đang có 5 chú gà con, còn 3 chỗ trống. Cần thêm 3 chú gà con để đủ 8."
+  },
+  {
+    "id": "L1V-C1-10",
+    "grade": 1,
+    "topic": "Chủ đề 1 · Nhìn hình đếm & so sánh (0–10)",
+    "mode": "sgk",
+    "type": "dienso",
+    "prompt": "Cần thêm mấy quả bóng bay để có đủ 10 quả?",
+    "visual": {
+      "kind": "count_scene",
+      "sub": "add",
+      "item": "balloon",
+      "current": 7,
+      "target": 10
+    },
+    "options": null,
+    "answer": "3",
+    "explanation": "Đang có 7 quả bóng bay, còn 3 chỗ trống. Cần thêm 3 quả để có đủ 10 quả."
+  },
+  {
+    "id": "L1V-C1-11",
+    "grade": 1,
+    "topic": "Chủ đề 1 · Nhìn hình đếm & so sánh (0–10)",
+    "mode": "sgk",
+    "type": "tracnghiem",
+    "prompt": "Nhìn hình, chọn câu đúng nhất:",
+    "visual": {
+      "kind": "compare_groups",
+      "layout": "rows",
+      "itemA": "apple",
+      "countA": 5,
+      "labelA": "Táo",
+      "itemB": "fish",
+      "countB": 3,
+      "labelB": "Cá"
+    },
+    "options": [
+      "Táo nhiều hơn cá",
+      "Táo ít hơn cá",
+      "Táo bằng cá",
+      "Cá có 5 con"
+    ],
+    "answer": "Táo nhiều hơn cá",
+    "explanation": "Có 5 quả táo và 3 con cá. Vì 5 lớn hơn 3 nên số táo nhiều hơn số cá."
+  },
+  {
+    "id": "L1V-C1-12",
+    "grade": 1,
+    "topic": "Chủ đề 1 · Nhìn hình đếm & so sánh (0–10)",
+    "mode": "sgk",
+    "type": "tracnghiem",
+    "prompt": "So sánh số gà con và số trứng:",
+    "visual": {
+      "kind": "compare_groups",
+      "layout": "rows",
+      "itemA": "chick",
+      "countA": 4,
+      "labelA": "Gà con",
+      "itemB": "egg",
+      "countB": 6,
+      "labelB": "Trứng"
+    },
+    "options": [
+      "Gà con nhiều hơn",
+      "Gà con ít hơn",
+      "Hai nhóm bằng nhau",
+      "Trứng ít hơn"
+    ],
+    "answer": "Gà con ít hơn",
+    "explanation": "Có 4 chú gà con và 6 quả trứng. Vì 4 bé hơn 6 nên số gà con ít hơn số trứng."
+  },
+  {
+    "id": "L1V-C1-13",
+    "grade": 1,
+    "topic": "Chủ đề 1 · Nhìn hình đếm & so sánh (0–10)",
+    "mode": "sgk",
+    "type": "tracnghiem",
+    "prompt": "So sánh số bông hoa và số ngôi sao:",
+    "visual": {
+      "kind": "compare_groups",
+      "layout": "rows",
+      "itemA": "flower",
+      "countA": 5,
+      "labelA": "Hoa",
+      "itemB": "star",
+      "countB": 5,
+      "labelB": "Sao"
+    },
+    "options": [
+      "Hoa nhiều hơn sao",
+      "Hoa ít hơn sao",
+      "Hoa và sao bằng nhau",
+      "Sao nhiều hơn hoa"
+    ],
+    "answer": "Hoa và sao bằng nhau",
+    "explanation": "Mỗi bông hoa đều ghép cặp vừa đủ với 1 ngôi sao (đều có 5), nên hai nhóm bằng nhau."
+  },
+  {
+    "id": "L1V-C1-14",
+    "grade": 1,
+    "topic": "Chủ đề 1 · Nhìn hình đếm & so sánh (0–10)",
+    "mode": "sgk",
+    "type": "tracnghiem",
+    "prompt": "Nhóm nào có số lượng ít hơn?",
+    "visual": {
+      "kind": "compare_groups",
+      "layout": "rows",
+      "itemA": "carrot",
+      "countA": 7,
+      "labelA": "Cà rốt",
+      "itemB": "cookie",
+      "countB": 4,
+      "labelB": "Bánh"
+    },
+    "options": [
+      "Nhóm cà rốt",
+      "Nhóm bánh",
+      "Bằng nhau",
+      "Cả hai đều có 7"
+    ],
+    "answer": "Nhóm bánh",
+    "explanation": "Cà rốt có 7 củ, bánh có 4 chiếc. Vì 4 bé hơn 7 nên nhóm bánh ít hơn."
+  },
+  {
+    "id": "L1V-C1-15",
+    "grade": 1,
+    "topic": "Chủ đề 1 · Nhìn hình đếm & so sánh (0–10)",
+    "mode": "sgk",
+    "type": "tracnghiem",
+    "prompt": "Nhóm nào có số lượng nhiều hơn?",
+    "visual": {
+      "kind": "compare_groups",
+      "layout": "rows",
+      "itemA": "duck",
+      "countA": 6,
+      "labelA": "Vịt",
+      "itemB": "balloon",
+      "countB": 8,
+      "labelB": "Bóng bay"
+    },
+    "options": [
+      "Nhóm vịt",
+      "Nhóm bóng bay",
+      "Hai nhóm bằng nhau",
+      "Nhóm vịt có 8"
+    ],
+    "answer": "Nhóm bóng bay",
+    "explanation": "Có 6 chú vịt và 8 quả bóng bay. Vì 8 lớn hơn 6 nên nhóm bóng bay nhiều hơn."
+  },
+  {
+    "id": "L1V-C1-16",
+    "grade": 1,
+    "topic": "Chủ đề 1 · Nhìn hình đếm & so sánh (0–10)",
+    "mode": "sgk",
+    "type": "tracnghiem",
+    "prompt": "Chọn dấu thích hợp điền vào ô ?:",
+    "visual": {
+      "kind": "compare_groups",
+      "layout": "sides",
+      "itemA": "apple",
+      "countA": 6,
+      "labelA": "Bên trái",
+      "itemB": "apple",
+      "countB": 4,
+      "labelB": "Bên phải"
+    },
+    "options": [
+      ">",
+      "<",
+      "=",
+      "+"
+    ],
+    "answer": ">",
+    "explanation": "Bên trái có 6 quả táo, bên phải có 4 quả táo. Ta điền dấu > (6 > 4)."
+  },
+  {
+    "id": "L1V-C1-17",
+    "grade": 1,
+    "topic": "Chủ đề 1 · Nhìn hình đếm & so sánh (0–10)",
+    "mode": "sgk",
+    "type": "tracnghiem",
+    "prompt": "Chọn dấu thích hợp điền vào ô ?:",
+    "visual": {
+      "kind": "compare_groups",
+      "layout": "sides",
+      "itemA": "star",
+      "countA": 3,
+      "labelA": "Bên trái",
+      "itemB": "star",
+      "countB": 7,
+      "labelB": "Bên phải"
+    },
+    "options": [
+      ">",
+      "<",
+      "=",
+      "+"
+    ],
+    "answer": "<",
+    "explanation": "Bên trái có 3 ngôi sao, bên phải có 7 ngôi sao. Ta điền dấu < (3 < 7)."
+  },
+  {
+    "id": "L1V-C1-18",
+    "grade": 1,
+    "topic": "Chủ đề 1 · Nhìn hình đếm & so sánh (0–10)",
+    "mode": "sgk",
+    "type": "tracnghiem",
+    "prompt": "Chọn dấu thích hợp điền vào ô ?:",
+    "visual": {
+      "kind": "compare_groups",
+      "layout": "sides",
+      "itemA": "fish",
+      "countA": 6,
+      "labelA": "Bên trái",
+      "itemB": "fish",
+      "countB": 6,
+      "labelB": "Bên phải"
+    },
+    "options": [
+      ">",
+      "<",
+      "=",
+      "+"
+    ],
+    "answer": "=",
+    "explanation": "Bên trái có 6 con cá, bên phải cũng có 6 con cá. Ta điền dấu = (6 = 6)."
+  },
+  {
+    "id": "L1V-C1-19",
+    "grade": 1,
+    "topic": "Chủ đề 1 · Nhìn hình đếm & so sánh (0–10)",
+    "mode": "sgk",
+    "type": "tracnghiem",
+    "prompt": "Chọn dấu thích hợp điền vào ô ?:",
+    "visual": {
+      "kind": "compare_groups",
+      "layout": "sides",
+      "itemA": "carrot",
+      "countA": 9,
+      "labelA": "Bên trái",
+      "itemB": "carrot",
+      "countB": 8,
+      "labelB": "Bên phải"
+    },
+    "options": [
+      ">",
+      "<",
+      "=",
+      "+"
+    ],
+    "answer": ">",
+    "explanation": "Bên trái có 9 củ cà rốt, bên phải có 8 củ cà rốt. Vì 9 > 8 nên điền dấu >."
+  },
+  {
+    "id": "L1V-C1-20",
+    "grade": 1,
+    "topic": "Chủ đề 1 · Nhìn hình đếm & so sánh (0–10)",
+    "mode": "sgk",
+    "type": "tracnghiem",
+    "prompt": "Chọn dấu thích hợp điền vào ô ?:",
+    "visual": {
+      "kind": "compare_groups",
+      "layout": "sides",
+      "itemA": "flower",
+      "countA": 5,
+      "labelA": "Bên trái",
+      "itemB": "flower",
+      "countB": 10,
+      "labelB": "Bên phải"
+    },
+    "options": [
+      ">",
+      "<",
+      "=",
+      "+"
+    ],
+    "answer": "<",
+    "explanation": "Bên trái có 5 bông hoa, bên phải có 10 bông hoa. Vì 5 < 10 nên điền dấu <."
+  },
+  {
+    "id": "L1V-C1-21",
+    "grade": 1,
+    "topic": "Chủ đề 1 · Nhìn hình đếm & so sánh (0–10)",
+    "mode": "sgk",
+    "type": "tracnghiem",
+    "prompt": "Điền số thích hợp vào dấu ?:",
+    "visual": {
+      "kind": "split_merge",
+      "total": 4,
+      "left": 1,
+      "right": 3,
+      "hide": "total",
+      "dotColor": "#FF6B6B"
+    },
+    "options": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "answer": "4",
+    "explanation": "Gộp 1 chấm và 3 chấm được 4 chấm (1 + 3 = 4)."
+  },
+  {
+    "id": "L1V-C1-22",
+    "grade": 1,
+    "topic": "Chủ đề 1 · Nhìn hình đếm & so sánh (0–10)",
+    "mode": "sgk",
+    "type": "dienso",
+    "prompt": "Gộp hai nhóm chấm lại được mấy?",
+    "visual": {
+      "kind": "split_merge",
+      "total": 5,
+      "left": 2,
+      "right": 3,
+      "hide": "total",
+      "dotColor": "#FF9F1C"
+    },
+    "options": null,
+    "answer": "5",
+    "explanation": "Gộp 2 chấm và 3 chấm được 5 chấm (2 + 3 = 5)."
+  },
+  {
+    "id": "L1V-C1-23",
+    "grade": 1,
+    "topic": "Chủ đề 1 · Nhìn hình đếm & so sánh (0–10)",
+    "mode": "sgk",
+    "type": "dienso",
+    "prompt": "Tách 6 gồm 2 và mấy?",
+    "visual": {
+      "kind": "split_merge",
+      "total": 6,
+      "left": 2,
+      "right": 4,
+      "hide": "right",
+      "dotColor": "#2EC4B6"
+    },
+    "options": null,
+    "answer": "4",
+    "explanation": "Tách 6 gồm 2 và 4 (vì 2 + 4 = 6)."
+  },
+  {
+    "id": "L1V-C1-24",
+    "grade": 1,
+    "topic": "Chủ đề 1 · Nhìn hình đếm & so sánh (0–10)",
+    "mode": "sgk",
+    "type": "tracnghiem",
+    "prompt": "Tách 7 gồm mấy và 3?",
+    "visual": {
+      "kind": "split_merge",
+      "total": 7,
+      "left": 4,
+      "right": 3,
+      "hide": "left",
+      "dotColor": "#7B61FF"
+    },
+    "options": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "answer": "4",
+    "explanation": "Tách 7 gồm 4 và 3 (vì 4 + 3 = 7)."
+  },
+  {
+    "id": "L1V-C1-25",
+    "grade": 1,
+    "topic": "Chủ đề 1 · Nhìn hình đếm & so sánh (0–10)",
+    "mode": "sgk",
+    "type": "dienso",
+    "prompt": "Điền số thích hợp vào dấu ?:",
+    "visual": {
+      "kind": "split_merge",
+      "total": 8,
+      "left": 5,
+      "right": 3,
+      "hide": "total",
+      "dotColor": "#FF6B9D"
+    },
+    "options": null,
+    "answer": "8",
+    "explanation": "Gộp 5 chấm và 3 chấm được 8 chấm (5 + 3 = 8)."
+  },
+  {
+    "id": "L1V-C1-26",
+    "grade": 1,
+    "topic": "Chủ đề 1 · Nhìn hình đếm & so sánh (0–10)",
+    "mode": "sgk",
+    "type": "tracnghiem",
+    "prompt": "Tách 8 gồm 4 và mấy?",
+    "visual": {
+      "kind": "split_merge",
+      "total": 8,
+      "left": 4,
+      "right": 4,
+      "hide": "right",
+      "dotColor": "#4DA6FF"
+    },
+    "options": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "answer": "4",
+    "explanation": "Tách 8 gồm 4 và 4 (vì 4 + 4 = 8)."
+  },
+  {
+    "id": "L1V-C1-27",
+    "grade": 1,
+    "topic": "Chủ đề 1 · Nhìn hình đếm & so sánh (0–10)",
+    "mode": "sgk",
+    "type": "dienso",
+    "prompt": "Tách 9 gồm mấy và 4?",
+    "visual": {
+      "kind": "split_merge",
+      "total": 9,
+      "left": 5,
+      "right": 4,
+      "hide": "left",
+      "dotColor": "#46B84C"
+    },
+    "options": null,
+    "answer": "5",
+    "explanation": "Tách 9 gồm 5 và 4 (vì 5 + 4 = 9)."
+  },
+  {
+    "id": "L1V-C1-28",
+    "grade": 1,
+    "topic": "Chủ đề 1 · Nhìn hình đếm & so sánh (0–10)",
+    "mode": "sgk",
+    "type": "dienso",
+    "prompt": "Gộp 6 và 3 được mấy?",
+    "visual": {
+      "kind": "split_merge",
+      "total": 9,
+      "left": 6,
+      "right": 3,
+      "hide": "total",
+      "dotColor": "#FF8C42"
+    },
+    "options": null,
+    "answer": "9",
+    "explanation": "Gộp 6 chấm và 3 chấm được 9 chấm (6 + 3 = 9)."
+  },
+  {
+    "id": "L1V-C1-29",
+    "grade": 1,
+    "topic": "Chủ đề 1 · Nhìn hình đếm & so sánh (0–10)",
+    "mode": "sgk",
+    "type": "tracnghiem",
+    "prompt": "Tách 10 gồm 7 và mấy?",
+    "visual": {
+      "kind": "split_merge",
+      "total": 10,
+      "left": 7,
+      "right": 3,
+      "hide": "right",
+      "dotColor": "#E85D75"
+    },
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "answer": "3",
+    "explanation": "Tách 10 gồm 7 và 3 (vì 7 + 3 = 10)."
+  },
+  {
+    "id": "L1V-C1-30",
+    "grade": 1,
+    "topic": "Chủ đề 1 · Nhìn hình đếm & so sánh (0–10)",
+    "mode": "sgk",
+    "type": "dienso",
+    "prompt": "Tách 10 gồm mấy và 6?",
+    "visual": {
+      "kind": "split_merge",
+      "total": 10,
+      "left": 4,
+      "right": 6,
+      "hide": "left",
+      "dotColor": "#3AA6FF"
+    },
+    "options": null,
+    "answer": "4",
+    "explanation": "Tách 10 gồm 4 và 6 (vì 4 + 6 = 10)."
+  },
+  {
+    "id": "L1V-C2-01",
+    "grade": 1,
+    "topic": "Chủ đề 2 · Hình phẳng & Xếp hình",
+    "mode": "sgk",
+    "type": "tracnghiem",
+    "prompt": "Hình dưới đây là hình gì?",
+    "visual": {
+      "kind": "flat_shape_id",
+      "mode": "single",
+      "shape": "triangle",
+      "color": "#FF7A59",
+      "rotate": 0
+    },
+    "options": [
+      "Hình vuông",
+      "Hình tròn",
+      "Hình tam giác",
+      "Hình chữ nhật"
+    ],
+    "answer": "Hình tam giác",
+    "explanation": "Hình có 3 cạnh thẳng và 3 góc nhọn, đó là hình tam giác."
+  },
+  {
+    "id": "L1V-C2-02",
+    "grade": 1,
+    "topic": "Chủ đề 2 · Hình phẳng & Xếp hình",
+    "mode": "sgk",
+    "type": "tracnghiem",
+    "prompt": "Hình dưới đây là hình gì?",
+    "visual": {
+      "kind": "flat_shape_id",
+      "mode": "single",
+      "shape": "square",
+      "color": "#4DA6FF",
+      "rotate": 0
+    },
+    "options": [
+      "Hình vuông",
+      "Hình tròn",
+      "Hình tam giác",
+      "Hình chữ nhật"
+    ],
+    "answer": "Hình vuông",
+    "explanation": "Hình có 4 cạnh bằng nhau và 4 góc vuông, đó là hình vuông."
+  },
+  {
+    "id": "L1V-C2-03",
+    "grade": 1,
+    "topic": "Chủ đề 2 · Hình phẳng & Xếp hình",
+    "mode": "sgk",
+    "type": "tracnghiem",
+    "prompt": "Hình dưới đây là hình gì?",
+    "visual": {
+      "kind": "flat_shape_id",
+      "mode": "single",
+      "shape": "circle",
+      "color": "#FFB830",
+      "rotate": 0
+    },
+    "options": [
+      "Hình vuông",
+      "Hình tròn",
+      "Hình tam giác",
+      "Hình chữ nhật"
+    ],
+    "answer": "Hình tròn",
+    "explanation": "Hình có đường viền cong tròn khép kín, không có góc, đó là hình tròn."
+  },
+  {
+    "id": "L1V-C2-04",
+    "grade": 1,
+    "topic": "Chủ đề 2 · Hình phẳng & Xếp hình",
+    "mode": "sgk",
+    "type": "tracnghiem",
+    "prompt": "Hình dưới đây là hình gì?",
+    "visual": {
+      "kind": "flat_shape_id",
+      "mode": "single",
+      "shape": "rectangle",
+      "color": "#46B84C",
+      "rotate": 0
+    },
+    "options": [
+      "Hình vuông",
+      "Hình tròn",
+      "Hình tam giác",
+      "Hình chữ nhật"
+    ],
+    "answer": "Hình chữ nhật",
+    "explanation": "Hình có 4 góc vuông, 2 cạnh dài bằng nhau và 2 cạnh ngắn bằng nhau, đó là hình chữ nhật."
+  },
+  {
+    "id": "L1V-C2-05",
+    "grade": 1,
+    "topic": "Chủ đề 2 · Hình phẳng & Xếp hình",
+    "mode": "sgk",
+    "type": "tracnghiem",
+    "prompt": "Hình xoay nghiêng này là hình gì?",
+    "visual": {
+      "kind": "flat_shape_id",
+      "mode": "single",
+      "shape": "triangle",
+      "color": "#9B78FF",
+      "rotate": 18
+    },
+    "options": [
+      "Hình vuông",
+      "Hình tròn",
+      "Hình tam giác",
+      "Hình chữ nhật"
+    ],
+    "answer": "Hình tam giác",
+    "explanation": "Dù xoay nghiêng, hình vẫn có 3 cạnh thẳng và 3 đỉnh nên vẫn là hình tam giác."
+  },
+  {
+    "id": "L1V-C2-06",
+    "grade": 1,
+    "topic": "Chủ đề 2 · Hình phẳng & Xếp hình",
+    "mode": "sgk",
+    "type": "tracnghiem",
+    "prompt": "Hình nào là hình tam giác?",
+    "visual": {
+      "kind": "flat_shape_id",
+      "mode": "quad",
+      "items": [
+        {
+          "label": "A",
+          "shape": "circle",
+          "color": "#FFB830"
+        },
+        {
+          "label": "B",
+          "shape": "square",
+          "color": "#4DA6FF"
+        },
+        {
+          "label": "C",
+          "shape": "triangle",
+          "color": "#FF6B6B"
+        },
+        {
+          "label": "D",
+          "shape": "rectangle",
+          "color": "#46B84C"
+        }
+      ]
+    },
+    "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "answer": "C",
+    "explanation": "Hình C có 3 cạnh và 3 góc, đó là hình tam giác."
+  },
+  {
+    "id": "L1V-C2-07",
+    "grade": 1,
+    "topic": "Chủ đề 2 · Hình phẳng & Xếp hình",
+    "mode": "sgk",
+    "type": "tracnghiem",
+    "prompt": "Hình nào là hình chữ nhật?",
+    "visual": {
+      "kind": "flat_shape_id",
+      "mode": "quad",
+      "items": [
+        {
+          "label": "A",
+          "shape": "square",
+          "color": "#7B61FF"
+        },
+        {
+          "label": "B",
+          "shape": "rectangle",
+          "color": "#32C48D"
+        },
+        {
+          "label": "C",
+          "shape": "triangle",
+          "color": "#FF9642"
+        },
+        {
+          "label": "D",
+          "shape": "circle",
+          "color": "#FF6B9D"
+        }
+      ]
+    },
+    "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "answer": "B",
+    "explanation": "Hình B dài hơn chiều cao và có 4 góc vuông, đó là hình chữ nhật."
+  },
+  {
+    "id": "L1V-C2-08",
+    "grade": 1,
+    "topic": "Chủ đề 2 · Hình phẳng & Xếp hình",
+    "mode": "sgk",
+    "type": "tracnghiem",
+    "prompt": "Hình nào là hình tròn?",
+    "visual": {
+      "kind": "flat_shape_id",
+      "mode": "quad",
+      "items": [
+        {
+          "label": "A",
+          "shape": "rectangle",
+          "color": "#4DA6FF"
+        },
+        {
+          "label": "B",
+          "shape": "triangle",
+          "color": "#46B84C"
+        },
+        {
+          "label": "C",
+          "shape": "square",
+          "color": "#FF9642"
+        },
+        {
+          "label": "D",
+          "shape": "circle",
+          "color": "#FF6B6B"
+        }
+      ]
+    },
+    "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "answer": "D",
+    "explanation": "Hình D có đường viền tròn đều, không có cạnh thẳng, đó là hình tròn."
+  },
+  {
+    "id": "L1V-C2-09",
+    "grade": 1,
+    "topic": "Chủ đề 2 · Hình phẳng & Xếp hình",
+    "mode": "sgk",
+    "type": "tracnghiem",
+    "prompt": "Hình nào KHÔNG phải hình vuông?",
+    "visual": {
+      "kind": "flat_shape_id",
+      "mode": "quad",
+      "items": [
+        {
+          "label": "A",
+          "shape": "square",
+          "color": "#4DA6FF",
+          "rotate": 0
+        },
+        {
+          "label": "B",
+          "shape": "rectangle",
+          "color": "#FF7A59",
+          "rotate": 0
+        },
+        {
+          "label": "C",
+          "shape": "square",
+          "color": "#46B84C",
+          "rotate": 12
+        },
+        {
+          "label": "D",
+          "shape": "square",
+          "color": "#FFB830",
+          "rotate": -10
+        }
+      ]
+    },
+    "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "answer": "B",
+    "explanation": "Các hình A, C, D đều có 4 cạnh bằng nhau (hình vuông). Riêng hình B là hình chữ nhật."
+  },
+  {
+    "id": "L1V-C2-10",
+    "grade": 1,
+    "topic": "Chủ đề 2 · Hình phẳng & Xếp hình",
+    "mode": "sgk",
+    "type": "tracnghiem",
+    "prompt": "Hình nào là hình vuông?",
+    "visual": {
+      "kind": "flat_shape_id",
+      "mode": "quad",
+      "items": [
+        {
+          "label": "A",
+          "shape": "square",
+          "color": "#32C48D",
+          "rotate": 0
+        },
+        {
+          "label": "B",
+          "shape": "rectangle",
+          "color": "#4DA6FF",
+          "rotate": 0
+        },
+        {
+          "label": "C",
+          "shape": "circle",
+          "color": "#FFB830",
+          "rotate": 0
+        },
+        {
+          "label": "D",
+          "shape": "triangle",
+          "color": "#FF6B9D",
+          "rotate": 0
+        }
+      ]
+    },
+    "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "answer": "A",
+    "explanation": "Hình A có 4 cạnh bằng nhau và 4 góc vuông, đó là hình vuông."
+  },
+  {
+    "id": "L1V-C2-11",
+    "grade": 1,
+    "topic": "Chủ đề 2 · Hình phẳng & Xếp hình",
+    "mode": "sgk",
+    "type": "dienso",
+    "prompt": "Trong bức tranh ngôi nhà có mấy hình chữ nhật?",
+    "visual": {
+      "kind": "composite_shapes",
+      "mode": "picture",
+      "target": "rectangle",
+      "pieces": [
+        {
+          "type": "triangle",
+          "pts": "88,82 148,26 208,82",
+          "fill": "#FF6B6B"
+        },
+        {
+          "type": "square",
+          "x": 98,
+          "y": 82,
+          "w": 84,
+          "h": 84,
+          "fill": "#FFE082"
+        },
+        {
+          "type": "rectangle",
+          "x": 182,
+          "y": 112,
+          "w": 44,
+          "h": 54,
+          "fill": "#6EC1FF"
+        },
+        {
+          "type": "rectangle",
+          "x": 268,
+          "y": 106,
+          "w": 18,
+          "h": 60,
+          "fill": "#C98A5B"
+        },
+        {
+          "type": "circle",
+          "cx": 277,
+          "cy": 76,
+          "r": 30,
+          "fill": "#58CC62"
+        }
+      ]
+    },
+    "options": null,
+    "answer": "2",
+    "explanation": "Có 2 hình chữ nhật: phần gian bên phải màu xanh dương và thân cây màu nâu."
+  },
+  {
+    "id": "L1V-C2-12",
+    "grade": 1,
+    "topic": "Chủ đề 2 · Hình phẳng & Xếp hình",
+    "mode": "sgk",
+    "type": "tracnghiem",
+    "prompt": "Đầu tàu hỏa có mấy hình tròn?",
+    "visual": {
+      "kind": "composite_shapes",
+      "mode": "picture",
+      "target": "circle",
+      "pieces": [
+        {
+          "type": "square",
+          "x": 76,
+          "y": 54,
+          "w": 66,
+          "h": 66,
+          "fill": "#FF7A59"
+        },
+        {
+          "type": "rectangle",
+          "x": 142,
+          "y": 76,
+          "w": 110,
+          "h": 44,
+          "fill": "#4DA6FF"
+        },
+        {
+          "type": "rectangle",
+          "x": 214,
+          "y": 38,
+          "w": 24,
+          "h": 38,
+          "fill": "#9B78FF"
+        },
+        {
+          "type": "triangle",
+          "pts": "252,82 290,120 252,120",
+          "fill": "#FFB830"
+        },
+        {
+          "type": "circle",
+          "cx": 109,
+          "cy": 142,
+          "r": 22,
+          "fill": "#46B84C"
+        },
+        {
+          "type": "circle",
+          "cx": 176,
+          "cy": 142,
+          "r": 22,
+          "fill": "#46B84C"
+        },
+        {
+          "type": "circle",
+          "cx": 230,
+          "cy": 142,
+          "r": 22,
+          "fill": "#46B84C"
+        }
+      ]
+    },
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "answer": "3",
+    "explanation": "Đếm các bánh xe màu xanh lá: 1, 2, 3. Có 3 hình tròn."
+  },
+  {
+    "id": "L1V-C2-13",
+    "grade": 1,
+    "topic": "Chủ đề 2 · Hình phẳng & Xếp hình",
+    "mode": "sgk",
+    "type": "dienso",
+    "prompt": "Chiếc chong chóng có mấy hình tam giác?",
+    "visual": {
+      "kind": "composite_shapes",
+      "mode": "picture",
+      "target": "triangle",
+      "pieces": [
+        {
+          "type": "rectangle",
+          "x": 174,
+          "y": 104,
+          "w": 12,
+          "h": 68,
+          "fill": "#C98A5B"
+        },
+        {
+          "type": "triangle",
+          "pts": "170,74 120,26 164,26",
+          "fill": "#FF6B6B"
+        },
+        {
+          "type": "triangle",
+          "pts": "190,74 196,26 240,26",
+          "fill": "#4DA6FF"
+        },
+        {
+          "type": "triangle",
+          "pts": "166,94 112,96 134,136",
+          "fill": "#FFB830"
+        },
+        {
+          "type": "triangle",
+          "pts": "194,94 248,96 226,136",
+          "fill": "#46B84C"
+        },
+        {
+          "type": "circle",
+          "cx": 180,
+          "cy": 86,
+          "r": 16,
+          "fill": "#9B78FF"
+        }
+      ]
+    },
+    "options": null,
+    "answer": "4",
+    "explanation": "Chong chóng có 4 cánh màu đỏ, xanh dương, vàng, xanh lá đều là hình tam giác."
+  },
+  {
+    "id": "L1V-C2-14",
+    "grade": 1,
+    "topic": "Chủ đề 2 · Hình phẳng & Xếp hình",
+    "mode": "sgk",
+    "type": "tracnghiem",
+    "prompt": "Bức tranh thuyền buồm có mấy hình tam giác?",
+    "visual": {
+      "kind": "composite_shapes",
+      "mode": "picture",
+      "target": "triangle",
+      "pieces": [
+        {
+          "type": "triangle",
+          "pts": "174,114 174,24 110,114",
+          "fill": "#FF7A59"
+        },
+        {
+          "type": "triangle",
+          "pts": "186,114 186,44 238,114",
+          "fill": "#FFB830"
+        },
+        {
+          "type": "rectangle",
+          "x": 116,
+          "y": 122,
+          "w": 128,
+          "h": 38,
+          "fill": "#4DA6FF"
+        },
+        {
+          "type": "triangle",
+          "pts": "116,122 116,160 80,122",
+          "fill": "#9B78FF"
+        },
+        {
+          "type": "triangle",
+          "pts": "244,122 244,160 280,122",
+          "fill": "#9B78FF"
+        },
+        {
+          "type": "circle",
+          "cx": 300,
+          "cy": 42,
+          "r": 22,
+          "fill": "#FFD43B"
+        }
+      ]
+    },
+    "options": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "answer": "4",
+    "explanation": "Có 2 cánh buồm (cam, vàng) và 2 đầu mũi/đuôi thuyền màu tím: tất cả có 4 hình tam giác."
+  },
+  {
+    "id": "L1V-C2-15",
+    "grade": 1,
+    "topic": "Chủ đề 2 · Hình phẳng & Xếp hình",
+    "mode": "sgk",
+    "type": "dienso",
+    "prompt": "Chú rô-bốt được ghép từ mấy hình vuông?",
+    "visual": {
+      "kind": "composite_shapes",
+      "mode": "picture",
+      "target": "square",
+      "pieces": [
+        {
+          "type": "triangle",
+          "pts": "160,36 180,10 200,36",
+          "fill": "#FF6B6B"
+        },
+        {
+          "type": "square",
+          "x": 160,
+          "y": 36,
+          "w": 40,
+          "h": 40,
+          "fill": "#FFB830"
+        },
+        {
+          "type": "square",
+          "x": 150,
+          "y": 76,
+          "w": 60,
+          "h": 60,
+          "fill": "#4DA6FF"
+        },
+        {
+          "type": "rectangle",
+          "x": 110,
+          "y": 82,
+          "w": 40,
+          "h": 18,
+          "fill": "#46B84C"
+        },
+        {
+          "type": "rectangle",
+          "x": 210,
+          "y": 82,
+          "w": 40,
+          "h": 18,
+          "fill": "#46B84C"
+        },
+        {
+          "type": "rectangle",
+          "x": 156,
+          "y": 136,
+          "w": 18,
+          "h": 36,
+          "fill": "#9B78FF"
+        },
+        {
+          "type": "rectangle",
+          "x": 186,
+          "y": 136,
+          "w": 18,
+          "h": 36,
+          "fill": "#9B78FF"
+        }
+      ]
+    },
+    "options": null,
+    "answer": "2",
+    "explanation": "Đầu rô-bốt màu vàng và thân rô-bốt màu xanh dương là 2 hình vuông."
+  },
+  {
+    "id": "L1V-C2-16",
+    "grade": 1,
+    "topic": "Chủ đề 2 · Hình phẳng & Xếp hình",
+    "mode": "sgk",
+    "type": "dienso",
+    "prompt": "Chú rô-bốt có mấy hình chữ nhật?",
+    "visual": {
+      "kind": "composite_shapes",
+      "mode": "picture",
+      "target": "rectangle",
+      "pieces": [
+        {
+          "type": "triangle",
+          "pts": "160,36 180,10 200,36",
+          "fill": "#FF6B6B"
+        },
+        {
+          "type": "square",
+          "x": 160,
+          "y": 36,
+          "w": 40,
+          "h": 40,
+          "fill": "#FFB830"
+        },
+        {
+          "type": "square",
+          "x": 150,
+          "y": 76,
+          "w": 60,
+          "h": 60,
+          "fill": "#4DA6FF"
+        },
+        {
+          "type": "rectangle",
+          "x": 110,
+          "y": 82,
+          "w": 40,
+          "h": 18,
+          "fill": "#46B84C"
+        },
+        {
+          "type": "rectangle",
+          "x": 210,
+          "y": 82,
+          "w": 40,
+          "h": 18,
+          "fill": "#46B84C"
+        },
+        {
+          "type": "rectangle",
+          "x": 156,
+          "y": 136,
+          "w": 18,
+          "h": 36,
+          "fill": "#9B78FF"
+        },
+        {
+          "type": "rectangle",
+          "x": 186,
+          "y": 136,
+          "w": 18,
+          "h": 36,
+          "fill": "#9B78FF"
+        }
+      ]
+    },
+    "options": null,
+    "answer": "4",
+    "explanation": "Rô-bốt có 2 cánh tay màu xanh lá và 2 chân màu tím: tất cả có 4 hình chữ nhật."
+  },
+  {
+    "id": "L1V-C2-17",
+    "grade": 1,
+    "topic": "Chủ đề 2 · Hình phẳng & Xếp hình",
+    "mode": "sgk",
+    "type": "dienso",
+    "prompt": "Cây thông có mấy hình tam giác?",
+    "visual": {
+      "kind": "composite_shapes",
+      "mode": "picture",
+      "target": "triangle",
+      "pieces": [
+        {
+          "type": "circle",
+          "cx": 180,
+          "cy": 24,
+          "r": 12,
+          "fill": "#FFD43B"
+        },
+        {
+          "type": "triangle",
+          "pts": "180,36 144,74 216,74",
+          "fill": "#58CC62"
+        },
+        {
+          "type": "triangle",
+          "pts": "180,74 130,112 230,112",
+          "fill": "#3BB273"
+        },
+        {
+          "type": "triangle",
+          "pts": "180,112 116,148 244,148",
+          "fill": "#2E9E5B"
+        },
+        {
+          "type": "rectangle",
+          "x": 166,
+          "y": 148,
+          "w": 28,
+          "h": 24,
+          "fill": "#B57449"
+        }
+      ]
+    },
+    "options": null,
+    "answer": "3",
+    "explanation": "Tán cây thông gồm 3 tầng màu xanh xếp chồng lên nhau: có 3 hình tam giác."
+  },
+  {
+    "id": "L1V-C2-18",
+    "grade": 1,
+    "topic": "Chủ đề 2 · Hình phẳng & Xếp hình",
+    "mode": "sgk",
+    "type": "tracnghiem",
+    "prompt": "Chiếc xe tải có mấy hình tròn?",
+    "visual": {
+      "kind": "composite_shapes",
+      "mode": "picture",
+      "target": "circle",
+      "pieces": [
+        {
+          "type": "rectangle",
+          "x": 74,
+          "y": 46,
+          "w": 140,
+          "h": 80,
+          "fill": "#4DA6FF"
+        },
+        {
+          "type": "square",
+          "x": 214,
+          "y": 70,
+          "w": 56,
+          "h": 56,
+          "fill": "#FF9642"
+        },
+        {
+          "type": "circle",
+          "cx": 120,
+          "cy": 148,
+          "r": 22,
+          "fill": "#525B66"
+        },
+        {
+          "type": "circle",
+          "cx": 236,
+          "cy": 148,
+          "r": 22,
+          "fill": "#525B66"
+        }
+      ]
+    },
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "answer": "2",
+    "explanation": "Xe tải có 2 bánh xe hình tròn."
+  },
+  {
+    "id": "L1V-C2-19",
+    "grade": 1,
+    "topic": "Chủ đề 2 · Hình phẳng & Xếp hình",
+    "mode": "sgk",
+    "type": "dienso",
+    "prompt": "Lâu đài có mấy hình tam giác?",
+    "visual": {
+      "kind": "composite_shapes",
+      "mode": "picture",
+      "target": "triangle",
+      "pieces": [
+        {
+          "type": "triangle",
+          "pts": "88,62 114,20 140,62",
+          "fill": "#FF6B6B"
+        },
+        {
+          "type": "triangle",
+          "pts": "220,62 246,20 272,62",
+          "fill": "#FF6B6B"
+        },
+        {
+          "type": "rectangle",
+          "x": 94,
+          "y": 62,
+          "w": 42,
+          "h": 106,
+          "fill": "#9B78FF"
+        },
+        {
+          "type": "square",
+          "x": 136,
+          "y": 84,
+          "w": 84,
+          "h": 84,
+          "fill": "#FFE082"
+        },
+        {
+          "type": "rectangle",
+          "x": 220,
+          "y": 62,
+          "w": 42,
+          "h": 106,
+          "fill": "#9B78FF"
+        },
+        {
+          "type": "triangle",
+          "pts": "154,84 178,44 202,84",
+          "fill": "#4DA6FF"
+        }
+      ]
+    },
+    "options": null,
+    "answer": "3",
+    "explanation": "Lâu đài có 2 mái tháp màu đỏ và 1 mái giữa màu xanh dương: có 3 hình tam giác."
+  },
+  {
+    "id": "L1V-C2-20",
+    "grade": 1,
+    "topic": "Chủ đề 2 · Hình phẳng & Xếp hình",
+    "mode": "sgk",
+    "type": "dienso",
+    "prompt": "Chú sâu vui vẻ có mấy hình tròn?",
+    "visual": {
+      "kind": "composite_shapes",
+      "mode": "picture",
+      "target": "circle",
+      "pieces": [
+        {
+          "type": "triangle",
+          "pts": "80,68 96,30 112,68",
+          "fill": "#FF6B9D"
+        },
+        {
+          "type": "circle",
+          "cx": 96,
+          "cy": 96,
+          "r": 28,
+          "fill": "#FF9642"
+        },
+        {
+          "type": "circle",
+          "cx": 152,
+          "cy": 104,
+          "r": 24,
+          "fill": "#58CC62"
+        },
+        {
+          "type": "circle",
+          "cx": 200,
+          "cy": 98,
+          "r": 24,
+          "fill": "#4DA6FF"
+        },
+        {
+          "type": "circle",
+          "cx": 248,
+          "cy": 104,
+          "r": 24,
+          "fill": "#FFB830"
+        },
+        {
+          "type": "circle",
+          "cx": 296,
+          "cy": 98,
+          "r": 24,
+          "fill": "#9B78FF"
+        }
+      ]
+    },
+    "options": null,
+    "answer": "5",
+    "explanation": "Đếm đầu và các đốt thân tròn của chú sâu: 1, 2, 3, 4, 5 hình tròn."
+  },
+  {
+    "id": "L1V-C2-21",
+    "grade": 1,
+    "topic": "Chủ đề 2 · Hình phẳng & Xếp hình",
+    "mode": "sgk",
+    "type": "tracnghiem",
+    "prompt": "Các que tính xếp được mấy hình tam giác?",
+    "visual": {
+      "kind": "composite_shapes",
+      "mode": "sticks",
+      "target": "triangle",
+      "shapes": [
+        "triangle",
+        "triangle",
+        "triangle"
+      ]
+    },
+    "options": [
+      "2",
+      "3",
+      "4",
+      "6"
+    ],
+    "answer": "3",
+    "explanation": "Mỗi cụm 3 que tính tạo thành 1 hình tam giác. Có 3 hình tam giác."
+  },
+  {
+    "id": "L1V-C2-22",
+    "grade": 1,
+    "topic": "Chủ đề 2 · Hình phẳng & Xếp hình",
+    "mode": "sgk",
+    "type": "dienso",
+    "prompt": "Đếm xem cần tất cả mấy que tính để xếp 2 hình vuông rời nhau?",
+    "visual": {
+      "kind": "composite_shapes",
+      "mode": "sticks",
+      "target": "sticks",
+      "shapes": [
+        "square",
+        "square"
+      ]
+    },
+    "options": null,
+    "answer": "8",
+    "explanation": "Mỗi hình vuông rời cần 4 que tính. 2 hình vuông cần 4 + 4 = 8 que tính."
+  },
+  {
+    "id": "L1V-C2-23",
+    "grade": 1,
+    "topic": "Chủ đề 2 · Hình phẳng & Xếp hình",
+    "mode": "sgk",
+    "type": "tracnghiem",
+    "prompt": "Hình tiếp theo đặt vào dấu ? là hình gì?",
+    "visual": {
+      "kind": "shape_pattern",
+      "seq": [
+        {
+          "shape": "circle",
+          "color": "#FF6B6B"
+        },
+        {
+          "shape": "square",
+          "color": "#4DA6FF"
+        },
+        {
+          "shape": "circle",
+          "color": "#FF6B6B"
+        },
+        {
+          "shape": "square",
+          "color": "#4DA6FF"
+        },
+        {
+          "shape": "circle",
+          "color": "#FF6B6B"
+        },
+        {
+          "shape": "square",
+          "color": "#4DA6FF"
+        },
+        null
+      ],
+      "missingIdx": 6,
+      "period": 2
+    },
+    "options": [
+      "Hình vuông",
+      "Hình tròn",
+      "Hình tam giác",
+      "Hình chữ nhật"
+    ],
+    "answer": "Hình tròn",
+    "explanation": "Quy luật lặp lại: Tròn – Vuông – Tròn – Vuông. Sau hình vuông là hình tròn."
+  },
+  {
+    "id": "L1V-C2-24",
+    "grade": 1,
+    "topic": "Chủ đề 2 · Hình phẳng & Xếp hình",
+    "mode": "sgk",
+    "type": "tracnghiem",
+    "prompt": "Hình tiếp theo đặt vào dấu ? là hình gì?",
+    "visual": {
+      "kind": "shape_pattern",
+      "seq": [
+        {
+          "shape": "square",
+          "color": "#4DA6FF"
+        },
+        {
+          "shape": "triangle",
+          "color": "#46B84C"
+        },
+        {
+          "shape": "square",
+          "color": "#4DA6FF"
+        },
+        {
+          "shape": "triangle",
+          "color": "#46B84C"
+        },
+        {
+          "shape": "square",
+          "color": "#4DA6FF"
+        },
+        null
+      ],
+      "missingIdx": 5,
+      "period": 2
+    },
+    "options": [
+      "Hình vuông",
+      "Hình tròn",
+      "Hình tam giác",
+      "Hình chữ nhật"
+    ],
+    "answer": "Hình tam giác",
+    "explanation": "Quy luật lặp lại: Vuông – Tam giác – Vuông – Tam giác. Sau hình vuông là hình tam giác."
+  },
+  {
+    "id": "L1V-C2-25",
+    "grade": 1,
+    "topic": "Chủ đề 2 · Hình phẳng & Xếp hình",
+    "mode": "sgk",
+    "type": "tracnghiem",
+    "prompt": "Chọn hình thích hợp đặt vào dấu ?:",
+    "visual": {
+      "kind": "shape_pattern",
+      "seq": [
+        {
+          "shape": "circle",
+          "color": "#FF6B6B"
+        },
+        {
+          "shape": "triangle",
+          "color": "#46B84C"
+        },
+        {
+          "shape": "square",
+          "color": "#4DA6FF"
+        },
+        {
+          "shape": "circle",
+          "color": "#FF6B6B"
+        },
+        {
+          "shape": "triangle",
+          "color": "#46B84C"
+        },
+        {
+          "shape": "square",
+          "color": "#4DA6FF"
+        },
+        null
+      ],
+      "missingIdx": 6,
+      "period": 3
+    },
+    "options": [
+      "Hình vuông",
+      "Hình tròn",
+      "Hình tam giác",
+      "Hình chữ nhật"
+    ],
+    "answer": "Hình tròn",
+    "explanation": "Quy luật 3 hình lặp lại: Tròn – Tam giác – Vuông. Hình tiếp theo là hình tròn."
+  },
+  {
+    "id": "L1V-C2-26",
+    "grade": 1,
+    "topic": "Chủ đề 2 · Hình phẳng & Xếp hình",
+    "mode": "sgk",
+    "type": "tracnghiem",
+    "prompt": "Chọn hình thích hợp đặt vào dấu ?:",
+    "visual": {
+      "kind": "shape_pattern",
+      "seq": [
+        {
+          "shape": "triangle",
+          "color": "#46B84C"
+        },
+        {
+          "shape": "circle",
+          "color": "#FF6B6B"
+        },
+        {
+          "shape": "rectangle",
+          "color": "#FFB830"
+        },
+        {
+          "shape": "triangle",
+          "color": "#46B84C"
+        },
+        {
+          "shape": "circle",
+          "color": "#FF6B6B"
+        },
+        null
+      ],
+      "missingIdx": 5,
+      "period": 3
+    },
+    "options": [
+      "Hình vuông",
+      "Hình tròn",
+      "Hình tam giác",
+      "Hình chữ nhật"
+    ],
+    "answer": "Hình chữ nhật",
+    "explanation": "Quy luật lặp lại: Tam giác – Tròn – Chữ nhật. Sau hình tròn là hình chữ nhật."
+  },
+  {
+    "id": "L1V-C2-27",
+    "grade": 1,
+    "topic": "Chủ đề 2 · Hình phẳng & Xếp hình",
+    "mode": "sgk",
+    "type": "tracnghiem",
+    "prompt": "Hình bị che ở dấu ? là hình gì?",
+    "visual": {
+      "kind": "shape_pattern",
+      "seq": [
+        {
+          "shape": "rectangle",
+          "color": "#FFB830"
+        },
+        {
+          "shape": "square",
+          "color": "#4DA6FF"
+        },
+        {
+          "shape": "rectangle",
+          "color": "#FFB830"
+        },
+        null,
+        {
+          "shape": "rectangle",
+          "color": "#FFB830"
+        },
+        {
+          "shape": "square",
+          "color": "#4DA6FF"
+        }
+      ],
+      "missingIdx": 3,
+      "period": 2
+    },
+    "options": [
+      "Hình vuông",
+      "Hình tròn",
+      "Hình tam giác",
+      "Hình chữ nhật"
+    ],
+    "answer": "Hình vuông",
+    "explanation": "Dãy xen kẽ Chữ nhật – Vuông. Giữa hai hình chữ nhật là hình vuông."
+  },
+  {
+    "id": "L1V-C2-28",
+    "grade": 1,
+    "topic": "Chủ đề 2 · Hình phẳng & Xếp hình",
+    "mode": "sgk",
+    "type": "tracnghiem",
+    "prompt": "Chọn hình đặt vào dấu ? cho đúng quy luật:",
+    "visual": {
+      "kind": "shape_pattern",
+      "seq": [
+        {
+          "shape": "triangle",
+          "color": "#FF9642"
+        },
+        {
+          "shape": "triangle",
+          "color": "#FF9642"
+        },
+        {
+          "shape": "circle",
+          "color": "#9B78FF"
+        },
+        {
+          "shape": "triangle",
+          "color": "#FF9642"
+        },
+        {
+          "shape": "triangle",
+          "color": "#FF9642"
+        },
+        {
+          "shape": "circle",
+          "color": "#9B78FF"
+        },
+        null
+      ],
+      "missingIdx": 6,
+      "period": 3
+    },
+    "options": [
+      "Hình vuông",
+      "Hình tròn",
+      "Hình tam giác",
+      "Hình chữ nhật"
+    ],
+    "answer": "Hình tam giác",
+    "explanation": "Quy luật lặp lại: 2 Tam giác – 1 Tròn. Sau hình tròn bắt đầu lại bằng hình tam giác."
+  },
+  {
+    "id": "L1V-C2-29",
+    "grade": 1,
+    "topic": "Chủ đề 2 · Hình phẳng & Xếp hình",
+    "mode": "sgk",
+    "type": "tracnghiem",
+    "prompt": "Hình bị che ở dấu ? là hình gì?",
+    "visual": {
+      "kind": "shape_pattern",
+      "seq": [
+        {
+          "shape": "square",
+          "color": "#4DA6FF"
+        },
+        {
+          "shape": "circle",
+          "color": "#FF6B6B"
+        },
+        {
+          "shape": "triangle",
+          "color": "#46B84C"
+        },
+        null,
+        {
+          "shape": "circle",
+          "color": "#FF6B6B"
+        },
+        {
+          "shape": "triangle",
+          "color": "#46B84C"
+        }
+      ],
+      "missingIdx": 3,
+      "period": 3
+    },
+    "options": [
+      "Hình vuông",
+      "Hình tròn",
+      "Hình tam giác",
+      "Hình chữ nhật"
+    ],
+    "answer": "Hình vuông",
+    "explanation": "Quy luật lặp lại 3 hình: Vuông – Tròn – Tam giác. Sau hình tam giác là hình vuông."
+  },
+  {
+    "id": "L1V-C2-30",
+    "grade": 1,
+    "topic": "Chủ đề 2 · Hình phẳng & Xếp hình",
+    "mode": "sgk",
+    "type": "tracnghiem",
+    "prompt": "Hình bị che ở dấu ? là hình gì?",
+    "visual": {
+      "kind": "shape_pattern",
+      "seq": [
+        {
+          "shape": "rectangle",
+          "color": "#FFB830"
+        },
+        {
+          "shape": "rectangle",
+          "color": "#FFB830"
+        },
+        {
+          "shape": "circle",
+          "color": "#FF6B6B"
+        },
+        {
+          "shape": "rectangle",
+          "color": "#FFB830"
+        },
+        null,
+        {
+          "shape": "circle",
+          "color": "#FF6B6B"
+        }
+      ],
+      "missingIdx": 4,
+      "period": 3
+    },
+    "options": [
+      "Hình vuông",
+      "Hình tròn",
+      "Hình tam giác",
+      "Hình chữ nhật"
+    ],
+    "answer": "Hình chữ nhật",
+    "explanation": "Quy luật lặp lại: 2 Chữ nhật – 1 Tròn. Ô dấu ? còn thiếu 1 hình chữ nhật."
+  },
+  {
+    "id": "L1V-C4-01",
+    "grade": 1,
+    "topic": "Chủ đề 4 · Hình khối & Vị trí không gian",
+    "mode": "sgk",
+    "type": "tracnghiem",
+    "prompt": "Hình nào là khối lập phương?",
+    "visual": {
+      "kind": "solid_shapes",
+      "mode": "quad",
+      "items": [
+        {
+          "label": "A",
+          "solid": "cuboid",
+          "color": "#4DA6FF"
+        },
+        {
+          "label": "B",
+          "solid": "cube",
+          "color": "#FF7A59"
+        },
+        {
+          "label": "C",
+          "solid": "cylinder",
+          "color": "#46B84C"
+        },
+        {
+          "label": "D",
+          "solid": "sphere",
+          "color": "#FFB830"
+        }
+      ]
+    },
+    "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "answer": "B",
+    "explanation": "Hình B có 6 mặt đều là hình vuông bằng nhau, đó là khối lập phương."
+  },
+  {
+    "id": "L1V-C4-02",
+    "grade": 1,
+    "topic": "Chủ đề 4 · Hình khối & Vị trí không gian",
+    "mode": "sgk",
+    "type": "tracnghiem",
+    "prompt": "Hình nào là khối hộp chữ nhật?",
+    "visual": {
+      "kind": "solid_shapes",
+      "mode": "quad",
+      "items": [
+        {
+          "label": "A",
+          "solid": "cube",
+          "color": "#9B78FF"
+        },
+        {
+          "label": "B",
+          "solid": "sphere",
+          "color": "#FF6B9D"
+        },
+        {
+          "label": "C",
+          "solid": "cuboid",
+          "color": "#32C48D"
+        },
+        {
+          "label": "D",
+          "solid": "cylinder",
+          "color": "#FFB830"
+        }
+      ]
+    },
+    "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "answer": "C",
+    "explanation": "Hình C có các mặt hình chữ nhật dài rõ rệt, đó là khối hộp chữ nhật."
+  },
+  {
+    "id": "L1V-C4-03",
+    "grade": 1,
+    "topic": "Chủ đề 4 · Hình khối & Vị trí không gian",
+    "mode": "sgk",
+    "type": "tracnghiem",
+    "prompt": "Hình nào KHÔNG phải khối lập phương?",
+    "visual": {
+      "kind": "solid_shapes",
+      "mode": "quad",
+      "items": [
+        {
+          "label": "A",
+          "solid": "cube",
+          "color": "#FF7A59"
+        },
+        {
+          "label": "B",
+          "solid": "cube",
+          "color": "#4DA6FF"
+        },
+        {
+          "label": "C",
+          "solid": "cube",
+          "color": "#46B84C"
+        },
+        {
+          "label": "D",
+          "solid": "cuboid",
+          "color": "#FFB830"
+        }
+      ]
+    },
+    "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "answer": "D",
+    "explanation": "Hình A, B, C đều là khối lập phương. Riêng hình D dài hơn, là khối hộp chữ nhật."
+  },
+  {
+    "id": "L1V-C4-04",
+    "grade": 1,
+    "topic": "Chủ đề 4 · Hình khối & Vị trí không gian",
+    "mode": "sgk",
+    "type": "tracnghiem",
+    "prompt": "Chọn hình có dạng khối hộp chữ nhật:",
+    "visual": {
+      "kind": "solid_shapes",
+      "mode": "quad",
+      "items": [
+        {
+          "label": "A",
+          "solid": "cuboid",
+          "color": "#FF9642",
+          "tall": true
+        },
+        {
+          "label": "B",
+          "solid": "cube",
+          "color": "#4DA6FF"
+        },
+        {
+          "label": "C",
+          "solid": "sphere",
+          "color": "#46B84C"
+        },
+        {
+          "label": "D",
+          "solid": "cylinder",
+          "color": "#9B78FF"
+        }
+      ]
+    },
+    "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "answer": "A",
+    "explanation": "Hình A có dạng hộp đứng cao, các mặt bên là hình chữ nhật nên là khối hộp chữ nhật."
+  },
+  {
+    "id": "L1V-C4-05",
+    "grade": 1,
+    "topic": "Chủ đề 4 · Hình khối & Vị trí không gian",
+    "mode": "sgk",
+    "type": "dienso",
+    "prompt": "Hình dưới đây được xếp từ mấy khối lập phương?",
+    "visual": {
+      "kind": "solid_shapes",
+      "mode": "stack",
+      "color": "#FF8C42",
+      "cubes": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          2
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ]
+    },
+    "options": null,
+    "answer": "4",
+    "explanation": "Cột đứng bên trái có 3 khối và bên phải có 1 khối. Tất cả có 4 khối lập phương."
+  },
+  {
+    "id": "L1V-C4-06",
+    "grade": 1,
+    "topic": "Chủ đề 4 · Hình khối & Vị trí không gian",
+    "mode": "sgk",
+    "type": "dienso",
+    "prompt": "Có mấy khối lập phương xếp thành hình chữ T?",
+    "visual": {
+      "kind": "solid_shapes",
+      "mode": "stack",
+      "color": "#4DA6FF",
+      "cubes": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          2
+        ],
+        [
+          1,
+          0,
+          2
+        ],
+        [
+          2,
+          0,
+          2
+        ]
+      ]
+    },
+    "options": null,
+    "answer": "5",
+    "explanation": "Thân đứng có 2 khối và thanh ngang trên cùng có 3 khối. Tất cả có 5 khối lập phương."
+  },
+  {
+    "id": "L1V-C4-07",
+    "grade": 1,
+    "topic": "Chủ đề 4 · Hình khối & Vị trí không gian",
+    "mode": "sgk",
+    "type": "dienso",
+    "prompt": "Bậc thang này gồm tất cả mấy khối lập phương?",
+    "visual": {
+      "kind": "solid_shapes",
+      "mode": "stack",
+      "color": "#46B84C",
+      "cubes": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          2
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          2,
+          0,
+          0
+        ]
+      ]
+    },
+    "options": null,
+    "answer": "6",
+    "explanation": "Đếm từng cột từ trái sang phải: 3 + 2 + 1 = 6 khối lập phương."
+  },
+  {
+    "id": "L1V-C4-08",
+    "grade": 1,
+    "topic": "Chủ đề 4 · Hình khối & Vị trí không gian",
+    "mode": "sgk",
+    "type": "dienso",
+    "prompt": "Hình chữ H được ghép từ mấy khối lập phương?",
+    "visual": {
+      "kind": "solid_shapes",
+      "mode": "stack",
+      "color": "#9B78FF",
+      "cubes": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          2
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          1
+        ],
+        [
+          2,
+          0,
+          2
+        ]
+      ]
+    },
+    "options": null,
+    "answer": "7",
+    "explanation": "Cột trái có 3 khối, ở giữa có 1 khối, cột phải có 3 khối: 3 + 1 + 3 = 7 khối lập phương."
+  },
+  {
+    "id": "L1V-C4-09",
+    "grade": 1,
+    "topic": "Chủ đề 4 · Hình khối & Vị trí không gian",
+    "mode": "sgk",
+    "type": "dienso",
+    "prompt": "Bức tường nhỏ có tất cả mấy khối lập phương?",
+    "visual": {
+      "kind": "solid_shapes",
+      "mode": "stack",
+      "color": "#FF6B8B",
+      "cubes": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          2,
+          0,
+          1
+        ],
+        [
+          3,
+          0,
+          1
+        ]
+      ]
+    },
+    "options": null,
+    "answer": "8",
+    "explanation": "Hàng dưới có 4 khối, hàng trên có 4 khối: 4 + 4 = 8 khối lập phương."
+  },
+  {
+    "id": "L1V-C4-10",
+    "grade": 1,
+    "topic": "Chủ đề 4 · Hình khối & Vị trí không gian",
+    "mode": "sgk",
+    "type": "dienso",
+    "prompt": "Tháp bậc thang này có tất cả mấy khối lập phương?",
+    "visual": {
+      "kind": "solid_shapes",
+      "mode": "stack",
+      "color": "#FFB830",
+      "cubes": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          2,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          2
+        ],
+        [
+          1,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          3
+        ]
+      ]
+    },
+    "options": null,
+    "answer": "10",
+    "explanation": "Đếm từ tầng dưới lên trên: 4 + 3 + 2 + 1 = 10 khối lập phương."
+  },
+  {
+    "id": "L1V-C4-11",
+    "grade": 1,
+    "topic": "Chủ đề 4 · Hình khối & Vị trí không gian",
+    "mode": "sgk",
+    "type": "tracnghiem",
+    "prompt": "Khối tiếp theo đặt vào dấu ? là khối gì?",
+    "visual": {
+      "kind": "solid_shapes",
+      "mode": "pattern",
+      "period": 2,
+      "missingIdx": 4,
+      "seq": [
+        {
+          "solid": "cube",
+          "color": "#FF7A59"
+        },
+        {
+          "solid": "cuboid",
+          "color": "#4DA6FF"
+        },
+        {
+          "solid": "cube",
+          "color": "#FF7A59"
+        },
+        {
+          "solid": "cuboid",
+          "color": "#4DA6FF"
+        },
+        null
+      ]
+    },
+    "options": [
+      "Khối lập phương",
+      "Khối hộp chữ nhật",
+      "Khối trụ",
+      "Khối cầu"
+    ],
+    "answer": "Khối lập phương",
+    "explanation": "Quy luật xen kẽ: Khối lập phương – Khối hộp chữ nhật. Sau khối hộp chữ nhật là khối lập phương."
+  },
+  {
+    "id": "L1V-C4-12",
+    "grade": 1,
+    "topic": "Chủ đề 4 · Hình khối & Vị trí không gian",
+    "mode": "sgk",
+    "type": "tracnghiem",
+    "prompt": "Khối nào thích hợp đặt vào dấu ?:",
+    "visual": {
+      "kind": "solid_shapes",
+      "mode": "pattern",
+      "period": 3,
+      "missingIdx": 5,
+      "seq": [
+        {
+          "solid": "cube",
+          "color": "#46B84C"
+        },
+        {
+          "solid": "cube",
+          "color": "#46B84C"
+        },
+        {
+          "solid": "cuboid",
+          "color": "#9B78FF"
+        },
+        {
+          "solid": "cube",
+          "color": "#46B84C"
+        },
+        {
+          "solid": "cube",
+          "color": "#46B84C"
+        },
+        null
+      ]
+    },
+    "options": [
+      "Khối lập phương",
+      "Khối hộp chữ nhật",
+      "Khối trụ",
+      "Khối cầu"
+    ],
+    "answer": "Khối hộp chữ nhật",
+    "explanation": "Quy luật: 2 khối lập phương rồi đến 1 khối hộp chữ nhật. Dấu ? là khối hộp chữ nhật."
+  },
+  {
+    "id": "L1V-C4-13",
+    "grade": 1,
+    "topic": "Chủ đề 4 · Hình khối & Vị trí không gian",
+    "mode": "sgk",
+    "type": "dienso",
+    "prompt": "Đoàn tàu chạy sang trái. Toa nào ở ngay sau toa số 2?",
+    "visual": {
+      "kind": "spatial_line",
+      "mode": "train",
+      "cars": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "focusCar": 2
+    },
+    "options": null,
+    "answer": "3",
+    "explanation": "Đầu tàu ở bên trái nên toa 1 đi trước, nối tiếp là toa 2, rồi đến toa 3. Ngay sau toa 2 là toa 3."
+  },
+  {
+    "id": "L1V-C4-14",
+    "grade": 1,
+    "topic": "Chủ đề 4 · Hình khối & Vị trí không gian",
+    "mode": "sgk",
+    "type": "tracnghiem",
+    "prompt": "Toa nào đi ngay trước toa số 4?",
+    "visual": {
+      "kind": "spatial_line",
+      "mode": "train",
+      "cars": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "focusCar": 4
+    },
+    "options": [
+      "Toa 1",
+      "Toa 2",
+      "Toa 3",
+      "Toa 4"
+    ],
+    "answer": "Toa 3",
+    "explanation": "Toa 3 nằm ngay phía trước toa 4 (gần đầu tàu hơn)."
+  },
+  {
+    "id": "L1V-C4-15",
+    "grade": 1,
+    "topic": "Chủ đề 4 · Hình khối & Vị trí không gian",
+    "mode": "sgk",
+    "type": "dienso",
+    "prompt": "Toa nào nằm ở giữa toa số 1 và toa số 3?",
+    "visual": {
+      "kind": "spatial_line",
+      "mode": "train",
+      "cars": [
+        1,
+        2,
+        3
+      ]
+    },
+    "options": null,
+    "answer": "2",
+    "explanation": "Giữa toa 1 (trước) và toa 3 (sau) là toa số 2."
+  },
+  {
+    "id": "L1V-C4-16",
+    "grade": 1,
+    "topic": "Chủ đề 4 · Hình khối & Vị trí không gian",
+    "mode": "sgk",
+    "type": "dienso",
+    "prompt": "Phía sau toa số 2 có mấy toa tàu?",
+    "visual": {
+      "kind": "spatial_line",
+      "mode": "train",
+      "cars": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "focusCar": 2
+    },
+    "options": null,
+    "answer": "3",
+    "explanation": "Phía sau toa số 2 gồm các toa: 3, 4, 5. Có 3 toa tàu."
+  },
+  {
+    "id": "L1V-C4-17",
+    "grade": 1,
+    "topic": "Chủ đề 4 · Hình khối & Vị trí không gian",
+    "mode": "sgk",
+    "type": "tracnghiem",
+    "prompt": "Toa nào ở phía trước nhất (sát đầu tàu)?",
+    "visual": {
+      "kind": "spatial_line",
+      "mode": "train",
+      "cars": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "options": [
+      "Toa 1",
+      "Toa 3",
+      "Toa 4",
+      "Toa 5"
+    ],
+    "answer": "Toa 1",
+    "explanation": "Toa số 1 nối ngay sau đầu tàu nên là toa ở phía trước nhất."
+  },
+  {
+    "id": "L1V-C4-18",
+    "grade": 1,
+    "topic": "Chủ đề 4 · Hình khối & Vị trí không gian",
+    "mode": "sgk",
+    "type": "tracnghiem",
+    "prompt": "Con vật hoặc đồ vật nào nằm ở giữa?",
+    "visual": {
+      "kind": "spatial_line",
+      "mode": "row",
+      "items": [
+        "apple",
+        "fish",
+        "duck"
+      ],
+      "showArrows": true
+    },
+    "options": [
+      "Quả táo",
+      "Con cá",
+      "Chú vịt",
+      "Ngôi sao"
+    ],
+    "answer": "Con cá",
+    "explanation": "Từ trái sang phải là: Quả táo – Con cá – Chú vịt. Con cá nằm ở giữa."
+  },
+  {
+    "id": "L1V-C4-19",
+    "grade": 1,
+    "topic": "Chủ đề 4 · Hình khối & Vị trí không gian",
+    "mode": "sgk",
+    "type": "tracnghiem",
+    "prompt": "Hình nào nằm ở ngoài cùng bên phải?",
+    "visual": {
+      "kind": "spatial_line",
+      "mode": "row",
+      "items": [
+        "carrot",
+        "chick",
+        "star",
+        "flower"
+      ],
+      "showArrows": true
+    },
+    "options": [
+      "Củ cà rốt",
+      "Chú gà con",
+      "Ngôi sao",
+      "Bông hoa"
+    ],
+    "answer": "Bông hoa",
+    "explanation": "Nhìn theo mũi tên sang Phải, hình ngoài cùng bên phải là bông hoa."
+  },
+  {
+    "id": "L1V-C4-20",
+    "grade": 1,
+    "topic": "Chủ đề 4 · Hình khối & Vị trí không gian",
+    "mode": "sgk",
+    "type": "tracnghiem",
+    "prompt": "Hình nào nằm ở ngoài cùng bên trái?",
+    "visual": {
+      "kind": "spatial_line",
+      "mode": "row",
+      "items": [
+        "balloon",
+        "cookie",
+        "apple",
+        "duck"
+      ],
+      "showArrows": true
+    },
+    "options": [
+      "Quả bóng bay",
+      "Chiếc bánh",
+      "Quả táo",
+      "Chú vịt"
+    ],
+    "answer": "Quả bóng bay",
+    "explanation": "Nhìn theo mũi tên sang Trái, hình ngoài cùng bên trái là quả bóng bay."
+  },
+  {
+    "id": "L1V-C4-21",
+    "grade": 1,
+    "topic": "Chủ đề 4 · Hình khối & Vị trí không gian",
+    "mode": "sgk",
+    "type": "tracnghiem",
+    "prompt": "Ngay bên phải quả táo là hình gì?",
+    "visual": {
+      "kind": "spatial_line",
+      "mode": "row",
+      "items": [
+        "star",
+        "apple",
+        "fish",
+        "duck"
+      ],
+      "showArrows": true
+    },
+    "options": [
+      "Ngôi sao",
+      "Con cá",
+      "Chú vịt",
+      "Quả táo"
+    ],
+    "answer": "Con cá",
+    "explanation": "Bên trái quả táo là ngôi sao, ngay bên phải quả táo là con cá."
+  },
+  {
+    "id": "L1V-C4-22",
+    "grade": 1,
+    "topic": "Chủ đề 4 · Hình khối & Vị trí không gian",
+    "mode": "sgk",
+    "type": "tracnghiem",
+    "prompt": "Tính từ phải sang trái, hình thứ 2 là gì?",
+    "visual": {
+      "kind": "spatial_line",
+      "mode": "row",
+      "items": [
+        "flower",
+        "duck",
+        "carrot",
+        "chick",
+        "ball"
+      ],
+      "showArrows": true
+    },
+    "options": [
+      "Quả bóng",
+      "Chú gà con",
+      "Củ cà rốt",
+      "Chú vịt"
+    ],
+    "answer": "Chú gà con",
+    "explanation": "Đếm từ phải sang trái: thứ 1 là quả bóng, thứ 2 là chú gà con."
+  },
+  {
+    "id": "L1V-C4-23",
+    "grade": 1,
+    "topic": "Chủ đề 4 · Hình khối & Vị trí không gian",
+    "mode": "sgk",
+    "type": "tracnghiem",
+    "prompt": "Trên cột đèn giao thông, đèn nào ở trên cùng?",
+    "visual": {
+      "kind": "spatial_vertical",
+      "mode": "traffic_light"
+    },
+    "options": [
+      "Đèn đỏ",
+      "Đèn vàng",
+      "Đèn xanh",
+      "Không có đèn"
+    ],
+    "answer": "Đèn đỏ",
+    "explanation": "Từ trên xuống dưới cột đèn giao thông là: Đỏ – Vàng – Xanh. Đèn đỏ ở trên cùng."
+  },
+  {
+    "id": "L1V-C4-24",
+    "grade": 1,
+    "topic": "Chủ đề 4 · Hình khối & Vị trí không gian",
+    "mode": "sgk",
+    "type": "tracnghiem",
+    "prompt": "Đèn màu nào nằm ở giữa đèn đỏ và đèn xanh?",
+    "visual": {
+      "kind": "spatial_vertical",
+      "mode": "traffic_light"
+    },
+    "options": [
+      "Đèn đỏ",
+      "Đèn vàng",
+      "Đèn xanh",
+      "Đèn tím"
+    ],
+    "answer": "Đèn vàng",
+    "explanation": "Đèn vàng nằm ở giữa đèn đỏ (trên) và đèn xanh (dưới)."
+  },
+  {
+    "id": "L1V-C4-25",
+    "grade": 1,
+    "topic": "Chủ đề 4 · Hình khối & Vị trí không gian",
+    "mode": "sgk",
+    "type": "tracnghiem",
+    "prompt": "Đồ vật nào được đặt ở tầng trên cùng của kệ?",
+    "visual": {
+      "kind": "spatial_vertical",
+      "mode": "shelf",
+      "shelves": [
+        [
+          "apple",
+          "apple"
+        ],
+        [
+          "book",
+          "book",
+          "book"
+        ],
+        [
+          "ball",
+          "ball"
+        ]
+      ]
+    },
+    "options": [
+      "Quả táo",
+      "Quyển sách",
+      "Quả bóng",
+      "Chiếc cốc"
+    ],
+    "answer": "Quả táo",
+    "explanation": "Tầng trên cùng đặt các quả táo, tầng giữa đặt sách, tầng dưới cùng đặt bóng."
+  },
+  {
+    "id": "L1V-C4-26",
+    "grade": 1,
+    "topic": "Chủ đề 4 · Hình khối & Vị trí không gian",
+    "mode": "sgk",
+    "type": "tracnghiem",
+    "prompt": "Các chiếc cốc đang nằm ở tầng nào của kệ?",
+    "visual": {
+      "kind": "spatial_vertical",
+      "mode": "shelf",
+      "shelves": [
+        [
+          "star",
+          "star"
+        ],
+        [
+          "flower",
+          "flower",
+          "flower"
+        ],
+        [
+          "cup",
+          "cup",
+          "cup"
+        ]
+      ]
+    },
+    "options": [
+      "Tầng trên cùng",
+      "Tầng giữa",
+      "Tầng dưới cùng",
+      "Ngoài kệ"
+    ],
+    "answer": "Tầng dưới cùng",
+    "explanation": "Nhìn vào kệ 3 tầng: các chiếc cốc nằm ở tầng dưới cùng."
+  },
+  {
+    "id": "L1V-C4-27",
+    "grade": 1,
+    "topic": "Chủ đề 4 · Hình khối & Vị trí không gian",
+    "mode": "sgk",
+    "type": "dienso",
+    "prompt": "Tầng giữa của kệ có mấy quyển sách?",
+    "visual": {
+      "kind": "spatial_vertical",
+      "mode": "shelf",
+      "shelves": [
+        [
+          "ball",
+          "ball"
+        ],
+        [
+          "book",
+          "book",
+          "book",
+          "book"
+        ],
+        [
+          "apple",
+          "apple",
+          "apple"
+        ]
+      ]
+    },
+    "options": null,
+    "answer": "4",
+    "explanation": "Đếm số quyển sách ở tầng giữa: 1, 2, 3, 4 quyển sách."
+  },
+  {
+    "id": "L1V-C4-28",
+    "grade": 1,
+    "topic": "Chủ đề 4 · Hình khối & Vị trí không gian",
+    "mode": "sgk",
+    "type": "dienso",
+    "prompt": "Hàng dưới cùng có mấy viên gạch?",
+    "visual": {
+      "kind": "spatial_vertical",
+      "mode": "bricks",
+      "rows": [
+        2,
+        3,
+        4
+      ]
+    },
+    "options": null,
+    "answer": "4",
+    "explanation": "Hàng trên có 2 viên, hàng giữa có 3 viên, hàng dưới cùng có 4 viên gạch."
+  },
+  {
+    "id": "L1V-C4-29",
+    "grade": 1,
+    "topic": "Chủ đề 4 · Hình khối & Vị trí không gian",
+    "mode": "sgk",
+    "type": "dienso",
+    "prompt": "Hàng trên cùng có mấy viên gạch?",
+    "visual": {
+      "kind": "spatial_vertical",
+      "mode": "bricks",
+      "rows": [
+        1,
+        3,
+        5
+      ]
+    },
+    "options": null,
+    "answer": "1",
+    "explanation": "Đếm ở hàng trên cùng: chỉ có 1 viên gạch."
+  },
+  {
+    "id": "L1V-C4-30",
+    "grade": 1,
+    "topic": "Chủ đề 4 · Hình khối & Vị trí không gian",
+    "mode": "sgk",
+    "type": "dienso",
+    "prompt": "Cả 3 hàng có tất cả mấy viên gạch?",
+    "visual": {
+      "kind": "spatial_vertical",
+      "mode": "bricks",
+      "rows": [
+        2,
+        3,
+        5
+      ]
+    },
+    "options": null,
+    "answer": "10",
+    "explanation": "Cộng số gạch cả 3 hàng: 2 + 3 + 5 = 10 viên gạch."
+  }
+]

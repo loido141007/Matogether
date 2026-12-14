@@ -3439,14 +3439,27 @@ canvas#pad {
 .evo-dot {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 3px;
-  padding: 3px 9px;
+  min-height: 28px;
+  padding: 3px 10px;
   border-radius: 999px;
   font-size: 12px;
   font-weight: 900;
-  background: rgba(255,255,255,0.65);
+  background: rgba(255,255,255,0.72);
   color: #6B7B60;
   border: 1.5px solid transparent;
+  border-bottom-width: 1.5px;
+  cursor: pointer;
+  box-shadow: none;
+}
+.evo-dot:active {
+  transform: scale(0.95);
+  border-bottom-width: 1.5px;
+}
+.evo-dot.viewing {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 2px rgba(255, 118, 72, 0.25);
 }
 
 /* Flat Sibling Stats, Review Badge, Settings Toggle Switch */
@@ -4044,17 +4057,20 @@ const PET_SVGS = {
   ],
 
   lua: [
-    // Lv1: Hạt lúa non
+    // Lv1: Hạt lúa non (tròn bầu dễ thương đang ngủ gật lấy sức nảy mầm)
     `<svg viewBox="0 0 160 160" width="100%" height="100%">
       <ellipse cx="80" cy="140" rx="44" ry="10" fill="rgba(74,59,50,0.12)"/>
       <path d="M40 120 Q56 106 80 122 Q104 106 120 120 Q104 140 80 136 Q56 140 40 120 Z" fill="#8BE07B" stroke="#4A3B32" stroke-width="4.5" stroke-linejoin="round"/>
-      <path d="M80 42 C102 52 112 78 108 108 C104 126 94 134 80 134 C66 134 56 126 52 108 C48 78 58 52 80 42 Z" fill="#FFE082" stroke="#4A3B32" stroke-width="5"/>
+      <path d="M80 42 C103 50 114 78 110 108 C106 126 95 134 80 134 C65 134 54 126 50 108 C46 78 57 50 80 42 Z" fill="#FFE082" stroke="#4A3B32" stroke-width="5"/>
+      <path d="M68 58 C62 66 59 76 59 86" stroke="#FFF3C4" stroke-width="5.5" stroke-linecap="round" fill="none"/>
       <path d="M80 42 Q86 28 96 26" stroke="#6EE076" stroke-width="5" stroke-linecap="round" fill="none"/>
-      <circle cx="68" cy="92" r="5.5" fill="#4A3B32"/><circle cx="70" cy="90" r="2" fill="#FFF"/>
-      <circle cx="92" cy="92" r="5.5" fill="#4A3B32"/><circle cx="94" cy="90" r="2" fill="#FFF"/>
-      <ellipse cx="59" cy="100" rx="6.5" ry="4" fill="#FF9EB5" opacity="0.85"/>
-      <ellipse cx="101" cy="100" rx="6.5" ry="4" fill="#FF9EB5" opacity="0.85"/>
-      <path d="M75 101 Q80 106 85 101" stroke="#4A3B32" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+      <path d="M62 93 Q68 99 74 93" stroke="#4A3B32" stroke-width="3.8" stroke-linecap="round" fill="none"/>
+      <path d="M86 93 Q92 99 98 93" stroke="#4A3B32" stroke-width="3.8" stroke-linecap="round" fill="none"/>
+      <ellipse cx="58" cy="101" rx="6.5" ry="4" fill="#FF9EB5" opacity="0.85"/>
+      <ellipse cx="102" cy="101" rx="6.5" ry="4" fill="#FF9EB5" opacity="0.85"/>
+      <path d="M76 102 Q80 106 84 102" stroke="#4A3B32" stroke-width="3.4" stroke-linecap="round" fill="none"/>
+      <text x="114" y="54" font-family="Baloo 2, sans-serif" font-size="19" font-weight="800" fill="#6AA8FF">z</text>
+      <text x="125" y="40" font-family="Baloo 2, sans-serif" font-size="24" font-weight="800" fill="#4D8BFF">Z</text>
     </svg>`,
     // Lv2: Chồi mạ xanh
     `<svg viewBox="0 0 160 160" width="100%" height="100%">
@@ -4254,8 +4270,11 @@ function ico(name, size = 20, cls = ""){
   return `<svg class="${c}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
 }
 
-function renderPetGraphic(p, sizeClass="full", customType=null, customLevel=null, showHat=true){
-  const t = customType || (p && p.pet && p.pet.type);
+function renderPetGraphic(p, sizeClass="full", customType=null, customLevel=null, showHat=true, pid=null){
+  const ownerId = pid || (p && p.id) || "";
+  const forced = ownerId && typeof getKidPetType === "function" ? getKidPetType(ownerId) : null;
+  const rawType = customType || forced || (p && p.pet && p.pet.type);
+  const t = (rawType && PET_SVGS[rawType]) ? rawType : null;
   const lv = customLevel || (p && p.pet && p.pet.level) || 1;
   const svg = t ? PET_SVGS[t][Math.max(0, Math.min(3, lv-1))] : PET_SVGS.egg;
   const hatId = (showHat && p && p.pet && p.pet.equippedHat) ? p.pet.equippedHat : "";
@@ -4444,10 +4463,11 @@ A(4,"Toán lời văn","tuduy",[
 const Q0=Q.slice(),ADMIN_DEF="141007",act=q=>q.active!==false,qd=q=>({grade:q.grade,topic:q.topic,mode:q.mode,subMode:q.subMode||"",type:q.type,prompt:q.prompt,answer:q.answer,options:q.options||null,explanation:q.explanation||"",exact:!!q.exact,hint:q.hint||"",image:q.image||"",visual:q.visual||"",active:true});
 const KEY="mtg_v1";
 const P0={
-  lop4:{id:"lop4",name:"Tâm Đoan",nick:"Bơ",grade:4,sex:"f",pin:"1111",parentPin:"404040"},
-  lop1:{id:"lop1",name:"Kim Ngân",nick:"Bột",grade:1,sex:"f",pin:"2222",parentPin:"101010"},
-  lop0:{id:"lop0",name:"Gia Khiêm",nick:"Tôm",grade:0,sex:"m",pin:"3333",parentPin:"303030"}
+  lop4:{id:"lop4",name:"Tâm Đoan",nick:"Bơ",grade:4,sex:"f",pin:"1111",parentPin:"404040",petType:"bo"},
+  lop1:{id:"lop1",name:"Kim Ngân",nick:"Bột",grade:1,sex:"f",pin:"2222",parentPin:"101010",petType:"lua"},
+  lop0:{id:"lop0",name:"Gia Khiêm",nick:"Tôm",grade:0,sex:"m",pin:"3333",parentPin:"303030",petType:"tom"}
 };
+const getKidPetType = pid => (pid && P0[pid] && P0[pid].petType) ? P0[pid].petType : null;
 const ALL_GRADES = [0, 1, 4];
 const gradeLabel = g => (+g === 0 ? "Lớp Mầm" : "Lớp " + g);
 const gradeShort = g => (+g === 0 ? "Mầm" : "L" + g);
@@ -4458,9 +4478,39 @@ const days=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5);
 const yest=t=>new Date(Date.parse(t)-864e5).toISOString().slice(0,10);
 
 const PET={
-  bo:{n:"Quả Bơ",e:["🌰","🪴","🥑","🥑"],t:["Hạt bơ ngủ gật","Mầm bơ đeo nơ","Quả bơ đeo kính cận","Siêu Bơ đội vương miện"]},
-  tom:{n:"Con Tôm",e:["🦐","🦐","🦞","🦞"],t:["Tôm tép tập bơi","Tôm càng xanh","Tôm hùm chiến binh","Tôm Hoàng Kim phát sáng"]},
-  lua:{n:"Lúa Mì",e:["🌱","🌿","🌾","🌾"],t:["Hạt lúa non","Chồi mạ xanh","Bông lúa trĩu hạt","Lúa Mì Vàng tỏa nắng"]}
+  bo:{
+    n:"Quả Bơ",
+    e:["🌰","🪴","🥑","🥑"],
+    t:["Hạt bơ ngủ gật","Mầm bơ đeo nơ","Quả bơ đeo kính cận","Siêu Bơ đội vương miện"],
+    d:[
+      "Hạt bơ đang ngủ gật lấy sức nảy mầm. Cho ăn bánh để mau lớn nhé!",
+      "Mầm bơ xanh mướt đang lớn từng ngày! Chạm vào Pet để vuốt ve nha.",
+      "Quả bơ khỏe khoắn và thông minh lắm rồi! Sắp đủ sức lên Siêu Cấp 4.",
+      "Hình thái Siêu Bơ rực rỡ nhất! Cảm ơn bé đã chăm chỉ học toán."
+    ]
+  },
+  tom:{
+    n:"Con Tôm",
+    e:["🦐","🦐","🦞","🦞"],
+    t:["Tôm tép tập bơi","Tôm càng xanh","Tôm hùm chiến binh","Tôm Hoàng Kim phát sáng"],
+    d:[
+      "Tôm tép bé xíu đang tập bơi vui vẻ. Cho ăn bánh để mau lớn nhé!",
+      "Tôm càng xanh bơi lội tung tăng! Chạm vào Pet để vuốt ve nha.",
+      "Tôm hùm chiến binh khỏe khoắn quá! Sắp đủ sức lên Siêu Cấp 4.",
+      "Tôm Hoàng Kim rực rỡ nhất đại dương! Cảm ơn bé đã chăm chỉ học toán."
+    ]
+  },
+  lua:{
+    n:"Lúa Mì",
+    e:["🌱","🌿","🌾","🌾"],
+    t:["Hạt lúa non","Chồi mạ xanh","Bông lúa trĩu hạt","Lúa Mì Vàng tỏa nắng"],
+    d:[
+      "Hạt lúa non tròn bầu đang ngủ gật lấy sức nảy mầm. Cho ăn bánh để mau lớn nhé!",
+      "Chồi mạ xanh non đang vươn lên từng ngày! Chạm vào Pet để vuốt ve nha.",
+      "Bông lúa vàng ươm trĩu hạt rồi! Sắp đủ sức lên Siêu Cấp 4.",
+      "Lúa Mì Vàng tỏa nắng rực rỡ nhất! Cảm ơn bé đã chăm chỉ học toán."
+    ]
+  }
 };
 const HATS=[["no","🎀","Nơ xinh",40],["kinh","👓","Kính mát",60],["khan","🧣","Khăn ấm",50],["non","🎩","Mũ phép",80]];
 const EXP_REQ=[40,80,120];
@@ -4472,12 +4522,29 @@ const CHEER_MSGS=[
   "Tặng trà sữa cổ vũ học thật vui nè!"
 ];
 const CHEER_STICKERS=["💖","🌟","🧋","🏆","🍓","🎉","🚀","🌈"];
-function normPet(p){
-  p.pet=Object.assign({type:null,level:1,exp:0,equippedHat:"",ownedHats:[]},p.pet||{});
-  if(!Array.isArray(p.wrongIds))p.wrongIds=[];
-  if(!Array.isArray(p.todayTopics))p.todayTopics=[];
+function normPet(p, pid){
+  const ownerId = pid || (p && p.id) || "";
+  if(ownerId) p.id = ownerId;
+  const prevType = p && p.pet ? p.pet.type : null;
+  p.pet = Object.assign({type:null,level:1,exp:0,equippedHat:"",ownedHats:[]}, p.pet || {});
+  if(!Array.isArray(p.pet.ownedHats)) p.pet.ownedHats = [];
+  const forced = getKidPetType(ownerId);
+  let migrated = false;
+  if(forced && p.pet.type !== forced){
+    p.pet.type = forced;
+    migrated = true;
+  } else if(p.pet.type && !PET[p.pet.type]){
+    p.pet.type = forced || null;
+    migrated = true;
+  }
+  if(!Array.isArray(p.wrongIds)) p.wrongIds = [];
+  if(!Array.isArray(p.todayTopics)) p.todayTopics = [];
+  return migrated || (!!forced && prevType !== forced);
 }
-const petEmoji=p=>p.pet.type?PET[p.pet.type].e[p.pet.level-1]:"🥚";
+const petEmoji=p=>{
+  const t = (p && p.id && getKidPetType(p.id)) || (p && p.pet && p.pet.type);
+  return t && PET[t] ? PET[t].e[Math.max(0, Math.min(3, ((p.pet && p.pet.level) || 1) - 1))] : "🥚";
+};
 const hungry=p=>!!(p.lastStudyDate&&days(p.lastStudyDate,today())>=2);
 
 const SEC_ICONS = ["📘","🧠","🔢","📐","➕","🧊","🚀","⭐","🧩","🏆","🎯","📚","🍕","⏰","💡","🌈"];
@@ -4534,14 +4601,17 @@ function load(){
   if(!d.topicOrder||typeof d.topicOrder!=="object")d.topicOrder={};
   d.sections = normSections(d.sections);
   d.seeded = !!d.seeded;
+  let anyMigrated = false;
   for(const id in P0){
     const base = P0[id];
-    d.p[id]=Object.assign({stars:0,streak:0,bestStreak:0,streakShields:0,todayLessons:0,todayStarLessons:0,todayTopics:[],lastStudyDate:null,recent:[],wrongIds:[],cheeredDate:null,cheeredMap:{},cheer:null,sentCheer:null,petPos:null,examPassed:false,examEnabled:false,pin:base.pin,parentPin:base.parentPin},d.p[id]);
+    d.p[id]=Object.assign({id:base.id,stars:0,streak:0,bestStreak:0,streakShields:0,todayLessons:0,todayStarLessons:0,todayTopics:[],lastStudyDate:null,recent:[],wrongIds:[],cheeredDate:null,cheeredMap:{},cheer:null,sentCheer:null,petPos:null,examPassed:false,examEnabled:false,pin:base.pin,parentPin:base.parentPin},d.p[id]);
+    d.p[id].id = base.id;
     if(!d.p[id].cheeredMap || typeof d.p[id].cheeredMap !== "object") d.p[id].cheeredMap = {};
     if(!/^\d{4}$/.test(d.p[id].pin||""))d.p[id].pin=base.pin;
     if(!/^\d{6}$/.test(d.p[id].parentPin||""))d.p[id].parentPin=base.parentPin;
+    if(normPet(d.p[id], id)) anyMigrated = true;
   }
-  for(const id in P0)normPet(d.p[id]);
+  if(anyMigrated){ try { localStorage.setItem(KEY, JSON.stringify(d)); } catch(e){} }
   return d;
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
@@ -5384,11 +5454,11 @@ V.sibling=()=>{
 
     <div class="card card-pink pop-in" style="text-align:center;padding:18px 14px;margin-top:4px">
       <div style="width:110px;height:110px;margin:0 auto 4px;position:relative">
-        <div class="pet-svg-wrap" style="width:110px;height:110px">${renderPetGraphic(op,"full")}</div>
+        <div class="pet-svg-wrap" style="width:110px;height:110px">${renderPetGraphic(op,"full",getKidPetType(o.id),null,true,o.id)}</div>
       </div>
       <div class="big" style="font-size:23px">${esc(sibTitle)} <span class="grade-badge" style="vertical-align:middle">${gradeLabel(o.grade)}</span></div>
       <div class="mut" style="margin-top:3px">
-        ${op.pet.type ? `${PET[op.pet.type].t[op.pet.level-1]} (Cấp ${op.pet.level}/4)` : "Chưa chọn thú cưng"}
+        ${(() => { const ot = getKidPetType(o.id) || op.pet.type; return ot && PET[ot] ? `${PET[ot].t[op.pet.level-1]} (Cấp ${op.pet.level}/4)` : "Chưa chọn thú cưng"; })()}
       </div>
 
       <div class="sib-stats">
@@ -5424,7 +5494,7 @@ V.sibling=()=>{
 V.more=()=>{
   const x = P0[S.pid], p = prof();
   const isDark = (document.documentElement.getAttribute("data-theme") === "dark");
-  const pt = p.pet, P = pt.type ? PET[pt.type] : null;
+  const pt = p.pet, ptType = getKidPetType(S.pid) || pt.type, P = ptType && PET[ptType] ? PET[ptType] : null;
   return `
   ${kidHeader("Cài Đặt & Hồ Sơ", `${x.name} (${x.nick}) · ${gradeLabel(x.grade)}`)}
   <div class="kid-body">
@@ -6012,18 +6082,17 @@ V.petpick=()=>{
 };
 
 V.farm=()=>{
-  const x=P0[S.pid],p=prof(),pt=p.pet,P=PET[pt.type],isSleepy=hungry(p);
+  const x=P0[S.pid],p=prof(),pt=p.pet;
+  const ptType = getKidPetType(S.pid) || pt.type || "bo";
+  if(pt.type !== ptType){ pt.type = ptType; save(); push(S.pid, ["pet"]); }
+  const P=PET[ptType],isSleepy=hungry(p);
+  const viewLv = (S.farmPreviewLv >= 1 && S.farmPreviewLv <= 4) ? S.farmPreviewLv : pt.level;
+  const isPreview = viewLv !== pt.level;
   const need = expNeed(pt.level);
   const expPct = pt.level>=4 ? 100 : Math.min(100, Math.round(pt.exp / need * 100));
-  const petStatusMsg = isSleepy
+  const petStatusMsg = (!isPreview && isSleepy)
     ? "Pet đang hơi đói bụng và buồn ngủ. Làm 1 lượt toán cho Pet ăn nhé!"
-    : (pt.level === 1
-        ? "Bé đang ngủ gật lấy sức nảy mầm. Cho ăn bánh để mau lớn nhé!"
-        : (pt.level === 2
-            ? "Mầm non đang lớn từng ngày! Chạm vào Pet để vuốt ve nha."
-            : (pt.level === 3
-                ? "Khỏe khoắn và thông minh lắm rồi! Sắp đủ sức lên Siêu Cấp 4."
-                : "Hình thái Siêu Cấp rực rỡ nhất! Cảm ơn bé đã chăm chỉ học toán.")));
+    : ((P.d && P.d[viewLv - 1]) || P.t[viewLv - 1]);
   return `
   ${kidHeader("Trại Pet của " + x.nick, `${P.t[pt.level-1]} · Cấp ${pt.level}/4`)}
   <div class="kid-body">
@@ -6032,21 +6101,21 @@ V.farm=()=>{
       <svg class="cloud" style="top:14px;left:10px;width:68px" viewBox="0 0 80 40"><path d="M18 32 H62 C70 32 74 26 72 20 C70 14 63 12 58 14 C54 6 42 4 34 10 C28 8 20 12 18 18 C12 18 8 24 10 29 C12 31 15 32 18 32 Z" fill="#FFFFFF"/></svg>
       <svg class="cloud" style="top:30px;left:280px;width:52px;animation-delay:-7s" viewBox="0 0 80 40"><path d="M18 32 H62 C70 32 74 26 72 20 C70 14 63 12 58 14 C54 6 42 4 34 10 C28 8 20 12 18 18 C12 18 8 24 10 29 C12 31 15 32 18 32 Z" fill="#FFFFFF"/></svg>
 
-      <div class="evo-steps">
-        ${[1,2,3,4].map(lv=>`<span class="evo-dot ${lv<pt.level?"done":(lv===pt.level?"curr":"")}">Cấp ${lv}${lv===4?` ${ico("roleAdmin", 12)}`:""}</span>`).join("")}
+      <div class="evo-steps" role="tablist" aria-label="Xem 4 cấp tiến hóa của Pet">
+        ${[1,2,3,4].map(lv=>`<button type="button" role="tab" aria-selected="${viewLv===lv}" class="evo-dot ${lv<pt.level?"done":(lv===pt.level?"curr":"")} ${isPreview&&viewLv===lv?"viewing":""}" onclick="previewPetLv(${lv})">Cấp ${lv}${lv===4?` ${ico("roleAdmin", 12)}`:""}</button>`).join("")}
       </div>
 
       <div class="pet-interactive" id="petStageTap" onclick="petPet()">
-        <div class="pet-svg-wrap ${S.justFed?"squish":""} ${isSleepy?"sleepy":""}" id="petWrap">
-          ${renderPetGraphic(p, "full")}
+        <div class="pet-svg-wrap ${S.justFed?"squish":""} ${!isPreview&&isSleepy?"sleepy":""}" id="petWrap">
+          ${renderPetGraphic(p, "full", ptType, viewLv, true, S.pid)}
         </div>
         <div class="farm-pedestal">${STONE_PEDESTAL_SVG}</div>
       </div>
     </div>
 
     <div class="pet-info-zone">
-      <div class="big" style="font-size:21px">${esc(P.t[pt.level-1])}</div>
-      <div class="mut" style="font-size:13.5px;margin:3px 0 8px">${petStatusMsg}</div>
+      <div class="big" style="font-size:21px">${esc(P.t[viewLv-1])}${isPreview?` <span class="pill" style="font-size:12px;vertical-align:middle;margin-left:4px">Xem trước Cấp ${viewLv}</span>`:""}</div>
+      <div class="mut" style="font-size:13.5px;margin:3px 0 8px">${esc(petStatusMsg)}</div>
       <div class="bar bar-sun" style="margin:6px 0"><i style="width:${expPct}%"></i></div>
       <div class="pet-exp-txt">
         ${pt.level>=4 ? `${ico("trophy", 14)} Đã đạt hình thái Siêu Cấp tối đa!` : `${ico("star", 14)} Kinh nghiệm: ${pt.exp} / ${need} EXP`}
@@ -6531,7 +6600,8 @@ AT.kid=()=>{
 
   const kidCards = managedKids().map(x=>{
     const p=D.p[x.id];
-    const petTxt = p.pet.type ? `${PET[p.pet.type].t[p.pet.level-1]} (Cấp ${p.pet.level}/4)` : "Chưa chọn";
+    const ptType = getKidPetType(x.id) || p.pet.type;
+    const petTxt = ptType && PET[ptType] ? `${PET[ptType].t[p.pet.level-1]} (Cấp ${p.pet.level}/4)` : "Chưa chọn";
     return `<div class="card">
       <div class="row" style="margin-bottom:8px">
         <div class="big">${esc(x.name)} (${esc(x.nick)})</div>
@@ -6634,7 +6704,7 @@ function render(keepScroll){
   }
 }
 
-function logout(){playSfx("tap");clearMamTimers();if(window.VOICE)VOICE.stop();S.pid=null;S.pin="";S.pm="";S.pmInfo=false;S.adminRole=null;S.adminKidId=null;S.pathFilter="all";S.sibTargetId="";S.mam=null;S.mamCustomList=false;S.view="gate";render()}
+function logout(){playSfx("tap");clearMamTimers();if(window.VOICE)VOICE.stop();S.pid=null;S.pin="";S.pm="";S.pmInfo=false;S.adminRole=null;S.adminKidId=null;S.pathFilter="all";S.sibTargetId="";S.mam=null;S.mamCustomList=false;S.farmPreviewLv=null;S.view="gate";render()}
 
 function setLoginRole(r){
   playSfx("tap");
@@ -6648,9 +6718,16 @@ function goTab(tab){
   playSfx("tap");
   clearMamTimers();
   if(tab === "sibling") S.cheerSeenDate = today();
-  if(tab === "farm") S.fm = "";
+  if(tab === "farm"){ S.fm = ""; S.farmPreviewLv = null; }
   S.view = tab;
   render();
+}
+function previewPetLv(lv){
+  if(!S.pid) return;
+  playSfx("tap");
+  const curLv = (prof().pet && prof().pet.level) || 1;
+  S.farmPreviewLv = (lv === curLv) ? null : lv;
+  render(true);
 }
 
 function setPathFilter(f){
@@ -7191,9 +7268,10 @@ function onTopicDragEnd(el){
 
 function setPet(t){
   playSfx("win");
-  const p=prof();p.pet.type=t;push(S.pid,["pet"]);save();
+  const p=prof(), canonical = getKidPetType(S.pid) || t;
+  p.pet.type=canonical;push(S.pid,["pet"]);save();
   S.view="home";render();burstConfetti(60);
-  showToast(`Chào mừng ${PET[t].n} về nhà! 🎉`);
+  showToast(`Chào mừng ${PET[canonical].n} về nhà! 🎉`);
 }
 
 /* ===== PRESCHOOL (LỚP MẦM) MINI-GAMES CONFIG, ENGINE & REWARD SYSTEM ===== */
@@ -8297,7 +8375,7 @@ function finishMamGame(gameTitle, rightCount, totalCount){
 }
 
 function feed(c,e){
-  const p=prof(),pt=p.pet,isMam=!!(S.pid&&P0[S.pid].grade===0);S.fm="";
+  const p=prof(),pt=p.pet,isMam=!!(S.pid&&P0[S.pid].grade===0);S.fm="";S.farmPreviewLv=null;
   if(pt.level>=4||p.stars<c){
     playSfx("bad");
     S.fm=pt.level>=4?"Pet đã ở cấp Siêu Cấp cao nhất rồi nè!":"Chưa đủ sao rồi! Làm thêm 1 lượt toán nhé ⭐";
@@ -9309,7 +9387,7 @@ async function doRestoreAll(){
       const base = freshProfile(x);
       const src = data.profiles[x.id] || {};
       const merged = Object.assign(base, src);
-      normPet(merged);
+      normPet(merged, x.id);
       if(!/^\d{4}$/.test(merged.pin||"")) merged.pin = x.pin;
       if(!/^\d{6}$/.test(merged.parentPin||"")) merged.parentPin = x.parentPin;
       restoredProfiles[x.id] = merged;
@@ -9361,12 +9439,12 @@ function bx(){playSfx("tap");const g=P0[S.pid].grade;let pool=Q.filter(q=>q.grad
 const WIPE_CODE = "14102007loido";
 let wiping = false;
 const freshProfile = x => ({
-  name: x.name, nick: x.nick, grade: x.grade, pin: x.pin, parentPin: x.parentPin,
+  id: x.id, name: x.name, nick: x.nick, grade: x.grade, pin: x.pin, parentPin: x.parentPin,
   stars: 0, streak: 0, bestStreak: 0, streakShields: 0,
   todayLessons: 0, todayStarLessons: 0, todayTopics: [], lastStudyDate: null,
   recent: [], wrongIds: [], cheeredDate: null, cheeredMap: {}, cheer: null, sentCheer: null, petPos: null,
   examPassed: false, examEnabled: false,
-  pet: {type: null, level: 1, exp: 0, equippedHat: "", ownedHats: []}
+  pet: {type: x.petType || null, level: 1, exp: 0, equippedHat: "", ownedHats: []}
 });
 
 /* Adjust Kid Stars (Protected by Passcode 14102007loido) */
@@ -9577,11 +9655,16 @@ function cloudReady(){if(!window.CLOUD)return;cloudOn=true;syncTxt="đang kết 
       return;
     }
     if(D.p[id]){
+      const rawPetType = d && d.pet ? d.pet.type : null;
       Object.assign(D.p[id],d);
+      D.p[id].id = id;
       if(!D.p[id].cheeredMap || typeof D.p[id].cheeredMap !== "object") D.p[id].cheeredMap = {};
       if(!/^\d{4}$/.test(D.p[id].pin||"")) D.p[id].pin = P0[id].pin;
       if(!/^\d{6}$/.test(D.p[id].parentPin||"")) D.p[id].parentPin = P0[id].parentPin;
-      normPet(D.p[id]); settle(D.p[id]);
+      const petFixed = normPet(D.p[id], id); settle(D.p[id]);
+      if(petFixed || (getKidPetType(id) && rawPetType !== getKidPetType(id))){
+        CLOUD.save(id, { pet: D.p[id].pet }).catch(console.error);
+      }
     }
   });
   if(!cache && !hasAdminDoc) CLOUD.save("_admin",{isAdmin:true,pin:getAdminPin(),topicOrder:D.topicOrder||{},sections:D.sections,seeded:!!D.seeded}).catch(console.error);

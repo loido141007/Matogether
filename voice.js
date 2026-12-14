@@ -124,7 +124,15 @@
     return Promise.all(keys.map(function (k) { return loadBuffer(k); })).then(function () {});
   }
 
-  function stop() {
+  function notifyDuck(active) {
+    try {
+      if (global.BGM && typeof global.BGM.setDuck === "function") {
+        global.BGM.setDuck(!!active);
+      }
+    } catch (e) {}
+  }
+
+  function stopSourcesOnly() {
     playToken++;
     if (activeSources.length) {
       const list = activeSources;
@@ -141,6 +149,11 @@
     }
   }
 
+  function stop() {
+    stopSourcesOnly();
+    notifyDuck(false);
+  }
+
   function play(keys, gapMs) {
     const gap = typeof gapMs === "number" && gapMs >= 0 ? gapMs : 70;
     if (!isEnabled()) {
@@ -153,10 +166,13 @@
       .map(String);
     if (!list.length) return Promise.resolve();
 
-    stop();
+    stopSourcesOnly();
     const token = playToken;
     const c = ensureContext();
-    if (!c) return Promise.resolve();
+    if (!c) {
+      notifyDuck(false);
+      return Promise.resolve();
+    }
 
     if (c.state === "suspended") {
       try {
@@ -167,10 +183,18 @@
 
     // Fetch/decode all requested clips in parallel (cache hits resolve immediately)
     return Promise.all(list.map(loadBuffer)).then(function (loaded) {
-      if (token !== playToken || !isEnabled()) return;
+      if (token !== playToken || !isEnabled()) {
+        if (token === playToken) notifyDuck(false);
+        return;
+      }
 
       const valid = loaded.filter(Boolean);
-      if (!valid.length) return;
+      if (!valid.length) {
+        notifyDuck(false);
+        return;
+      }
+
+      notifyDuck(true);
 
       // Schedule sequentially on Web Audio hardware clock for gapless, iOS-safe chaining
       let startAt = c.currentTime + 0.01;
@@ -197,12 +221,18 @@
         }
       }
 
-      if (!scheduled.length) return;
+      if (!scheduled.length) {
+        notifyDuck(false);
+        return;
+      }
       const last = scheduled[scheduled.length - 1];
       return new Promise(function (resolve) {
         const prevEnded = last.onended;
         last.onended = function () {
           if (typeof prevEnded === "function") prevEnded();
+          if (token === playToken && !activeSources.length) {
+            notifyDuck(false);
+          }
           resolve();
         };
       });

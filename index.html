@@ -3573,6 +3573,134 @@ canvas#pad {
 .set-row + .set-row {
   margin-top: 8px;
 }
+
+/* ===== BGM MUSIC BUTTON & 2-TOGGLE POPOVER ===== */
+@keyframes bgmNoteBeat {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  35%      { transform: scale(1.09) rotate(-6deg); }
+  70%      { transform: scale(1.04) rotate(5deg); }
+}
+.util-grp {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.bgm-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.bgm-btn.is-topbar.is-on {
+  color: var(--brand);
+  border-color: var(--brand);
+  border-bottom-color: var(--brand-dark);
+  background: var(--brand-soft);
+}
+.bgm-btn.is-topbar.is-off {
+  color: var(--mut);
+}
+.bgm-btn.is-banner {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.bgm-btn.is-banner.is-on {
+  background: #FFFFFF;
+  color: var(--brand);
+  border: 2px solid rgba(255, 255, 255, 0.92);
+  border-bottom: 3px solid rgba(0, 0, 0, 0.16);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+:root[data-theme="dark"] .bgm-btn.is-banner.is-on {
+  background: #27223A;
+  color: var(--brand);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+.bgm-btn.is-banner.is-off {
+  background: rgba(0, 0, 0, 0.16);
+  color: rgba(255, 255, 255, 0.82);
+  border: 1.5px solid rgba(255, 255, 255, 0.32);
+  border-bottom-width: 1.5px;
+  box-shadow: none;
+}
+.bgm-btn.is-on .ui-ico {
+  animation: bgmNoteBeat 2.2s ease-in-out infinite;
+  transform-origin: center;
+}
+.bgm-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 140;
+  width: 244px;
+  max-width: calc(100vw - 24px);
+  padding: 11px;
+  border-radius: 18px;
+  background: var(--card);
+  color: var(--tx);
+  border: 1.5px solid var(--bd);
+  box-shadow: 0 10px 28px rgba(38, 28, 22, 0.18);
+  text-align: left;
+  animation: popIn 0.16s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+:root[data-theme="dark"] .bgm-popover {
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.48);
+}
+.bgm-pop-hdr {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--mut);
+  padding: 0 4px 7px;
+  border-bottom: 1.5px dashed var(--bd);
+  margin-bottom: 8px;
+}
+.bgm-pop-row {
+  width: 100%;
+  min-height: 44px;
+  padding: 7px 10px;
+  border-radius: 13px;
+  border: 1.5px solid var(--bd);
+  border-bottom-width: 1.5px;
+  background: var(--card-soft);
+  color: var(--tx);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 800;
+  text-align: left;
+  box-shadow: none;
+}
+.bgm-pop-row:active {
+  transform: scale(0.99);
+  border-bottom-width: 1.5px;
+}
+.bgm-pop-row + .bgm-pop-row {
+  margin-top: 7px;
+}
+.bgm-pop-row.is-disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+.topbar > .pill {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .set-row-l {
   display: inline-flex;
   align-items: center;
@@ -3864,6 +3992,8 @@ label.chk input { width: 20px; height: 20px; margin: 0; }
   .path-pet-tap .pet-svg-wrap { width: 78px; height: 78px; }
   .duo-stat { padding: 4px 8px; font-size: 14.5px; }
   .duo-me { font-size: 14px; padding: 4px 8px 4px 6px; }
+  .util-grp { gap: 5px; }
+  .util-grp .icon-btn { min-width: 41px; min-height: 42px; padding: 0 9px; border-radius: 14px; }
 }
 
 @media (max-width: 400px) {
@@ -4210,7 +4340,9 @@ const ICONS = {
   navMore: `<rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/>`,
   navMoreActive: `<rect x="4" y="4" width="6.5" height="6.5" rx="2" fill="currentColor" fill-opacity="0.22"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2" fill="currentColor" fill-opacity="0.22"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2" fill="currentColor" fill-opacity="0.22"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2" fill="currentColor" fill-opacity="0.22"/>`,
 
-  /* Utilities & Roles (10) */
+  /* Utilities & Roles (12) */
+  musicOn: `<path d="M9 17.5V6.5L19 4.5V15.5"/><path d="M9 10L19 8"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="15.5" r="2.5"/>`,
+  musicOff: `<path d="M9 9V6.5L19 4.5V13.5"/><path d="M9 17.5V13.5"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="15.5" r="2.2"/><path d="M3.5 3.5L20.5 20.5"/>`,
   volOn: `<path d="M11 5.5L6.5 9H3.5C2.9 9 2.5 9.4 2.5 10V14C2.5 14.6 2.9 15 3.5 15H6.5L11 18.5V5.5Z"/><path d="M15.2 9.2C16.6 10.7 16.6 13.3 15.2 14.8"/><path d="M18.2 6.8C20.9 9.7 20.9 14.3 18.2 17.2"/>`,
   volOff: `<path d="M11 5.5L6.5 9H3.5C2.9 9 2.5 9.4 2.5 10V14C2.5 14.6 2.9 15 3.5 15H6.5L11 18.5V5.5Z"/><path d="M16 9.5L21 14.5"/><path d="M21 9.5L16 14.5"/>`,
   sun: `<circle cx="12" cy="12" r="4"/><path d="M12 2.5V4.8M12 19.2V21.5M4.8 12H2.5M21.5 12H19.2M5.6 5.6L7.2 7.2M16.8 16.8L18.4 18.4M18.4 5.6L16.8 7.2M7.2 16.8L5.6 18.4"/>`,
@@ -4338,6 +4470,459 @@ function toggleVoice(){
   render(true);
 }
 
+/* ===== BACKGROUND MUSIC (BGM) 3-SPACE WEB AUDIO ENGINE ===== */
+let bgmPopOpen = false;
+(function initBgmEngine(global){
+  const AudioCtx = global.AudioContext || global.webkitAudioContext;
+  const WEB_KEY = "mtg_bgm_web";
+  const STUDY_KEY = "mtg_bgm_study";
+  const CTX_CFG = {
+    lobby:      { track: "bgm_lobby", vol: 0.22, study: false },
+    pet:        { track: "bgm_pet",   vol: 0.22, study: false },
+    study_mam:  { track: "bgm_pet",   vol: 0.18, study: true  },
+    study_quiz: { track: "bgm_study", vol: 0.18, study: true  }
+  };
+  const DUCK_VOL = 0.05;
+
+  let webOn = true;
+  let studyOn = true;
+  try {
+    webOn = global.localStorage.getItem(WEB_KEY) !== "0";
+    studyOn = global.localStorage.getItem(STUDY_KEY) !== "0";
+  } catch(e){}
+
+  const rawCache = new Map();
+  const bufCache = new Map();
+  const pendingLoads = new Map();
+
+  let ctx = null;
+  let unlocked = false;
+  let curCtxName = "lobby";
+  let curTrack = null;
+  let pendingTrack = null;
+  let curSrc = null;
+  let curGain = null;
+  let curBaseVol = 0.22;
+  let ducked = false;
+  let pageHidden = !!document.hidden;
+  let syncSeq = 0;
+
+  function ensureCtx(){
+    if(!ctx && AudioCtx){
+      try { ctx = new AudioCtx(); }
+      catch(e){ console.warn("[BGM] AudioContext init failed:", e); return null; }
+    }
+    if(ctx && ctx.state === "running") unlocked = true;
+    return ctx;
+  }
+
+  function decodeBuf(c, arr){
+    return new Promise((resolve, reject) => {
+      try {
+        const copy = arr.slice(0);
+        const r = c.decodeAudioData(copy, d => resolve(d), err => reject(err || new Error("decode failed")));
+        if(r && typeof r.then === "function") r.then(resolve, reject);
+      } catch(err){ reject(err); }
+    });
+  }
+
+  function fetchRaw(track){
+    if(rawCache.has(track)) return Promise.resolve(rawCache.get(track));
+    const pKey = "raw:" + track;
+    if(pendingLoads.has(pKey)) return pendingLoads.get(pKey);
+    const url = "audio/" + track + ".mp3";
+    const job = global.fetch(url)
+      .then(res => {
+        if(!res.ok) throw new Error("HTTP " + res.status + " for " + url);
+        return res.arrayBuffer();
+      })
+      .then(arr => {
+        rawCache.set(track, arr);
+        pendingLoads.delete(pKey);
+        return arr;
+      })
+      .catch(err => {
+        pendingLoads.delete(pKey);
+        console.warn("[BGM] Không tải được '" + track + ".mp3':", err && err.message ? err.message : err);
+        return null;
+      });
+    pendingLoads.set(pKey, job);
+    return job;
+  }
+
+  function loadTrackBuffer(track){
+    if(bufCache.has(track)) return Promise.resolve(bufCache.get(track));
+    if(pendingLoads.has(track)) return pendingLoads.get(track);
+    const c = ensureCtx();
+    if(!c) return Promise.resolve(null);
+    const job = fetchRaw(track)
+      .then(arr => arr ? decodeBuf(c, arr) : null)
+      .then(buf => {
+        pendingLoads.delete(track);
+        if(buf) bufCache.set(track, buf);
+        return buf;
+      })
+      .catch(err => {
+        pendingLoads.delete(track);
+        console.warn("[BGM] Lỗi giải mã '" + track + ".mp3':", err && err.message ? err.message : err);
+        return null;
+      });
+    pendingLoads.set(track, job);
+    return job;
+  }
+
+  function effectiveVol(base){
+    return ducked ? Math.min(DUCK_VOL, base) : base;
+  }
+
+  function isEffectiveOn(ctxName){
+    const cfg = CTX_CFG[ctxName || curCtxName] || CTX_CFG.lobby;
+    return webOn && (!cfg.study || studyOn);
+  }
+
+  function shouldPlayNow(){
+    return !pageHidden && unlocked && isEffectiveOn(curCtxName);
+  }
+
+  function fadeOutNode(src, gainNode, durSec = 0.3){
+    if(!src || !gainNode) return;
+    const c = ctx;
+    if(c && c.state === "running"){
+      try {
+        const now = c.currentTime;
+        gainNode.gain.cancelScheduledValues(now);
+        gainNode.gain.setValueAtTime(Math.max(0.0001, gainNode.gain.value), now);
+        gainNode.gain.linearRampToValueAtTime(0.0001, now + durSec);
+      } catch(e){}
+      setTimeout(() => {
+        try { src.stop(0); } catch(e){}
+        try { src.disconnect(); gainNode.disconnect(); } catch(e){}
+      }, Math.round(durSec * 1000) + 40);
+    } else {
+      try { src.stop(0); } catch(e){}
+      try { src.disconnect(); gainNode.disconnect(); } catch(e){}
+    }
+  }
+
+  function rampCurrentGain(target, durSec){
+    if(!curGain || !ctx) return;
+    try {
+      const now = ctx.currentTime;
+      curGain.gain.cancelScheduledValues(now);
+      curGain.gain.setValueAtTime(Math.max(0.0001, curGain.gain.value), now);
+      curGain.gain.linearRampToValueAtTime(Math.max(0.0001, target), now + durSec);
+    } catch(e){}
+  }
+
+  function syncContext(ctxName){
+    if(ctxName && CTX_CFG[ctxName]) curCtxName = ctxName;
+    const cfg = CTX_CFG[curCtxName] || CTX_CFG.lobby;
+    curBaseVol = cfg.vol;
+
+    if(!shouldPlayNow()){
+      syncSeq++;
+      pendingTrack = null;
+      if(curSrc){
+        const oldS = curSrc, oldG = curGain;
+        curSrc = null; curGain = null; curTrack = null;
+        fadeOutNode(oldS, oldG, 0.26);
+      }
+      return;
+    }
+
+    const c = ensureCtx();
+    if(!c) return;
+    if(c.state === "suspended"){
+      try { const p = c.resume(); if(p && p.catch) p.catch(()=>{}); } catch(e){}
+    }
+
+    // Same track already playing -> keep playing seamlessly, only adjust gain!
+    if(curSrc && curTrack === cfg.track){
+      rampCurrentGain(effectiveVol(curBaseVol), 0.25);
+      return;
+    }
+
+    // Same track already loading -> don't cancel, just let it finish with updated curBaseVol
+    if(!curSrc && pendingTrack === cfg.track){
+      return;
+    }
+
+    const seq = ++syncSeq;
+    pendingTrack = cfg.track;
+
+    if(curSrc){
+      const oldS = curSrc, oldG = curGain;
+      curSrc = null; curGain = null; curTrack = null;
+      fadeOutNode(oldS, oldG, 0.3);
+    }
+
+    loadTrackBuffer(cfg.track).then(buf => {
+      if(seq !== syncSeq) return;
+      pendingTrack = null;
+      if(!buf || !shouldPlayNow()) return;
+      try {
+        if(c.state === "suspended"){
+          const rp = c.resume();
+          if(rp && rp.catch) rp.catch(()=>{});
+        }
+        const g = c.createGain();
+        const now = c.currentTime;
+        const tgt = effectiveVol(curBaseVol);
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime(Math.max(0.0001, tgt), now + 0.45);
+        g.connect(c.destination);
+
+        const s = c.createBufferSource();
+        s.buffer = buf;
+        s.loop = true;
+        s.connect(g);
+        s.start(0);
+
+        curSrc = s;
+        curGain = g;
+        curTrack = cfg.track;
+      } catch(err){
+        console.warn("[BGM] Không thể phát '" + cfg.track + "':", err);
+      }
+    });
+  }
+
+  function unlock(){
+    const c = ensureCtx();
+    if(!c) return;
+    const wasUnlocked = unlocked;
+    unlocked = true;
+    try {
+      if(c.state === "suspended"){
+        const p = c.resume();
+        if(p && p.catch) p.catch(()=>{});
+      }
+      if(!wasUnlocked){
+        const silent = c.createBuffer(1, 1, 22050);
+        const s = c.createBufferSource();
+        s.buffer = silent;
+        s.connect(c.destination);
+        s.start(0);
+      }
+    } catch(e){}
+    syncContext(curCtxName);
+  }
+
+  // Unlock on first user interaction (iOS Safari / Chrome autoplay policy)
+  const unlockEvents = ["pointerdown", "touchstart", "keydown", "click"];
+  function onFirstUserAction(){
+    unlock();
+    unlockEvents.forEach(ev => global.removeEventListener(ev, onFirstUserAction, true));
+  }
+  unlockEvents.forEach(ev => global.addEventListener(ev, onFirstUserAction, { capture: true, passive: true }));
+
+  // Warm raw lobby MP3 bytes quietly after initial paint so first tap plays without network wait
+  setTimeout(() => { if(webOn) fetchRaw("bgm_lobby"); }, 250);
+
+  function setDuck(flag){
+    const next = !!flag;
+    if(ducked === next) return;
+    ducked = next;
+    if(curSrc && curGain && shouldPlayNow()){
+      rampCurrentGain(effectiveVol(curBaseVol), ducked ? 0.12 : 0.35);
+    }
+  }
+
+  function setWebOn(val){
+    webOn = !!val;
+    try { global.localStorage.setItem(WEB_KEY, webOn ? "1" : "0"); } catch(e){}
+    if(webOn) unlock();
+    else syncContext(curCtxName);
+  }
+
+  function setStudyOn(val){
+    studyOn = !!val;
+    try { global.localStorage.setItem(STUDY_KEY, studyOn ? "1" : "0"); } catch(e){}
+    if(studyOn && webOn) unlock();
+    else syncContext(curCtxName);
+  }
+
+  function onVisChange(hiddenNow){
+    pageHidden = !!hiddenNow;
+    if(pageHidden){
+      if(curGain && ctx && ctx.state === "running"){
+        rampCurrentGain(0.0001, 0.08);
+        setTimeout(() => {
+          if(pageHidden && ctx && ctx.state === "running"){
+            try { ctx.suspend(); } catch(e){}
+          }
+        }, 95);
+      } else if(ctx && ctx.state === "running"){
+        try { ctx.suspend(); } catch(e){}
+      }
+    } else {
+      if(unlocked && isEffectiveOn(curCtxName)){
+        if(ctx && ctx.state === "suspended"){
+          try {
+            const p = ctx.resume();
+            if(p && p.then) p.then(() => syncContext(curCtxName)).catch(()=>{});
+            else syncContext(curCtxName);
+          } catch(e){ syncContext(curCtxName); }
+        } else {
+          syncContext(curCtxName);
+        }
+      } else {
+        syncContext(curCtxName);
+      }
+    }
+  }
+  document.addEventListener("visibilitychange", () => onVisChange(document.hidden));
+  global.addEventListener("pagehide", () => onVisChange(true));
+  global.addEventListener("pageshow", () => onVisChange(document.hidden));
+
+  global.BGM = {
+    unlock,
+    syncContext,
+    setDuck,
+    isWebOn: () => webOn,
+    isStudyOn: () => studyOn,
+    isEffectiveOn: () => isEffectiveOn(curCtxName),
+    setWebOn,
+    setStudyOn,
+    getState: () => ({
+      context: curCtxName,
+      track: curTrack,
+      pendingTrack,
+      playing: !!(curSrc && !pageHidden),
+      ducked,
+      webOn,
+      studyOn,
+      baseVol: curBaseVol,
+      currentGain: curGain ? Number(curGain.gain.value.toFixed(4)) : 0,
+      targetGain: shouldPlayNow() ? effectiveVol(curBaseVol) : 0,
+      ctxState: ctx ? ctx.state : "uninitialized"
+    })
+  };
+})(window);
+
+function resolveAppBgmContext(){
+  try {
+    if(!S) return "lobby";
+    if(S.view === "quiz") return "study_quiz";
+    if(S.view === "mam") return "study_mam";
+    if(S.view === "farm" || S.view === "sibling") return "pet";
+    if(S.view === "home" && S.pid && P0[S.pid] && P0[S.pid].grade === 0 && !S.mamCustomList) return "pet";
+    return "lobby";
+  } catch(e){
+    return "lobby";
+  }
+}
+function isBgmStudyScreen(){
+  try {
+    return !!(S && (S.view === "quiz" || S.view === "mam"));
+  } catch(e){
+    return false;
+  }
+}
+function bgmPopoverInnerHtml(){
+  const webOn = window.BGM ? BGM.isWebOn() : true;
+  const studyOn = window.BGM ? BGM.isStudyOn() : true;
+  return `
+    <div class="bgm-pop-hdr">${ico("musicOn", 15)} <span>Cài đặt nhạc nền</span></div>
+    <button type="button" id="bgmToggleWeb" class="bgm-pop-row" role="switch" aria-checked="${webOn}" onclick="event.stopPropagation();toggleBgmWeb()">
+      <span>Nhạc nền web</span>
+      <span class="toggle-switch ${webOn?"on":""}" aria-hidden="true"></span>
+    </button>
+    <button type="button" id="bgmToggleStudy" class="bgm-pop-row ${webOn?"":"is-disabled"}" role="switch" aria-checked="${studyOn}" aria-disabled="${!webOn}" onclick="event.stopPropagation();toggleBgmStudy()">
+      <span>Nhạc khi vào học</span>
+      <span class="toggle-switch ${webOn&&studyOn?"on":""}" aria-hidden="true"></span>
+    </button>`;
+}
+function bgmCtrlHtml(variant = "topbar"){
+  const ctxName = resolveAppBgmContext();
+  const webOn = window.BGM ? BGM.isWebOn() : true;
+  const studyOn = window.BGM ? BGM.isStudyOn() : true;
+  const effOn = (ctxName === "study_quiz" || ctxName === "study_mam") ? (webOn && studyOn) : webOn;
+  const inStudy = isBgmStudyScreen();
+  const btnCls = variant === "banner"
+    ? `bgm-btn is-banner ${effOn?"is-on":"is-off"}`
+    : `icon-btn bgm-btn is-topbar ${effOn?"is-on":"is-off"}`;
+  const titleTxt = inStudy
+    ? (effOn ? "Tắt nhạc khi vào học" : "Bật nhạc khi vào học")
+    : "Cài đặt nhạc nền";
+  return `<span class="bgm-wrap">
+    <button type="button" class="${btnCls}" title="${titleTxt}" aria-label="${titleTxt}" aria-expanded="${!inStudy&&bgmPopOpen?"true":"false"}" onclick="onBgmBtnClick(event)">
+      ${ico(effOn ? "musicOn" : "musicOff", 20)}
+    </button>
+    ${(!inStudy && bgmPopOpen) ? `<div class="bgm-popover" role="dialog" aria-label="Cài đặt nhạc nền" onclick="event.stopPropagation()">${bgmPopoverInnerHtml()}</div>` : ""}
+  </span>`;
+}
+function refreshBgmControlsDom(){
+  const ctxName = resolveAppBgmContext();
+  const webOn = window.BGM ? BGM.isWebOn() : true;
+  const studyOn = window.BGM ? BGM.isStudyOn() : true;
+  const effOn = (ctxName === "study_quiz" || ctxName === "study_mam") ? (webOn && studyOn) : webOn;
+  const inStudy = isBgmStudyScreen();
+  const titleTxt = inStudy
+    ? (effOn ? "Tắt nhạc khi vào học" : "Bật nhạc khi vào học")
+    : "Cài đặt nhạc nền";
+  document.querySelectorAll(".bgm-wrap").forEach(wrap => {
+    const btn = wrap.querySelector(".bgm-btn");
+    if(btn){
+      btn.classList.toggle("is-on", effOn);
+      btn.classList.toggle("is-off", !effOn);
+      btn.setAttribute("title", titleTxt);
+      btn.setAttribute("aria-label", titleTxt);
+      btn.setAttribute("aria-expanded", (!inStudy && bgmPopOpen) ? "true" : "false");
+      btn.innerHTML = ico(effOn ? "musicOn" : "musicOff", 20);
+    }
+    const existingPop = wrap.querySelector(".bgm-popover");
+    if(!inStudy && bgmPopOpen){
+      if(existingPop) existingPop.innerHTML = bgmPopoverInnerHtml();
+      else wrap.insertAdjacentHTML("beforeend", `<div class="bgm-popover" role="dialog" aria-label="Cài đặt nhạc nền" onclick="event.stopPropagation()">${bgmPopoverInnerHtml()}</div>`);
+    } else if(existingPop){
+      existingPop.remove();
+    }
+  });
+}
+function onBgmBtnClick(ev){
+  if(ev) ev.stopPropagation();
+  playSfx("tap");
+  if(isBgmStudyScreen()){
+    bgmPopOpen = false;
+    if(!window.BGM) return;
+    if(!BGM.isWebOn()){
+      BGM.setWebOn(true);
+      BGM.setStudyOn(true);
+      showToast("Đã bật nhạc khi vào học", 1200);
+    } else {
+      const next = !BGM.isStudyOn();
+      BGM.setStudyOn(next);
+      showToast(next ? "Đã bật nhạc khi vào học" : "Đã tắt nhạc khi vào học", 1200);
+    }
+    BGM.syncContext(resolveAppBgmContext());
+    refreshBgmControlsDom();
+    return;
+  }
+  bgmPopOpen = !bgmPopOpen;
+  refreshBgmControlsDom();
+}
+function toggleBgmWeb(){
+  if(!window.BGM) return;
+  playSfx("tap");
+  BGM.setWebOn(!BGM.isWebOn());
+  BGM.syncContext(resolveAppBgmContext());
+  refreshBgmControlsDom();
+}
+function toggleBgmStudy(){
+  if(!window.BGM || !BGM.isWebOn()) return;
+  playSfx("tap");
+  BGM.setStudyOn(!BGM.isStudyOn());
+  BGM.syncContext(resolveAppBgmContext());
+  refreshBgmControlsDom();
+}
+document.addEventListener("pointerdown", ev => {
+  if(!bgmPopOpen) return;
+  if(ev.target && ev.target.closest && ev.target.closest(".bgm-wrap")) return;
+  bgmPopOpen = false;
+  refreshBgmControlsDom();
+});
+
 /* ===== THEME TOGGLE ===== */
 function initTheme(){
   const saved = localStorage.getItem("mtg_theme") || "light";
@@ -4393,13 +4978,13 @@ function burstConfetti(count=55){
 
 /* ===== TOAST & MODAL HELPERS ===== */
 let toastTimer = null;
-function showToast(msg){
+function showToast(msg, durMs = 2400){
   const el = document.getElementById("toast");
   if(!el) return;
   el.textContent = msg;
   el.classList.add("show");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+  toastTimer = setTimeout(() => el.classList.remove("show"), durMs);
 }
 
 function showConfirm(title, desc, yesText, onYes){
@@ -4803,7 +5388,8 @@ function check(q,a){const f=q.exact?(x=>String(x).replace(/\s/g,"")):norm;return
 
 function utilBtns(){
   const isDark = (document.documentElement.getAttribute("data-theme")==="dark");
-  return `<span style="display:inline-flex;gap:6px">
+  return `<span class="util-grp">
+    ${bgmCtrlHtml("topbar")}
     <button class="icon-btn" title="Âm thanh hiệu ứng" aria-label="Âm thanh hiệu ứng" onclick="toggleSfx()">${ico(SFX_ON?"volOn":"volOff", 20)}</button>
     <button class="icon-btn" title="Đổi giao diện Sáng/Tối" aria-label="Đổi giao diện Sáng/Tối" onclick="toggleTheme()">${ico(isDark?"sun":"moon", 20)}</button>
   </span>`;
@@ -4882,7 +5468,7 @@ function kidHeader(title, sub, rightHtml=""){
         <div class="duo-banner-title">${esc(title)}</div>
         ${sub?`<div class="duo-banner-sub">${esc(sub)}</div>`:""}
       </div>
-      ${rightHtml}
+      ${rightHtml || bgmCtrlHtml("banner")}
     </div>
   </div>`;
 }
@@ -6669,6 +7255,8 @@ AT.kid=()=>{
 function render(keepScroll){
   const curRoute = S.view + "|" + (S.view==="admin"?S.tab:"") + "|" + (S.view==="quiz"&&S.ses?S.ses.i:"");
   const stay = keepScroll === true || curRoute === lastRoute;
+  if(curRoute !== lastRoute) bgmPopOpen = false;
+  if(window.BGM) BGM.syncContext(resolveAppBgmContext());
   const sy = window.scrollY;
   const hasNav = !!(S.pid && KID_NAV_VIEWS.includes(S.view));
   document.body.classList.toggle("has-nav", hasNav);

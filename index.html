@@ -3259,6 +3259,9 @@ button.btn-sm {
 .q-item-acts button.btn-lav {
   border-color: var(--lav);
 }
+.q-item-acts button.p {
+  border-color: var(--pri);
+}
 
 .filter-pills {
   display: flex;
@@ -7797,7 +7800,8 @@ function buildSectionManager(){
                     </div>` : ""}
                   </div>
                   <div class="q-item-acts" style="margin-top:6px">
-                    <button type="button" onclick="openSubSectionModal(${g},decodeURIComponent('${encId}'),decodeURIComponent('${encSubId}'))">${ico("edit", 14)} Sửa</button>
+                    <button type="button" class="p" onclick="openSectionQuestions(${g},decodeURIComponent('${encId}'),decodeURIComponent('${encSubId}'))">${ico("mathBook", 14)} Xem & sửa câu (${cQs.length})</button>
+                    <button type="button" onclick="openSubSectionModal(${g},decodeURIComponent('${encId}'),decodeURIComponent('${encSubId}'))">${ico("edit", 14)} Sửa mục</button>
                     <button type="button" onclick="quickAddToTopic(${g},decodeURIComponent('${encId}'),decodeURIComponent('${encSubId}'),'')">${ico("plus", 14)} Thêm câu</button>
                     <button type="button" style="color:var(--bad)" onclick="openDeleteSubSectionModal(${g},decodeURIComponent('${encId}'),decodeURIComponent('${encSubId}'))">${ico("trash", 14)} Xóa</button>
                   </div>
@@ -7820,9 +7824,10 @@ function buildSectionManager(){
             </div>` : ""}
           </div>
           <div class="q-item-acts" style="margin-top:10px">
+            <button type="button" class="p" onclick="openSectionQuestions(${g},decodeURIComponent('${encId}'),'all')">${ico("mathBook", 14)} Xem & sửa câu (${qs.length})</button>
             <button type="button" class="btn-lav" onclick="openSubSectionModal(${g},decodeURIComponent('${encId}'),null)">${ico("plus", 14)} Mục con</button>
-            <button type="button" onclick="openSectionModal(${g},decodeURIComponent('${encId}'))">${ico("edit", 14)} Sửa</button>
-            <button type="button" onclick="quickAddToTopic(${g},decodeURIComponent('${encId}'),'','')">${ico("plus", 14)} Câu hỏi</button>
+            <button type="button" onclick="openSectionModal(${g},decodeURIComponent('${encId}'))">${ico("edit", 14)} Sửa mục</button>
+            <button type="button" onclick="quickAddToTopic(${g},decodeURIComponent('${encId}'),'','')">${ico("plus", 14)} Thêm câu</button>
             <button type="button" style="color:var(--bad)" onclick="openDeleteSectionModal(${g},decodeURIComponent('${encId}'))">${ico("trash", 14)} Xóa</button>
           </div>
           ${subListHtml}
@@ -10510,6 +10515,21 @@ function toggleAllTopics(open){
   src.forEach(q => { S.openTopics[`${q.grade}|${q.mode}|${q.subMode||""}|${q.topic}`] = !!open; });
   const box = document.getElementById("mgList");
   if(box) box.innerHTML = buildManageList();
+}
+function openSectionQuestions(grade, modeId, subMode = "all"){
+  playSfx("tap");
+  S.mgSubTab = "questions";
+  S.mgFilter = String(grade);
+  S.mgMode = modeId || "all";
+  S.mgSubMode = subMode || "all";
+  S.mgSearch = "";
+  const src = cloudOn ? QA : Q;
+  src.forEach(q => {
+    if(q.grade === +grade && q.mode === modeId && (subMode === "all" || (q.subMode || "") === subMode)){
+      S.openTopics[`${q.grade}|${q.mode}|${q.subMode||""}|${q.topic}`] = true;
+    }
+  });
+  render();
 }
 function quickAddToTopic(grade, mode, subMode, topic){
   playSfx("tap");

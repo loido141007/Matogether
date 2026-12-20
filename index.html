@@ -4131,9 +4131,95 @@ label.chk input { width: 20px; height: 20px; margin: 0; }
   .gate-shell .numpad { gap: 6px; }
   .gate-shell .numpad button { min-height: 46px; font-size: 22px; }
 }
+/* Test Mode Sandbox Banner */
+.test-mode-banner {
+  position: sticky;
+  top: 0;
+  z-index: 9999;
+  width: 100%;
+  min-height: 34px;
+  padding: 5px 10px;
+  background: linear-gradient(90deg, #FFB82E 0%, #FF8F1F 100%);
+  color: #2E1800;
+  border-bottom: 1.5px solid rgba(92, 46, 0, 0.22);
+  box-shadow: 0 2px 8px rgba(255, 143, 31, 0.24);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1.25;
+  text-align: center;
+  box-sizing: border-box;
+}
+:root[data-theme="dark"] .test-mode-banner {
+  background: linear-gradient(90deg, #B86508 0%, #944A05 100%);
+  color: #FFF7E6;
+  border-bottom-color: rgba(255, 209, 102, 0.35);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+.test-mode-banner .tm-off-btn {
+  min-height: 24px;
+  min-width: 0;
+  padding: 2px 10px;
+  border-radius: 99px;
+  font-size: 11.5px;
+  font-weight: 900;
+  background: rgba(255, 255, 255, 0.92);
+  color: #7A3200;
+  border: 1.5px solid rgba(122, 50, 0, 0.28);
+  border-bottom-width: 1.5px;
+  flex-shrink: 0;
+}
+:root[data-theme="dark"] .test-mode-banner .tm-off-btn {
+  background: rgba(255, 247, 230, 0.16);
+  color: #FFE4A8;
+  border-color: rgba(255, 228, 168, 0.45);
+}
+body.test-mode-on .duo-header {
+  top: 34px;
+}
+.admin-test-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  margin: 0 0 10px;
+  border-radius: 16px;
+  background: rgba(255, 184, 46, 0.14);
+  border: 1.5px solid rgba(255, 152, 31, 0.42);
+  font-size: 13.5px;
+}
+:root[data-theme="dark"] .admin-test-bar {
+  background: rgba(217, 119, 6, 0.18);
+  border-color: rgba(251, 191, 36, 0.38);
+}
+.admin-test-bar button {
+  min-height: 36px;
+  min-width: 0;
+  padding: 5px 12px;
+  border-radius: 12px;
+  font-size: 13px;
+}
+@media (max-width: 480px) {
+  .test-mode-banner {
+    min-height: 32px;
+    padding: 4px 8px;
+    font-size: 11.5px;
+    gap: 6px;
+  }
+  body.test-mode-on .duo-header {
+    top: 32px;
+  }
+}
+
 </style>
 </head>
 <body>
+<div id="testModeBanner"></div>
 <canvas id="confetti"></canvas>
 <div id="app"></div>
 <div id="toast"></div>
@@ -4146,6 +4232,82 @@ window.FIREBASE_CONFIG={apiKey:"AIzaSyDoTm5Me4PcOOg5xWMXvhuYFYS5xyYVXQs",authDom
 
 <script src="voice.js"></script>
 <script>
+/* ===== TEST MODE (SANDBOX — NO PROGRESS / CLOUD WRITES) ===== */
+const TEST_MODE_KEY = "mtg_test_mode";
+const AUTO_TEST_ENV = (
+  ["localhost", "127.0.0.1", "::1", ""].includes(location.hostname) ||
+  location.protocol === "file:" ||
+  navigator.webdriver === true
+);
+let _testModeUrlParam = null;
+let _testUserMutated = false;
+let _testQMutated = false;
+let _testSessionHistory = [];
+
+function isAutoTestMode(){
+  return AUTO_TEST_ENV && _testModeUrlParam !== "0";
+}
+function isTestMode(){
+  if(isAutoTestMode()) return true;
+  try { return sessionStorage.getItem(TEST_MODE_KEY) === "1"; } catch(e){ return false; }
+}
+function testLog(actionName){
+  console.info("[TEST MODE] Bỏ qua lưu tiến độ:", actionName);
+}
+function renderTestModeBanner(){
+  const el = document.getElementById("testModeBanner");
+  if(!el) return;
+  const on = isTestMode();
+  document.body.classList.toggle("test-mode-on", on);
+  if(!on){ el.innerHTML = ""; return; }
+  const auto = isAutoTestMode();
+  el.innerHTML = `<div class="test-mode-banner" role="status" aria-live="polite">
+    <span>🧪 CHẾ ĐỘ TEST · Không lưu tiến độ${auto ? " (Tự động)" : ""}</span>
+    ${auto ? "" : `<button type="button" class="tm-off-btn" onclick="disableManualTestMode()">Tắt Test</button>`}
+  </div>`;
+}
+function initTestMode(){
+  try {
+    const sp = new URLSearchParams(location.search);
+    _testModeUrlParam = sp.get("test");
+    if(_testModeUrlParam === "1"){
+      sessionStorage.setItem(TEST_MODE_KEY, "1");
+    } else if(_testModeUrlParam === "0"){
+      sessionStorage.removeItem(TEST_MODE_KEY);
+    }
+  } catch(e){}
+  renderTestModeBanner();
+  if(isTestMode()){
+    console.info("[TEST MODE] Kích hoạt " + (isAutoTestMode() ? "(Tự động)" : "(Thủ công)") + " — chạy trên RAM, chặn 100% ghi localStorage và Firestore.");
+  }
+}
+function enableManualTestMode(){
+  if(S.view !== "admin" || !S.adminRole) return;
+  try { sessionStorage.setItem(TEST_MODE_KEY, "1"); } catch(e){}
+  _testUserMutated = false;
+  _testQMutated = false;
+  _testSessionHistory = [];
+  renderTestModeBanner();
+  playSfx("tap");
+  showToast("🧪 Đã bật Chế độ Test — mọi tiến độ làm thử sẽ không được lưu");
+  render(true);
+}
+function disableManualTestMode(){
+  if(isAutoTestMode()) return;
+  try { sessionStorage.removeItem(TEST_MODE_KEY); } catch(e){}
+  try {
+    const u = new URL(location.href);
+    if(u.searchParams.has("test")){
+      u.searchParams.delete("test");
+      history.replaceState(null, "", u.toString());
+    }
+  } catch(e){}
+  location.reload();
+}
+window.isTestMode = isTestMode;
+window.isAutoTestMode = isAutoTestMode;
+initTestMode();
+
 /* ===== CUTE KAWAII SVG GRAPHICS LIBRARY ===== */
 const PET_SVGS = {
   egg: `<svg viewBox="0 0 160 160" width="100%" height="100%">
@@ -5313,10 +5475,17 @@ function load(){
     if(!/^\d{6}$/.test(d.p[id].parentPin||""))d.p[id].parentPin=base.parentPin;
     if(normPet(d.p[id], id)) anyMigrated = true;
   }
-  if(anyMigrated){ try { localStorage.setItem(KEY, JSON.stringify(d)); } catch(e){} }
+  if(anyMigrated && !isTestMode()){ try { localStorage.setItem(KEY, JSON.stringify(d)); } catch(e){} }
   return d;
 }
-function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
+function save(){
+  if(isTestMode()){
+    _testUserMutated = true;
+    testLog("localStorage.save");
+    return;
+  }
+  try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}
+}
 function settle(p){
   const t=today();if(!p.lastStudyDate||p.lastStudyDate===t)return;
   const gap=days(p.lastStudyDate,t);p.todayLessons=0;p.todayStarLessons=0;p.todayTopics=[];
@@ -5343,6 +5512,11 @@ function sortTopicNames(grade, mode, names, subMode=""){
 }
 function saveAdminMeta(){
   D.seeded = true;
+  if(isTestMode()){
+    _testUserMutated = true;
+    testLog("saveAdminMeta");
+    return;
+  }
   save();
   if(cloudOn) CLOUD.save("_admin", {isAdmin: true, pin: getAdminPin(), topicOrder: D.topicOrder || {}, sections: D.sections, seeded: true}).catch(console.error);
 }
@@ -7515,7 +7689,35 @@ function openAdmin(role="super", kidId=null){
 }
 function loadRep(){
   const src=cloudOn?CLOUD.hist(false):Promise.resolve(D.h.filter(h=>h.timestamp>Date.now()-7*864e5));
-  src.then(r=>{S.rep=r;if(S.view==="admin"&&S.tab==="report")render()}).catch(e=>{S.rep=[];S.am="Không tải được báo cáo: "+e.message;render()});
+  src.then(r=>{
+    const base = Array.isArray(r) ? r : [];
+    S.rep = isTestMode() ? base.concat(_testSessionHistory) : base;
+    if(S.view==="admin"&&S.tab==="report")render();
+  }).catch(e=>{S.rep=isTestMode()?_testSessionHistory.slice():[];S.am="Không tải được báo cáo: "+e.message;render()});
+}
+
+function buildAdminTestBar(){
+  const on = isTestMode();
+  const auto = isAutoTestMode();
+  if(on && auto){
+    return `<div class="admin-test-bar">
+      <div style="flex:1;min-width:190px;line-height:1.35"><b>🧪 Chế độ Test đang BẬT (Tự động)</b><br><span class="mut" style="font-size:12.5px">Mọi tiến độ & thay đổi chỉ chạy trên RAM, không lưu thật.</span></div>
+      <button type="button" class="btn-sun" onclick="logout()">${ico("roleKid", 14)} Về Sảnh test bé</button>
+    </div>`;
+  }
+  if(on){
+    return `<div class="admin-test-bar">
+      <div style="flex:1;min-width:190px;line-height:1.35"><b>🧪 Chế độ Test đang BẬT</b><br><span class="mut" style="font-size:12.5px">Mọi tiến độ làm thử sẽ không được lưu vào máy hay Firebase.</span></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button type="button" class="btn-sun" onclick="logout()">${ico("roleKid", 14)} Về Sảnh test bé</button>
+        <button type="button" class="btn-pink" onclick="disableManualTestMode()">Tắt Test</button>
+      </div>
+    </div>`;
+  }
+  return `<div class="admin-test-bar">
+    <div style="flex:1;min-width:190px;line-height:1.35"><b>🧪 Chế độ Test (Sandbox)</b><br><span class="mut" style="font-size:12.5px">Làm thử bài tập, cho Pet ăn mà không ảnh hưởng dữ liệu thật của 3 bé.</span></div>
+    <button type="button" class="btn-sun" onclick="enableManualTestMode()">🧪 Bật Chế độ Test (Không lưu tiến độ)</button>
+  </div>`;
 }
 
 V.admin=()=>{
@@ -7537,6 +7739,7 @@ V.admin=()=>{
   <div class="admin-tabs">
     ${T.map(t=>`<button class="${S.tab===t[0]?"p":""}" onclick="playSfx('tap');S.tab='${t[0]}';S.am='';render();${t[0]==="report"?"loadRep()":""}">${t[1]}</button>`).join("")}
   </div>
+  ${buildAdminTestBar()}
   ${S.am?`<div class="card ${S.am.startsWith("⚠️")||S.am.startsWith("❌")?"card-pink":"card-mint"}" style="padding:10px 14px;font-size:14.5px">${esc(S.am)}</div>`:""}
   ${AT[S.tab]()}
   </div>`;
@@ -8428,7 +8631,11 @@ function finish(){
   }
   p.recent=s.qs.map(q=>q.id).concat(p.recent).slice(0,30);
   const H={profileId:S.pid,sessionType:s.exam?"exam":(s.review?"review":"practice"),topic:s.topic,mode:s.mode,correctCount:s.first+s.retry,firstTryCount:s.first,retryCorrectCount:s.retry,totalCount:s.qs.length,starsEarned:stars,durationSec:Math.round((Date.now()-s.t0)/1000),wrongQuestionIds:s.wrong,timestamp:Date.now()};
-  if(cloudOn){CLOUD.log(H).catch(console.error);push(S.pid,["streak","bestStreak","lastStudyDate","todayTopics","recent","wrongIds","streakShields","examEnabled","examPassed","pet"],{stars:stars,todayLessons:1,todayStarLessons:earn?1:0})}else D.h.push(H);
+  if(isTestMode()){
+    _testUserMutated = true;
+    _testSessionHistory.push(Object.assign({ ts: Date.now() }, H));
+    testLog("finish:" + s.topic);
+  } else if(cloudOn){CLOUD.log(H).catch(console.error);push(S.pid,["streak","bestStreak","lastStudyDate","todayTopics","recent","wrongIds","streakShields","examEnabled","examPassed","pet"],{stars:stars,todayLessons:1,todayStarLessons:earn?1:0})}else D.h.push(H);
   save();
   S.res={stars,earn,first:s.first,retry:s.retry,right:s.first+s.retry,total:s.qs.length,exam:ex,pass,perf,cleared};
   S.view="result";render();
@@ -9814,7 +10021,11 @@ function finishMamGame(gameTitle, rightCount, totalCount){
     wrongQuestionIds: [],
     timestamp: Date.now()
   };
-  if(cloudOn){
+  if(isTestMode()){
+    _testUserMutated = true;
+    _testSessionHistory.push(Object.assign({ ts: Date.now() }, H));
+    testLog("mamFinish:" + H.topic);
+  } else if(cloudOn){
     CLOUD.log(H).catch(console.error);
     push(S.pid, ["streak","bestStreak","lastStudyDate"], { stars: stars, todayLessons: 1, todayStarLessons: earn ? 1 : 0 });
   } else {
@@ -9935,7 +10146,19 @@ function addQ(){
   if(e){am2("Lỗi: "+e);return}
   const d=mk(o);
   if(dup(d)){am2("Câu này đã có (trùng đề bài).");return}
-  CLOUD.saveQ("p"+Date.now(),d).catch(console.error);
+  const newId = "p"+Date.now();
+  if(isTestMode()){
+    _testQMutated = true;
+    QA.push(Object.assign({ id: newId }, d));
+    Q = QA.filter(act);
+    mergeLop1VisualIntoQ();
+    testLog("addQ:" + newId);
+    S.draftImg="";S.addPreset={grade:+d.grade,mode:d.mode,subMode:d.subMode,topic:d.topic};
+    S.am="🧪 Đang ở Chế độ Test: câu hỏi mới chỉ lưu tạm trong RAM, không lưu thật.";
+    showToast("🧪 Chế độ Test: thay đổi chỉ áp dụng tạm!");render();
+    return;
+  }
+  CLOUD.saveQ(newId,d).catch(console.error);
   S.draftImg="";S.addPreset={grade:+d.grade,mode:d.mode,subMode:d.subMode,topic:d.topic};
   S.am="✅ Đã lưu 1 câu hỏi mới.";showToast("Đã lưu câu hỏi!");render();
 }
@@ -10001,8 +10224,23 @@ function addJ(){
     const d=mk(o);
     if(dup(d)){sk++;return}
     cnt++;
-    CLOUD.saveQ("p"+Date.now()+"_"+i,d).catch(console.error);
+    const newId = "p"+Date.now()+"_"+i;
+    if(isTestMode()){
+      _testQMutated = true;
+      QA.push(Object.assign({ id: newId }, d));
+    } else {
+      CLOUD.saveQ(newId,d).catch(console.error);
+    }
   });
+  if(isTestMode()){
+    Q = QA.filter(act);
+    mergeLop1VisualIntoQ();
+    testLog("addJ:" + cnt);
+    S.am=`🧪 Đang ở Chế độ Test: đã nhập tạm ${cnt} câu vào RAM${sk?`, bỏ qua ${sk} câu trùng`:""} (không lưu thật).`;
+    showToast("🧪 Chế độ Test: thay đổi chỉ áp dụng tạm!");
+    render();
+    return;
+  }
   S.am=`✅ Đã nhập ${cnt} câu${sk?`, bỏ qua ${sk} câu trùng`:""}.`;
   showToast(`Đã nhập ${cnt} câu!`);
   render();
@@ -10179,6 +10417,7 @@ function openDeleteSectionModal(grade, secId){
 
 async function execDeleteSection(grade, secId, action, moveTo){
   if(S.adminRole!=="super")return;
+  if(isTestMode()){ _testQMutated = true; _testUserMutated = true; }
   const g = +grade;
   const secs = getSections(g);
   const idx = secs.findIndex(s => s.id === secId);
@@ -10262,6 +10501,7 @@ function openDeleteAllSectionsModal(grade){
 
 async function execDeleteAllSections(grade, action, includeExam){
   if(S.adminRole!=="super")return;
+  if(isTestMode()){ _testQMutated = true; _testUserMutated = true; }
   const g = +grade;
   const src = cloudOn ? QA : Q;
   const practiceQs = src.filter(q => q.grade === g && q.mode !== "kiemtra");
@@ -10453,6 +10693,7 @@ function openDeleteSubSectionModal(grade, modeId, subId){
 
 async function execDeleteSubSection(grade, modeId, subId, action, moveToSub){
   if(S.adminRole!=="super")return;
+  if(isTestMode()){ _testQMutated = true; _testUserMutated = true; }
   const g = +grade;
   const parent = findSection(g, modeId);
   if(!parent || !Array.isArray(parent.children)) return;
@@ -10546,9 +10787,15 @@ function tq(id){
   const q=list.find(x=>x.id===id); if(!q) return;
   const nextActive = !act(q);
   q.active = nextActive;
-  if(QA.length) Q = QA.filter(act);
+  if(QA.length){ Q = QA.filter(act); mergeLop1VisualIntoQ(); }
   const box = document.getElementById("mgList");
   if(box) box.innerHTML = buildManageList();
+  if(isTestMode()){
+    _testQMutated = true;
+    testLog("toggleQ:" + id);
+    showToast("🧪 Đang ở Chế độ Test: thay đổi chỉ áp dụng tạm, không lưu thật");
+    return;
+  }
   if(cloudOn) CLOUD.saveQ(id,{active:nextActive}).catch(console.error);
   showToast(nextActive ? "👁️ Đã hiện lại câu hỏi" : "🙈 Đã ẩn câu hỏi");
 }
@@ -10644,12 +10891,17 @@ function saveEditQ(id){
   const d = mk(o);
   d.active = orig ? act(orig) : true;
   if(orig) Object.assign(orig, d);
-  if(cloudOn) Q = QA.filter(act);
+  if(cloudOn){ Q = QA.filter(act); mergeLop1VisualIntoQ(); }
   S.openTopics[`${d.grade}|${d.mode}|${d.subMode||""}|${d.topic}`] = true;
-  if(cloudOn) CLOUD.saveQ(id, d).catch(console.error);
+  if(isTestMode()){
+    _testQMutated = true;
+    testLog("saveEditQ:" + id);
+  } else if(cloudOn){
+    CLOUD.saveQ(id, d).catch(console.error);
+  }
   closeModal();
   playSfx("ok");
-  showToast("✅ Đã cập nhật câu hỏi!");
+  showToast(isTestMode() ? "🧪 Đang ở Chế độ Test: thay đổi chỉ áp dụng tạm, không lưu thật" : "✅ Đã cập nhật câu hỏi!");
   const box = document.getElementById("mgList");
   if(box) box.innerHTML = buildManageList();
 }
@@ -10665,13 +10917,16 @@ function confirmDelQ(id){
 async function delQ(id){
   if(S.adminRole!=="super")return;
   try {
-    if(cloudOn && window.CLOUD && window.CLOUD.delQ){
+    if(isTestMode()){
+      _testQMutated = true;
+      testLog("delQ:" + id);
+    } else if(cloudOn && window.CLOUD && window.CLOUD.delQ){
       await window.CLOUD.delQ(id);
     }
     QA = QA.filter(x=>x.id!==id);
     Q = Q.filter(x=>x.id!==id);
     playSfx("ok");
-    showToast("🗑️ Đã xóa câu hỏi!");
+    showToast(isTestMode() ? "🧪 Đang ở Chế độ Test: thay đổi chỉ áp dụng tạm, không lưu thật" : "🗑️ Đã xóa câu hỏi!");
     const box = document.getElementById("mgList");
     if(box) box.innerHTML = buildManageList();
   } catch(e){
@@ -10727,8 +10982,9 @@ function spAdmin(){
   const err=checkPinCollision(v,"super","_admin");
   if(err){S.am=err;playSfx("bad");render();return}
   D.adminPin=v;save();
-  if(cloudOn)CLOUD.save("_admin",{isAdmin:true,pin:v,topicOrder:D.topicOrder||{},sections:D.sections}).catch(console.error);
-  S.am="✅ Đã đổi PIN Quản lí tổng thành "+v+".";playSfx("ok");showToast("Đã đổi PIN Quản lí!");render();
+  if(!isTestMode() && cloudOn)CLOUD.save("_admin",{isAdmin:true,pin:v,topicOrder:D.topicOrder||{},sections:D.sections}).catch(console.error);
+  else if(isTestMode()) testLog("spAdmin");
+  S.am=isTestMode() ? "🧪 Chế độ Test: đổi PIN tạm trong RAM (không lưu thật)." : "✅ Đã đổi PIN Quản lí tổng thành "+v+".";playSfx("ok");showToast(isTestMode()?"🧪 Chế độ Test: chỉ áp dụng tạm":"Đã đổi PIN Quản lí!");render();
 }
 
 async function makeBackupJson(){
@@ -11070,14 +11326,24 @@ async function doWipeAll(){
   if(cancelBtn) cancelBtn.disabled = true;
 
   try {
-    if(cloudOn && window.CLOUD && window.CLOUD.wipeAll){
-      const freshProfiles = { _admin: { isAdmin: true, pin: ADMIN_DEF, topicOrder: {}, sections: wipeQuestions ? DEFAULT_SECTIONS() : D.sections, seeded: true } };
+    if(isTestMode()){
+      _testUserMutated = true;
+      if(wipeQuestions) _testQMutated = true;
+      testLog("doWipeAll");
+      const freshProfiles = {};
       Object.values(P0).forEach(x => { freshProfiles[x.id] = freshProfile(x); });
-      const seedQs = wipeQuestions ? Q0.map(q => [q.id, qd(q)]) : null;
-      await window.CLOUD.wipeAll(freshProfiles, seedQs);
+      D = { p: freshProfiles, h: [], adminPin: ADMIN_DEF, topicOrder: {}, sections: wipeQuestions ? DEFAULT_SECTIONS() : D.sections, seeded: true };
+      _testSessionHistory = [];
+    } else {
+      if(cloudOn && window.CLOUD && window.CLOUD.wipeAll){
+        const freshProfiles = { _admin: { isAdmin: true, pin: ADMIN_DEF, topicOrder: {}, sections: wipeQuestions ? DEFAULT_SECTIONS() : D.sections, seeded: true } };
+        Object.values(P0).forEach(x => { freshProfiles[x.id] = freshProfile(x); });
+        const seedQs = wipeQuestions ? Q0.map(q => [q.id, qd(q)]) : null;
+        await window.CLOUD.wipeAll(freshProfiles, seedQs);
+      }
+      try { localStorage.removeItem(KEY); } catch(e){}
+      D = load();
     }
-    try { localStorage.removeItem(KEY); } catch(e){}
-    D = load();
     if(wipeQuestions){
       Q = Q0.slice();
       QA = Q0.map(q => Object.assign({id: q.id}, qd(q)));
@@ -11089,7 +11355,7 @@ async function doWipeAll(){
     S.view = "gate";
     render();
     playSfx("ok");
-    showToast("✅ Đã xóa sạch toàn bộ dữ liệu!");
+    showToast(isTestMode() ? "🧪 Chế độ Test: đã đặt lại tạm trong RAM (không xóa thật)!" : "✅ Đã xóa sạch toàn bộ dữ liệu!");
   } catch(e){
     console.error(e);
     wiping = false;
@@ -11117,12 +11383,22 @@ window.addEventListener("keydown", e => {
 
 /* Cloud Sync (Preserved Verbatim Logic) */
 let cloudOn=false,syncTxt="chạy cục bộ (chưa cấu hình Firebase)";
-function push(id,keys,inc){if(!cloudOn)return;const p=D.p[id],o={};keys.forEach(k=>o[k]=p[k]);CLOUD.save(id,o,inc).catch(console.error)}
+function push(id,keys,inc){
+  if(isTestMode()){
+    _testUserMutated = true;
+    testLog("push:" + id + ":" + (keys||[]).join(","));
+    return;
+  }
+  if(!cloudOn)return;const p=D.p[id],o={};keys.forEach(k=>o[k]=p[k]);CLOUD.save(id,o,inc).catch(console.error);
+}
 function cloudReady(){if(!window.CLOUD)return;cloudOn=true;syncTxt="đang kết nối…";
  CLOUD.watch((list,cache)=>{
   if(wiping)return;
+  const tm = isTestMode();
+  if(tm && _testUserMutated) return;
   let hasAdminDoc = false;
-  list.forEach(([id,d])=>{
+  list.forEach(([id,rawDoc])=>{
+    const d = tm ? JSON.parse(JSON.stringify(rawDoc || {})) : rawDoc;
     if(id==="_admin"){
       hasAdminDoc = true;
       if(d && /^\d{6}$/.test(d.pin||"")) D.adminPin = d.pin;
@@ -11139,21 +11415,24 @@ function cloudReady(){if(!window.CLOUD)return;cloudOn=true;syncTxt="đang kết 
       if(!/^\d{4}$/.test(D.p[id].pin||"")) D.p[id].pin = P0[id].pin;
       if(!/^\d{6}$/.test(D.p[id].parentPin||"")) D.p[id].parentPin = P0[id].parentPin;
       const petFixed = normPet(D.p[id], id); settle(D.p[id]);
-      if(petFixed || (getKidPetType(id) && rawPetType !== getKidPetType(id))){
+      if(!tm && (petFixed || (getKidPetType(id) && rawPetType !== getKidPetType(id)))){
         CLOUD.save(id, { pet: D.p[id].pet }).catch(console.error);
       }
     }
   });
-  if(!cache && !hasAdminDoc) CLOUD.save("_admin",{isAdmin:true,pin:getAdminPin(),topicOrder:D.topicOrder||{},sections:D.sections,seeded:!!D.seeded}).catch(console.error);
-  Object.values(P0).forEach(x=>{
-    const found = list.find(([i])=>i===x.id);
-    if(!found) CLOUD.save(x.id,{name:x.name,nick:x.nick,grade:x.grade,pin:x.pin,parentPin:x.parentPin},{stars:0}).catch(console.error);
-    else if(!cache && (!found[1] || !/^\d{6}$/.test(found[1].parentPin||""))) CLOUD.save(x.id,{parentPin:getParentPin(x.id)}).catch(console.error);
-  });
-  syncTxt=cache?"ngoại tuyến (dùng dữ liệu trên máy)":"đã đồng bộ";save();
+  if(!tm){
+    if(!cache && !hasAdminDoc) CLOUD.save("_admin",{isAdmin:true,pin:getAdminPin(),topicOrder:D.topicOrder||{},sections:D.sections,seeded:!!D.seeded}).catch(console.error);
+    Object.values(P0).forEach(x=>{
+      const found = list.find(([i])=>i===x.id);
+      if(!found) CLOUD.save(x.id,{name:x.name,nick:x.nick,grade:x.grade,pin:x.pin,parentPin:x.parentPin},{stars:0}).catch(console.error);
+      else if(!cache && (!found[1] || !/^\d{6}$/.test(found[1].parentPin||""))) CLOUD.save(x.id,{parentPin:getParentPin(x.id)}).catch(console.error);
+    });
+  }
+  syncTxt=tm?(cache?"chế độ test (đọc cục bộ)":"chế độ test (chỉ đọc)"):(cache?"ngoại tuyến (dùng dữ liệu trên máy)":"đã đồng bộ");
+  if(!tm) save();
   if(S.view==="gate"){
     const sp=document.getElementById("syncPill");
-    if(sp){const dc=!cloudOn?"":(syncTxt.includes("đã đồng bộ")?"on":"off");sp.innerHTML=`<span class="sync-dot ${dc}"></span>${esc(syncTxt)}`;}
+    if(sp){const dc=!cloudOn?"":(syncTxt.includes("đã đồng bộ")||syncTxt.includes("chỉ đọc")?"on":"off");sp.innerHTML=`<span class="sync-dot ${dc}"></span>${esc(syncTxt)}`;}
   } else if((S.view==="home" && !draggingPet)||S.view==="review"||S.view==="more")render(true);
   else if(S.view==="admin"&&S.tab==="manage"&&!dragTopicInfo){
     const mr=document.getElementById("modal-root");
@@ -11168,14 +11447,20 @@ function cloudReady(){if(!window.CLOUD)return;cloudOn=true;syncTxt="đang kết 
   }});
  CLOUD.watchQ((L,c)=>{
   if(wiping)return;
-  QA=L;
-  if(L.length){
-    Q=L.filter(act);
-    if(!D.seeded){ D.seeded=true; save(); }
+  const tm = isTestMode();
+  if(tm && _testQMutated) return;
+  const cloned = tm ? JSON.parse(JSON.stringify(L || [])) : L;
+  QA=cloned;
+  if(cloned.length){
+    Q=cloned.filter(act);
+    if(!D.seeded){ D.seeded=true; if(!tm) save(); }
   } else if(!c && !D.seeded){
     Q=Q0.slice();
-    D.seeded=true; saveAdminMeta();
-    Q0.forEach(q=>CLOUD.saveQ(q.id,qd(q)).catch(console.error));
+    D.seeded=true;
+    if(!tm){
+      saveAdminMeta();
+      Q0.forEach(q=>CLOUD.saveQ(q.id,qd(q)).catch(console.error));
+    }
   } else if(D.seeded){
     Q=[];
   } else {
@@ -11202,15 +11487,17 @@ import {initializeFirestore,persistentLocalCache,collection,doc,setDoc,deleteDoc
 const cfg=window.FIREBASE_CONFIG;
 if(cfg&&cfg.apiKey){try{
  const db=initializeFirestore(initializeApp(cfg),{localCache:persistentLocalCache()});
+ const _tmBlock = name => { console.info("[TEST MODE] Bỏ qua lưu tiến độ:", name); return Promise.resolve(); };
  window.CLOUD={
   watch:cb=>onSnapshot(collection(db,"profiles"),s=>cb(s.docs.map(d=>[d.id,d.data()]),s.metadata.fromCache)),
-  save:(id,data,inc)=>{const o=Object.assign({},data);if(inc)for(const k in inc)o[k]=increment(inc[k]);return setDoc(doc(db,"profiles",id),o,{merge:true})},
-  log:h=>addDoc(collection(db,"history"),Object.assign({},h,{timestamp:serverTimestamp()})),
+  save:(id,data,inc)=>{if(window.isTestMode&&window.isTestMode())return _tmBlock("CLOUD.save:"+id);const o=Object.assign({},data);if(inc)for(const k in inc)o[k]=increment(inc[k]);return setDoc(doc(db,"profiles",id),o,{merge:true})},
+  log:h=>{if(window.isTestMode&&window.isTestMode())return _tmBlock("CLOUD.log:"+(h&&h.topic||""));return addDoc(collection(db,"history"),Object.assign({},h,{timestamp:serverTimestamp()}))},
   watchQ:cb=>onSnapshot(collection(db,"questions"),s=>cb(s.docs.map(d=>Object.assign({id:d.id},d.data())),s.metadata.fromCache)),
-  saveQ:(id,data)=>setDoc(doc(db,"questions",id),data,{merge:true}),
-  delQ:id=>deleteDoc(doc(db,"questions",id)),
+  saveQ:(id,data)=>{if(window.isTestMode&&window.isTestMode())return _tmBlock("CLOUD.saveQ:"+id);return setDoc(doc(db,"questions",id),data,{merge:true})},
+  delQ:id=>{if(window.isTestMode&&window.isTestMode())return _tmBlock("CLOUD.delQ:"+id);return deleteDoc(doc(db,"questions",id))},
   hist:async all=>{const c=collection(db,"history");const s=await getDocs(all?c:query(c,where("timestamp",">=",new Date(Date.now()-7*864e5))));return s.docs.map(d=>{const x=d.data();x.ts=x.timestamp&&x.timestamp.toMillis?x.timestamp.toMillis():0;delete x.timestamp;return x})},
   wipeAll:async (freshProfiles,seedQs)=>{
+   if(window.isTestMode&&window.isTestMode())return _tmBlock("CLOUD.wipeAll");
    const hs=await getDocs(collection(db,"history"));
    await Promise.all(hs.docs.map(d=>deleteDoc(d.ref)));
    const ps=await getDocs(collection(db,"profiles"));
